@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!--
+姓名：侯雅月 | 学号：24001010428
+时间：2026-11-30 | 大模型：Kimi-K3.1-Pro
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HOU 优选商城项目首页与页面导航，由侯雅月设计开发。">
+  <title>HOU 优选商城 · 项目导航</title>
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body class="hou_page">
+  <canvas id="hou_background_canvas" class="hou_background_canvas" aria-hidden="true"></canvas>
+  <div class="hou_pointer_glow" aria-hidden="true"></div>
+  <div class="hou_noise" aria-hidden="true"></div>
+
+  <div class="hou_page_shell">
+    <header class="hou_topbar">
+      <a class="hou_brand" href="index.html" aria-label="HOU 优选商城首页">
+        <span class="hou_brand_mark">H</span>
+        <span class="hou_brand_text">HOU<span>优选</span></span>
+      </a>
+      <div class="hou_student_badge" aria-label="开发者信息">
+        <span class="hou_student_name">侯雅月</span>
+        <span class="hou_student_divider" aria-hidden="true"></span>
+        <span class="hou_student_id">24001010428</span>
+      </div>
+    </header>
+
+    <main class="hou_main">
+      <section class="hou_hero" aria-labelledby="hou_hero_title">
+        <div class="hou_hero_copy">
+          <p class="hou_eyebrow"><span class="hou_status_dot" aria-hidden="true"></span> E-COMMERCE EXPERIENCE · 2026</p>
+          <h1 id="hou_hero_title" class="hou_hero_title">发现好物，<br><span>从这里开始。</span></h1>
+          <p class="hou_hero_description">一个关于品质、灵感与便捷购物体验的电商项目。以简洁界面连接每一件值得选择的商品。</p>
+
+          <dl class="hou_project_meta">
+            <div class="hou_meta_item">
+              <dt>项目名称</dt>
+              <dd>HOU 优选商城</dd>
+            </div>
+            <div class="hou_meta_item">
+              <dt>项目类别</dt>
+              <dd>自选 · 电商/商城</dd>
+            </div>
+            <div class="hou_meta_item">
+              <dt>开发者</dt>
+              <dd>侯雅月 · 24001010428</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hou_hero_visual" aria-hidden="true">
+          <div class="hou_orbit hou_orbit--outer"></div>
+          <div class="hou_orbit hou_orbit--inner"></div>
+          <div class="hou_product_card">
+            <div class="hou_product_card_header">
+              <span>HOU / SELECTED</span>
+              <span class="hou_product_card_dot"></span>
+            </div>
+            <div class="hou_product_symbol">
+              <svg viewBox="0 0 120 120" role="presentation">
+                <path d="M28 42h64l-6 58H34L28 42Z" fill="none" stroke="currentColor" stroke-width="3"/>
+                <path d="M45 46V32a15 15 0 0 1 30 0v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <path d="M48 70h24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p>CURATED FOR YOU</p>
+            <strong>甄选日常好物</strong>
+          </div>
+          <span class="hou_floating_tag hou_floating_tag--top">QUALITY</span>
+          <span class="hou_floating_tag hou_floating_tag--bottom">NEW STYLE</span>
+        </div>
+      </section>
+
+      <section class="hou_navigation" aria-labelledby="hou_navigation_title">
+        <div class="hou_section_heading">
+          <div>
+            <p class="hou_section_index">01 / PAGES</p>
+            <h2 id="hou_navigation_title">页面导航</h2>
+          </div>
+          <p>所有已完成 HTML 页面入口</p>
+        </div>
+
+        <div class="hou_nav_grid">
+          <a class="hou_nav_card" href="index.html" aria-label="进入商城首页">
+            <div class="hou_nav_card_top">
+              <span class="hou_nav_number">01</span>
+              <span class="hou_nav_status"><span aria-hidden="true"></span> 已完成</span>
+            </div>
+            <div class="hou_nav_icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" role="presentation">
+                <path d="M8 21 24 8l16 13v19H28V29h-8v11H8V21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="hou_nav_content">
+              <h3>商城首页</h3>
+              <p>项目信息、视觉展示与全站页面导航</p>
+            </div>
+            <span class="hou_nav_action">进入页面 <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="hou_footer">
+      <span>© 2026 HOU 优选商城</span>
+      <span>HTML · CSS · JavaScript · Supabase</span>
+    </footer>
+  </div>
+
+  <script src="js/index.js"></script>
+</body>
+</html>

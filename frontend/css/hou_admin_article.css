@@ -1,0 +1,51 @@
+@charset "UTF-8";
+/*
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：后台资讯管理页面样式
+*/
+
+.hou_admin_toolbar_add {
+  margin-left: auto;
+}
+
+.hou_admin_modal_wide {
+  width: 760px;
+}
+
+.hou_admin_form_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 18px;
+}
+
+.hou_admin_form_grid .hou_form_item {
+  margin-bottom: 14px;
+}
+
+.hou_admin_form_full {
+  grid-column: 1 / -1;
+}
+
+.hou_admin_article_content {
+  min-height: 300px;
+  line-height: 1.8;
+}
+
+.hou_admin_article_table th:nth-child(1),
+.hou_admin_article_table td:nth-child(1) {
+  width: 96px;
+}
+
+.hou_admin_article_title {
+  display: block;
+  max-width: 330px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hou_admin_article_table th:nth-child(6),
+.hou_admin_article_table td:nth-child(6) {
+  width: 130px;
+}

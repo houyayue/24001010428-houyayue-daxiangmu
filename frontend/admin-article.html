@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽车之家 PC 端模仿 · 管理后台资讯管理">
+  <title>资讯管理 · 汽车之家管理后台</title>
+  <link rel="stylesheet" href="css/hou_common.css?v=20261210">
+  <link rel="stylesheet" href="css/hou_admin.css">
+  <link rel="stylesheet" href="fonts/download/font_5247138_vjeiggmyqu/iconfont.css">
+  <link rel="stylesheet" href="css/hou_admin_article.css">
+</head>
+<body>
+  <header class="hou_header">
+    <div class="hou_header_inner">
+      <a class="hou_logo" href="admin-index.html"><span class="hou_logo_icon">车</span>汽车之家 · 管理后台</a>
+      <nav class="hou_header_nav">
+        <a href="admin-index.html">仪表盘</a>
+        <a href="admin-car.html">车型管理</a>
+        <a href="admin-article.html">资讯管理</a>
+        <a href="admin-user.html">用户管理</a>
+      </nav>
+      <div class="hou_header_user" id="hou_header_user" style="margin-left:auto"><a href="index.html">返回前台</a></div>
+    </div>
+  </header>
+
+  <main class="hou_main">
+    <div class="hou_container hou_admin_layout">
+      <aside id="hou_admin_sidebar"></aside>
+      <section class="hou_admin_content">
+        <div class="hou_admin_toolbar">
+          <input class="hou_input" type="text" id="hou_article_keyword" placeholder="搜索资讯标题" maxlength="60">
+          <select class="hou_select" id="hou_article_category_filter">
+            <option value="">全部分类</option>
+            <option value="新车">新车</option>
+            <option value="行业">行业</option>
+            <option value="导购">导购</option>
+            <option value="评测">评测</option>
+            <option value="用车">用车</option>
+          </select>
+          <button class="hou_btn hou_btn_ghost" type="button" id="hou_article_search">查询</button>
+          <button class="hou_btn hou_admin_toolbar_add" type="button" id="hou_article_add">+ 新增资讯</button>
+        </div>
+
+        <div class="hou_admin_error hou_hidden" id="hou_article_error"></div>
+
+        <div class="hou_table_wrap">
+          <table class="hou_table hou_admin_article_table">
+            <thead>
+              <tr>
+                <th>封面</th>
+                <th>标题</th>
+                <th>分类</th>
+                <th>阅读量</th>
+                <th>发布时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="hou_article_tbody">
+              <tr><td colspan="6" class="hou_table_empty">数据加载中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="hou_article_pagination"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="hou_modal_mask hou_hidden" id="hou_article_modal_mask">
+    <div class="hou_modal hou_admin_modal_wide">
+      <div class="hou_modal_head">
+        <h3 id="hou_article_modal_title">新增资讯</h3>
+        <button class="hou_modal_close" type="button" id="hou_article_modal_close" aria-label="关闭">×</button>
+      </div>
+      <div class="hou_modal_body">
+        <div class="hou_admin_form_grid">
+          <div class="hou_form_item hou_admin_form_full">
+            <label class="hou_form_label" for="hou_article_form_title"><em>*</em>标题</label>
+            <input class="hou_input" type="text" id="hou_article_form_title" placeholder="请输入资讯标题" maxlength="80">
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_article_form_cover">封面</label>
+            <select class="hou_select" id="hou_article_form_cover"></select>
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_article_form_category">分类</label>
+            <select class="hou_select" id="hou_article_form_category">
+              <option value="新车">新车</option>
+              <option value="行业">行业</option>
+              <option value="导购">导购</option>
+              <option value="评测">评测</option>
+              <option value="用车">用车</option>
+            </select>
+          </div>
+          <div class="hou_form_item hou_admin_form_full">
+            <label class="hou_form_label" for="hou_article_form_content"><em>*</em>正文</label>
+            <textarea class="hou_textarea hou_admin_article_content" id="hou_article_form_content" rows="14" placeholder="请输入资讯正文内容"></textarea>
+          </div>
+          <div class="hou_form_item hou_hidden" id="hou_article_view_wrap">
+            <label class="hou_form_label" for="hou_article_form_view">阅读量</label>
+            <input class="hou_input" type="number" id="hou_article_form_view" min="0" step="1" placeholder="如：1200">
+          </div>
+        </div>
+        <div class="hou_form_error" id="hou_article_form_error"></div>
+      </div>
+      <div class="hou_modal_foot">
+        <button class="hou_btn hou_btn_ghost" type="button" id="hou_article_cancel">取消</button>
+        <button class="hou_btn" type="button" id="hou_article_save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="hou_footer">
+    <div class="hou_footer_inner">
+      <div class="hou_footer_col"><h4>汽车之家 · 管理后台</h4><p>姓名：侯雅月 | 学号：24001010428</p><p>《高级网页设计I》三级项目</p></div>
+      <div class="hou_footer_col"><h4>快捷入口</h4><a href="admin-index.html">仪表盘</a><a href="admin-car.html">车型管理</a><a href="admin-article.html">资讯管理</a><a href="admin-user.html">用户管理</a></div>
+    </div>
+    <div class="hou_footer_bottom"><span>© 2026 汽车之家 PC 端模仿与制作</span><span>管理员专用 · Supabase</span></div>
+  </footer>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/hou_common.js"></script>
+  <script src="js/hou_admin.js"></script>
+  <script src="js/hou_admin_article.js"></script>
+</body>
+</html>

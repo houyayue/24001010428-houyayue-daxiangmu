@@ -1,0 +1,64 @@
+@charset "UTF-8";
+/*
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：后台车型管理页面样式
+*/
+
+.hou_admin_toolbar_add {
+  margin-left: auto;
+}
+
+.hou_admin_modal_wide {
+  width: 780px;
+}
+
+.hou_admin_form_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 18px;
+}
+
+.hou_admin_form_grid .hou_form_item {
+  margin-bottom: 14px;
+}
+
+.hou_admin_form_full {
+  grid-column: 1 / -1;
+}
+
+.hou_admin_ai_row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.hou_admin_ai_tip {
+  font-size: 12px;
+  color: var(--hou_text_light);
+}
+
+.hou_admin_car_table th,
+.hou_admin_car_table td {
+  padding: 10px 8px;
+}
+
+.hou_admin_car_table th:nth-child(1),
+.hou_admin_car_table td:nth-child(1) {
+  width: 80px;
+}
+
+.hou_admin_car_table .hou_admin_cover {
+  width: 64px;
+  height: 42px;
+}
+
+.hou_admin_car_table .hou_admin_comment_text {
+  max-width: 170px;
+}
+
+.hou_admin_car_table th:nth-child(10),
+.hou_admin_car_table td:nth-child(10) {
+  width: 130px;
+}

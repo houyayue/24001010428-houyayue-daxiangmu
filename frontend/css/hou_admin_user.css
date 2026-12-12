@@ -1,0 +1,26 @@
+@charset "UTF-8";
+/*
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：后台用户管理页面样式
+*/
+
+.hou_admin_badge_admin {
+  background: #fff2f1;
+  color: var(--hou_red);
+}
+
+.hou_admin_badge_active {
+  background: #eaf8f0;
+  color: #13a05a;
+}
+
+.hou_admin_user_table th:nth-child(1),
+.hou_admin_user_table td:nth-child(1) {
+  width: 180px;
+}
+
+.hou_admin_user_table th:nth-child(6),
+.hou_admin_user_table td:nth-child(6) {
+  width: 110px;
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!--
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽车之家 PC 端模仿 · 管理后台车型管理">
+  <title>车型管理 · 汽车之家管理后台</title>
+  <link rel="stylesheet" href="css/hou_common.css?v=20261210">
+  <link rel="stylesheet" href="css/hou_admin.css">
+  <link rel="stylesheet" href="fonts/download/font_5247138_vjeiggmyqu/iconfont.css">
+  <link rel="stylesheet" href="css/hou_admin_car.css">
+</head>
+<body>
+  <header class="hou_header">
+    <div class="hou_header_inner">
+      <a class="hou_logo" href="admin-index.html"><span class="hou_logo_icon">车</span>汽车之家 · 管理后台</a>
+      <nav class="hou_header_nav">
+        <a href="admin-index.html">仪表盘</a>
+        <a href="admin-car.html">车型管理</a>
+        <a href="admin-article.html">资讯管理</a>
+        <a href="admin-user.html">用户管理</a>
+      </nav>
+      <div class="hou_header_user" id="hou_header_user" style="margin-left:auto"><a href="index.html">返回前台</a></div>
+    </div>
+  </header>
+
+  <main class="hou_main">
+    <div class="hou_container hou_admin_layout">
+      <aside id="hou_admin_sidebar"></aside>
+      <section class="hou_admin_content">
+        <div class="hou_admin_toolbar">
+          <input class="hou_input" type="text" id="hou_car_keyword" placeholder="搜索品牌 / 车系" maxlength="40">
+          <select class="hou_select" id="hou_car_type_filter">
+            <option value="">全部类别</option>
+            <option value="SUV">SUV</option>
+            <option value="轿车">轿车</option>
+            <option value="MPV">MPV</option>
+          </select>
+          <button class="hou_btn hou_btn_ghost" type="button" id="hou_car_search">查询</button>
+          <button class="hou_btn hou_admin_toolbar_add" type="button" id="hou_car_add">+ 新增车型</button>
+        </div>
+
+        <div class="hou_admin_error hou_hidden" id="hou_car_error"></div>
+
+        <div class="hou_table_wrap">
+          <table class="hou_table hou_admin_car_table">
+            <thead>
+              <tr>
+                <th>封面</th>
+                <th>品牌</th>
+                <th>车系</th>
+                <th>价格</th>
+                <th>类别</th>
+                <th>排量</th>
+                <th>热门</th>
+                <th>阅读量</th>
+                <th>AI 口碑</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="hou_car_tbody">
+              <tr><td colspan="10" class="hou_table_empty">数据加载中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="hou_car_pagination"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="hou_modal_mask hou_hidden" id="hou_car_modal_mask">
+    <div class="hou_modal hou_admin_modal_wide">
+      <div class="hou_modal_head">
+        <h3 id="hou_car_modal_title">新增车型</h3>
+        <button class="hou_modal_close" type="button" id="hou_car_modal_close" aria-label="关闭">×</button>
+      </div>
+      <div class="hou_modal_body">
+        <div class="hou_admin_form_grid">
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_car_form_brand"><em>*</em>品牌</label>
+            <input class="hou_input" type="text" id="hou_car_form_brand" placeholder="如：比亚迪" maxlength="30">
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_car_form_series"><em>*</em>车系</label>
+            <input class="hou_input" type="text" id="hou_car_form_series" placeholder="如：汉EV" maxlength="40">
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_car_form_price"><em>*</em>价格（万元）</label>
+            <input class="hou_input" type="number" id="hou_car_form_price" min="0.01" step="0.01" placeholder="如：21.98">
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_car_form_cover">封面</label>
+            <select class="hou_select" id="hou_car_form_cover"></select>
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_car_form_type">类别</label>
+            <select class="hou_select" id="hou_car_form_type">
+              <option value="SUV">SUV</option>
+              <option value="轿车">轿车</option>
+              <option value="MPV">MPV</option>
+            </select>
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_car_form_displacement">排量（L）</label>
+            <input class="hou_input" type="number" id="hou_car_form_displacement" min="0" step="0.1" placeholder="纯电车型填 0">
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_car_form_hot">是否热门</label>
+            <select class="hou_select" id="hou_car_form_hot">
+              <option value="false">否</option>
+              <option value="true">是</option>
+            </select>
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_car_form_seats">座位数</label>
+            <input class="hou_input" type="number" id="hou_car_form_seats" min="1" max="9" step="1" placeholder="如：5">
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_car_form_fuel">能源类型</label>
+            <input class="hou_input" type="text" id="hou_car_form_fuel" placeholder="如：纯电 / 插混 / 汽油" maxlength="20">
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_car_form_power">最大功率</label>
+            <input class="hou_input" type="text" id="hou_car_form_power" placeholder="如：180kW" maxlength="20">
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_car_form_range">续航</label>
+            <input class="hou_input" type="text" id="hou_car_form_range" placeholder="如：715km" maxlength="20">
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_car_form_gearbox">变速箱</label>
+            <input class="hou_input" type="text" id="hou_car_form_gearbox" placeholder="如：单速 / E-CVT" maxlength="20">
+          </div>
+          <div class="hou_form_item hou_admin_form_full">
+            <label class="hou_form_label" for="hou_car_form_highlight">亮点</label>
+            <input class="hou_input" type="text" id="hou_car_form_highlight" placeholder="如：刀片电池" maxlength="60">
+          </div>
+          <div class="hou_form_item hou_admin_form_full">
+            <label class="hou_form_label" for="hou_car_form_comment">AI 口碑</label>
+            <textarea class="hou_textarea" id="hou_car_form_comment" rows="6" placeholder="优点、缺点、适合人群…"></textarea>
+            <div class="hou_admin_ai_row">
+              <button class="hou_btn hou_btn_ghost hou_btn_small hou_hidden" type="button" id="hou_car_ai_btn">AI 生成车型口碑评价</button>
+              <span class="hou_admin_ai_tip" id="hou_car_ai_tip">新增车型保存后可调用 AI 生成口碑</span>
+            </div>
+          </div>
+        </div>
+        <div class="hou_form_error" id="hou_car_form_error"></div>
+      </div>
+      <div class="hou_modal_foot">
+        <button class="hou_btn hou_btn_ghost" type="button" id="hou_car_cancel">取消</button>
+        <button class="hou_btn" type="button" id="hou_car_save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="hou_footer">
+    <div class="hou_footer_inner">
+      <div class="hou_footer_col"><h4>汽车之家 · 管理后台</h4><p>姓名：侯雅月 | 学号：24001010428</p><p>《高级网页设计I》三级项目</p></div>
+      <div class="hou_footer_col"><h4>快捷入口</h4><a href="admin-index.html">仪表盘</a><a href="admin-car.html">车型管理</a><a href="admin-article.html">资讯管理</a><a href="admin-user.html">用户管理</a></div>
+    </div>
+    <div class="hou_footer_bottom"><span>© 2026 汽车之家 PC 端模仿与制作</span><span>管理员专用 · Supabase</span></div>
+  </footer>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/hou_common.js"></script>
+  <script src="js/hou_admin.js"></script>
+  <script src="js/hou_admin_car.js"></script>
+</body>
+</html>

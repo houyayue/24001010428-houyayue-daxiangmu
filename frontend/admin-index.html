@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!--
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽车之家 PC 端模仿 · 管理后台数据仪表盘">
+  <title>数据仪表盘 · 汽车之家管理后台</title>
+  <link rel="stylesheet" href="css/hou_common.css?v=20261210">
+  <link rel="stylesheet" href="css/hou_admin.css">
+  <link rel="stylesheet" href="fonts/download/font_5247138_vjeiggmyqu/iconfont.css">
+  <link rel="stylesheet" href="css/hou_admin_index.css">
+</head>
+<body>
+  <header class="hou_header">
+    <div class="hou_header_inner">
+      <a class="hou_logo" href="admin-index.html"><span class="hou_logo_icon">车</span>汽车之家 · 管理后台</a>
+      <nav class="hou_header_nav">
+        <a href="admin-index.html">仪表盘</a>
+        <a href="admin-car.html">车型管理</a>
+        <a href="admin-article.html">资讯管理</a>
+        <a href="admin-user.html">用户管理</a>
+      </nav>
+      <div class="hou_header_user" id="hou_header_user" style="margin-left:auto"><a href="index.html">返回前台</a></div>
+    </div>
+  </header>
+
+  <main class="hou_main">
+    <div class="hou_container hou_admin_layout">
+      <aside id="hou_admin_sidebar"></aside>
+      <section class="hou_admin_content">
+        <div class="hou_admin_page_head">
+          <div>
+            <h1 class="hou_admin_page_title">数据仪表盘</h1>
+            <p class="hou_admin_page_desc">车型、资讯、用户与 AI 对话总览 · <span id="hou_admin_page_user"></span></p>
+          </div>
+          <button class="hou_btn hou_btn_ghost hou_btn_small" type="button" id="hou_index_refresh">刷新数据</button>
+        </div>
+
+        <div class="hou_admin_error hou_hidden" id="hou_index_error"></div>
+
+        <div class="hou_admin_stats">
+          <div class="hou_admin_stat_card hou_admin_stat_card_car">
+            <span>车型总数</span>
+            <strong id="hou_index_total_car">--</strong>
+          </div>
+          <div class="hou_admin_stat_card hou_admin_stat_card_article">
+            <span>资讯总数</span>
+            <strong id="hou_index_total_article">--</strong>
+          </div>
+          <div class="hou_admin_stat_card hou_admin_stat_card_user">
+            <span>注册用户</span>
+            <strong id="hou_index_total_user">--</strong>
+          </div>
+          <div class="hou_admin_stat_card hou_admin_stat_card_chat">
+            <span>AI 对话消息</span>
+            <strong id="hou_index_total_chat">--</strong>
+          </div>
+        </div>
+
+        <div class="hou_admin_charts">
+          <div class="hou_admin_chart_box">
+            <h3>车型类别分布</h3>
+            <div class="hou_admin_chart" id="hou_chart_car_type"></div>
+          </div>
+          <div class="hou_admin_chart_box">
+            <h3>近 7 日新增车型 / 资讯</h3>
+            <div class="hou_admin_chart" id="hou_chart_last7"></div>
+          </div>
+          <div class="hou_admin_chart_box hou_admin_chart_box_full">
+            <h3>资讯分类分布</h3>
+            <div class="hou_admin_chart" id="hou_chart_article_category"></div>
+          </div>
+        </div>
+
+        <div class="hou_table_wrap hou_admin_hot_box">
+          <div class="hou_admin_box_head">
+            <h2>热门车型 TOP 5</h2>
+            <a href="admin-car.html">进入车型管理 →</a>
+          </div>
+          <table class="hou_table">
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>品牌</th>
+                <th>车系</th>
+                <th>指导价</th>
+                <th>阅读量</th>
+              </tr>
+            </thead>
+            <tbody id="hou_index_hot">
+              <tr><td colspan="5" class="hou_table_empty">数据加载中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="hou_footer">
+    <div class="hou_footer_inner">
+      <div class="hou_footer_col"><h4>汽车之家 · 管理后台</h4><p>姓名：侯雅月 | 学号：24001010428</p><p>《高级网页设计I》三级项目</p></div>
+      <div class="hou_footer_col"><h4>快捷入口</h4><a href="admin-index.html">仪表盘</a><a href="admin-car.html">车型管理</a><a href="admin-article.html">资讯管理</a><a href="admin-user.html">用户管理</a></div>
+    </div>
+    <div class="hou_footer_bottom"><span>© 2026 汽车之家 PC 端模仿与制作</span><span>管理员专用 · Supabase</span></div>
+  </footer>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/hou_common.js"></script>
+  <script src="js/hou_admin.js"></script>
+  <script src="js/echarts.min.js"></script>
+  <script src="js/hou_admin_index.js"></script>
+</body>
+</html>

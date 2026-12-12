@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽车之家 PC 端模仿 · 管理后台用户管理">
+  <title>用户管理 · 汽车之家管理后台</title>
+  <link rel="stylesheet" href="css/hou_common.css?v=20261210">
+  <link rel="stylesheet" href="css/hou_admin.css">
+  <link rel="stylesheet" href="fonts/download/font_5247138_vjeiggmyqu/iconfont.css">
+  <link rel="stylesheet" href="css/hou_admin_user.css">
+</head>
+<body>
+  <header class="hou_header">
+    <div class="hou_header_inner">
+      <a class="hou_logo" href="admin-index.html"><span class="hou_logo_icon">车</span>汽车之家 · 管理后台</a>
+      <nav class="hou_header_nav">
+        <a href="admin-index.html">仪表盘</a>
+        <a href="admin-car.html">车型管理</a>
+        <a href="admin-article.html">资讯管理</a>
+        <a href="admin-user.html">用户管理</a>
+      </nav>
+      <div class="hou_header_user" id="hou_header_user" style="margin-left:auto"><a href="index.html">返回前台</a></div>
+    </div>
+  </header>
+
+  <main class="hou_main">
+    <div class="hou_container hou_admin_layout">
+      <aside id="hou_admin_sidebar"></aside>
+      <section class="hou_admin_content">
+        <div class="hou_admin_toolbar">
+          <input class="hou_input" type="text" id="hou_user_keyword" placeholder="搜索昵称 / 手机号" maxlength="30">
+          <select class="hou_select" id="hou_user_role_filter">
+            <option value="">全部角色</option>
+            <option value="user">普通用户</option>
+            <option value="admin">管理员</option>
+          </select>
+          <select class="hou_select" id="hou_user_status_filter">
+            <option value="">全部状态</option>
+            <option value="active">正常</option>
+            <option value="disabled">已禁用</option>
+          </select>
+          <button class="hou_btn hou_btn_ghost" type="button" id="hou_user_search">查询</button>
+        </div>
+
+        <div class="hou_admin_error hou_hidden" id="hou_user_error"></div>
+
+        <div class="hou_table_wrap">
+          <table class="hou_table hou_admin_user_table">
+            <thead>
+              <tr>
+                <th>昵称</th>
+                <th>手机号</th>
+                <th>角色</th>
+                <th>状态</th>
+                <th>注册时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="hou_user_tbody">
+              <tr><td colspan="6" class="hou_table_empty">数据加载中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="hou_user_pagination"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="hou_footer">
+    <div class="hou_footer_inner">
+      <div class="hou_footer_col"><h4>汽车之家 · 管理后台</h4><p>姓名：侯雅月 | 学号：24001010428</p><p>《高级网页设计I》三级项目</p></div>
+      <div class="hou_footer_col"><h4>快捷入口</h4><a href="admin-index.html">仪表盘</a><a href="admin-car.html">车型管理</a><a href="admin-article.html">资讯管理</a><a href="admin-user.html">用户管理</a></div>
+    </div>
+    <div class="hou_footer_bottom"><span>© 2026 汽车之家 PC 端模仿与制作</span><span>管理员专用 · Supabase</span></div>
+  </footer>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/hou_common.js"></script>
+  <script src="js/hou_admin.js"></script>
+  <script src="js/hou_admin_user.js"></script>
+</body>
+</html>

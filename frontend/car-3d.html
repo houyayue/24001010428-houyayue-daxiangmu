@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<!--
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-12 | 大模型：DeepSeek-V4.1-Flash
+页面说明：汽车之家 PC 端扩展页 —— Three.js 立体 3D 展车台
+  · 按官方车身尺寸 + 侧视轮廓控制点做参数化放样建模，车身有真实体积与厚度，非图片旋转、非方块拼接
+  · 独立部件：车身、座舱玻璃、车顶、前/后挡风玻璃、四轮（胎体+轮毂+刹车盘）、轮拱饰条、车灯、后视镜、门把手
+  · 交互：鼠标拖拽 360° 旋转、滚轮缩放、空闲自动旋转；切换车型只替换模型，不重建展台与灯光
+  · 当前样本：特斯拉 Model 3 焕新版（后续车型按同一配置表扩展）
+模型说明：本页为程序化参数化建模，未使用外部 .glb/.gltf 文件
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽车之家 PC 端 3D 展车台，Three.js 参数化立体车模，支持切换车型、拖拽旋转与滚轮缩放。">
+  <title>3D 展车台 · 汽车之家</title>
+  <link rel="stylesheet" href="css/hou_common.css?v=20261212">
+  <link rel="stylesheet" href="fonts/download/font_5247138_vjeiggmyqu/iconfont.css">
+  <style>
+    /* 姓名：侯雅月 | 学号：24001010428 | 时间：2026-12-12 | 大模型：DeepSeek-V4.1-Flash */
+    .hou_car3d_main {
+      padding: 28px 0 60px;
+      background:
+        radial-gradient(900px 420px at 18% -10%, rgba(230, 0, 18, 0.16), transparent 62%),
+        radial-gradient(760px 380px at 92% 0%, rgba(46, 92, 255, 0.14), transparent 60%),
+        #0a0c11;
+      min-height: calc(100vh - 220px);
+    }
+
+    .hou_car3d_heading { margin: 18px 0 22px; }
+    .hou_car3d_eyebrow { margin: 0 0 10px; color: #ff5a63; font-size: 12px; letter-spacing: 3px; font-weight: 700; }
+    .hou_car3d_title { margin: 0 0 10px; color: #fff; font-size: 40px; line-height: 1.15; letter-spacing: 1px; }
+    .hou_car3d_title span { color: #ff2b3a; }
+    .hou_car3d_subtitle { margin: 0; color: rgba(255, 255, 255, 0.6); font-size: 14px; line-height: 1.8; }
+
+    .hou_car3d_toolbar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 14px;
+      margin: 0 0 16px; padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px;
+      background: rgba(18, 22, 30, 0.82);
+    }
+    .hou_car3d_toolbar_label { color: rgba(255, 255, 255, 0.72); font-size: 13px; font-weight: 600; }
+    .hou_car3d_select {
+      min-width: 280px; height: 40px; padding: 0 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px;
+      background: #0f131a; color: #fff; font-size: 14px; outline: none; cursor: pointer;
+    }
+    .hou_car3d_select:focus { border-color: #ff2b3a; box-shadow: 0 0 0 3px rgba(255, 43, 58, 0.18); }
+    .hou_car3d_reset {
+      height: 40px; padding: 0 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px;
+      background: transparent; color: rgba(255, 255, 255, 0.82);
+      font-size: 13px; cursor: pointer;
+      transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+    }
+    .hou_car3d_reset:hover { border-color: #ff2b3a; color: #fff; background: rgba(255, 43, 58, 0.12); }
+    .hou_car3d_toolbar_note { color: rgba(255, 255, 255, 0.42); font-size: 12px; }
+
+    .hou_car3d_stage {
+      position: relative; height: 620px;
+      border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(760px 420px at 50% 78%, rgba(255, 43, 58, 0.18), transparent 64%),
+        radial-gradient(620px 360px at 50% 20%, rgba(48, 84, 220, 0.16), transparent 60%),
+        #07080c;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+    }
+    .hou_car3d_canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    .hou_car3d_canvas:active { cursor: grabbing; }
+
+    .hou_car3d_loading {
+      position: absolute; inset: 0; z-index: 3;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      background: rgba(6, 8, 12, 0.78); color: rgba(255, 255, 255, 0.78);
+      font-size: 14px; letter-spacing: 1px; transition: opacity 0.3s ease;
+    }
+    .hou_car3d_spinner {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 3px solid rgba(255, 43, 58, 0.2); border-top-color: #ff2b3a;
+      animation: hou_car3d_spin 0.9s linear infinite;
+    }
+    @keyframes hou_car3d_spin { to { transform: rotate(360deg); } }
+
+    .hou_car3d_error {
+      position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+      max-width: 78%; padding: 12px 18px; z-index: 4;
+      border: 1px solid rgba(255, 43, 58, 0.5); border-radius: 10px;
+      background: rgba(60, 8, 14, 0.92); color: #ffb3b8;
+      font-size: 13px; line-height: 1.7;
+    }
+
+    .hou_car3d_info {
+      position: absolute; left: 24px; bottom: 24px; min-width: 320px; max-width: 420px; z-index: 2;
+      padding: 16px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12); border-left: 3px solid #ff2b3a;
+      border-radius: 12px; background: rgba(10, 13, 19, 0.84); backdrop-filter: blur(8px);
+    }
+    .hou_car3d_info_name { margin: 0 0 10px; color: #fff; font-size: 20px; font-weight: 700; }
+    .hou_car3d_info_chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hou_car3d_chip {
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 43, 58, 0.14); color: #ff8f96;
+      font-size: 12px; letter-spacing: 0.5px;
+    }
+    .hou_car3d_chip--blue { background: rgba(66, 112, 255, 0.16); color: #9fb8ff; }
+    .hou_car3d_chip--gray { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.72); }
+    .hou_car3d_hint {
+      position: absolute; right: 24px; bottom: 26px; z-index: 2;
+      color: rgba(255, 255, 255, 0.42); font-size: 12px; letter-spacing: 1px;
+    }
+
+    .hou_car3d_section_title { margin: 42px 0 16px; color: #fff; font-size: 22px; }
+    .hou_car3d_sources { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .hou_car3d_source {
+      padding: 16px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px;
+      background: rgba(18, 22, 30, 0.72);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .hou_car3d_source:hover { transform: translateY(-4px); border-color: rgba(255, 43, 58, 0.5); }
+    .hou_car3d_source h3 { margin: 0 0 8px; color: #fff; font-size: 15px; }
+    .hou_car3d_source p { margin: 0 0 8px; color: rgba(255, 255, 255, 0.55); font-size: 12px; line-height: 1.7; }
+    .hou_car3d_source a { color: #ff7a82; font-size: 12px; text-decoration: none; word-break: break-all; }
+    .hou_car3d_source a:hover { text-decoration: underline; }
+
+    .hou_car3d_spec { width: 100%; border-collapse: collapse; margin-top: 4px; }
+    .hou_car3d_spec th, .hou_car3d_spec td {
+      padding: 9px 12px; text-align: left; font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .hou_car3d_spec th { color: rgba(255, 255, 255, 0.45); font-weight: 600; width: 130px; }
+
+    .hou_car3d_notice {
+      margin-top: 26px; padding: 18px 22px;
+      border: 1px dashed rgba(255, 255, 255, 0.16); border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      color: rgba(255, 255, 255, 0.58); font-size: 13px; line-height: 1.9;
+    }
+    .hou_car3d_notice strong { color: #ff9aa1; }
+    .hou_hidden { display: none !important; }
+
+    @media (max-width: 1000px) {
+      .hou_car3d_stage { height: 480px; }
+      .hou_car3d_sources { grid-template-columns: repeat(2, 1fr); }
+      .hou_car3d_info { position: static; margin: 14px; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hou_header">
+    <div class="hou_header_inner">
+      <a class="hou_logo" href="index.html"><span class="hou_logo_icon">车</span>汽车之家</a>
+      <nav class="hou_header_nav">
+        <a href="index.html">首页</a>
+        <a href="car-list.html">车型</a>
+        <a href="article-list.html">资讯</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <div class="hou_header_search"><input type="text" placeholder="搜索品牌 / 车系"><button type="button">搜索</button></div>
+      <div class="hou_header_user" id="hou_header_user"></div>
+    </div>
+  </header>
+
+  <main class="hou_main hou_car3d_main">
+    <div class="hou_container">
+      <div class="hou_breadcrumb">
+        <a href="index.html">首页</a><span>&gt;</span><a href="car-list.html">车型</a><span>&gt;</span><span>3D 展车台</span>
+      </div>
+
+      <div class="hou_car3d_heading">
+        <p class="hou_car3d_eyebrow">AUTOHOME · 3D SHOWROOM</p>
+        <h1 class="hou_car3d_title">3D <span>展车台</span></h1>
+        <p class="hou_car3d_subtitle">按官方车身尺寸与侧视轮廓参数化放样生成的立体车模：车身有体积和厚度，含座舱玻璃、车顶、挡风玻璃、四个车轮、轮拱、车灯与后视镜等独立部件。按住拖动可 360° 旋转车身，滚轮缩放，松手后自动旋转。</p>
+      </div>
+
+      <div class="hou_car3d_toolbar">
+        <label class="hou_car3d_toolbar_label" for="hou_car3d_select">选择车型</label>
+        <select class="hou_car3d_select" id="hou_car3d_select"></select>
+        <button class="hou_car3d_reset" id="hou_car3d_reset" type="button">复位视角</button>
+        <span class="hou_car3d_toolbar_note">当前为样例阶段：仅 Model 3 完成建模，其余车型按同一配置表后续扩展</span>
+      </div>
+
+      <div class="hou_car3d_stage" id="hou_car3d_stage">
+        <canvas class="hou_car3d_canvas" id="hou_car3d_canvas"></canvas>
+        <div class="hou_car3d_loading" id="hou_car3d_loading">
+          <span class="hou_car3d_spinner"></span>
+          <p id="hou_car3d_loading_text">正在初始化 3D 展台…</p>
+        </div>
+        <div class="hou_car3d_error hou_hidden" id="hou_car3d_error"></div>
+        <div class="hou_car3d_info">
+          <h2 class="hou_car3d_info_name" id="hou_car3d_info_name">--</h2>
+          <div class="hou_car3d_info_chips">
+            <span class="hou_car3d_chip" id="hou_car3d_info_price">--</span>
+            <span class="hou_car3d_chip" id="hou_car3d_info_range">--</span>
+            <span class="hou_car3d_chip hou_car3d_chip--blue" id="hou_car3d_info_energy">--</span>
+            <span class="hou_car3d_chip hou_car3d_chip--gray" id="hou_car3d_info_size">--</span>
+            <span class="hou_car3d_chip hou_car3d_chip--gray" id="hou_car3d_info_mode">--</span>
+          </div>
+        </div>
+        <div class="hou_car3d_hint">拖动旋转 · 滚轮缩放 · 自动旋转</div>
+      </div>
+
+      <h2 class="hou_car3d_section_title">建模依据</h2>
+      <div class="hou_car3d_sources">
+        <div class="hou_car3d_source">
+          <h3>车身尺寸（官方参数）</h3>
+          <table class="hou_car3d_spec">
+            <tr><th>长 × 宽 × 高</th><td>4720 × 1848 × 1442 mm</td></tr>
+            <tr><th>轴距</th><td>2875 mm</td></tr>
+            <tr><th>前 / 后轮距</th><td>1584 / 1584 mm</td></tr>
+            <tr><th>最小离地间隙</th><td>138 mm</td></tr>
+          </table>
+          <p style="margin-top:10px;">建模时按 1:1 米制比例换算，轮心位置、轮拱半径、车顶最高点、腰线高度均由上述参数推导。</p>
+          <a href="https://www.tesla.cn/model3" target="_blank" rel="noopener">tesla.cn/model3 · 特斯拉中国官网</a>
+        </div>
+        <div class="hou_car3d_source">
+          <h3>轮廓参考</h3>
+          <p>侧视轮廓（车头下压角、A 柱倾角、车顶弧线、快背后风挡角度、车尾高度）参照自由许可实拍照片拟合，未使用汽车之家带防盗链的原图。</p>
+          <a href="https://commons.wikimedia.org/wiki/File:Tesla_Model_3_(2023),_long_range,_Japan,_left-side.jpg" target="_blank" rel="noopener">commons.wikimedia.org · Tesla Model 3 left side</a>
+          <p style="margin-top:8px;">作者：Kazyakuruma ｜ 许可：CC0 1.0（可商用）</p>
+        </div>
+        <div class="hou_car3d_source">
+          <h3>建模方式</h3>
+          <p>程序化参数化建模，未使用外部 .glb / .gltf 文件。</p>
+          <p>按侧视轮廓沿车长放样约 295 个截面环：上沿取机盖、A 柱、车顶弧线、快背与尾箱，下沿取底裙并直接在前后轮心处开挖轮拱，截面为带圆角的车身剖面，座舱段横向收窄形成侧倾车窗面。</p>
+          <p>文件位置：frontend/js/hou_car3d.js</p>
+        </div>
+      </div>
+
+      <div class="hou_car3d_notice">
+        <strong>关于“每种车型都有独立 3D 模型”：</strong>现代在售车型没有公开免费的官方三视图工程图，本项目采用「官方尺寸 + 侧视轮廓控制点」的参数化建模方式，每个车型对应一份独立配置（尺寸、腰线、车顶弧线、车宽变化、车漆与灯型），切换时按配置重新生成专属模型，不会用通用方块车冒充。当前仅完成特斯拉 Model 3 焕新版样例，其余车型在下拉框中标注“模型待制作”并置灰。<br>
+        <strong>批量扩展方式：</strong>在 js/hou_car3d.js 顶部的 HOU_CAR3D_MODELS 中新增一项配置（hou_size 尺寸 + hou_beltline 腰线 + hou_roof 车顶线 + hou_width 车宽线 + hou_paint 车漆），把 hou_ready 设为 true 即可，展台、灯光、控制器与交互逻辑全部复用。若后续取得授权的高精度 .glb 模型，可在同一配置表增加 hou_model_url 字段，用 GLTFLoader 替换模型来源，同样只替换模型对象。<br>
+        <strong>版权说明：</strong>参考图片来自 Wikimedia Commons 自由许可图库（CC0 可商用，CC BY-SA 需署名），仅用于课程演示；车型外观与商标归特斯拉公司所有，请勿用于商业宣传。
+      </div>
+    </div>
+  </main>
+
+  <footer class="hou_footer">
+    <div class="hou_footer_inner">
+      <div class="hou_footer_col"><h4>汽车之家 · 课程项目</h4><p>姓名：侯雅月 | 学号：24001010428</p><p>《高级网页设计I》三级项目</p></div>
+      <div class="hou_footer_col"><h4>快速导航</h4><a href="index.html">首页</a><a href="car-list.html">车型列表</a><a href="article-list.html">汽车资讯</a></div>
+      <div class="hou_footer_col"><h4>账号</h4><a href="login.html">登录</a><a href="register.html">注册</a><a href="profile.html">个人中心</a></div>
+      <div class="hou_footer_col"><h4>说明</h4><p>本项目为教学模仿练习</p><p>3D 渲染使用本地 Three.js</p></div>
+    </div>
+    <div class="hou_footer_bottom"><span>© 2026 汽车之家 PC 端模仿与制作</span><span>HTML5 · CSS3 · ES6+ · Three.js</span></div>
+  </footer>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/hou_common.js"></script>
+  <script src="js/three.min.js"></script>
+  <script src="js/hou_car3d.js?v=20261212"></script>
+</body>
+</html>

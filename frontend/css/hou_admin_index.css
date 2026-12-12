@@ -1,0 +1,102 @@
+@charset "UTF-8";
+/*
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：后台仪表盘页面样式
+*/
+
+.hou_admin_page_head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.hou_admin_page_title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--hou_text);
+}
+
+.hou_admin_page_desc {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--hou_text_light);
+}
+
+.hou_admin_stat_card_car {
+  border-left-color: #e60012;
+}
+
+.hou_admin_stat_card_article {
+  border-left-color: #ff6700;
+}
+
+.hou_admin_stat_card_user {
+  border-left-color: #2f6fed;
+}
+
+.hou_admin_stat_card_chat {
+  border-left-color: #13a05a;
+}
+
+.hou_admin_chart_box_full {
+  grid-column: 1 / -1;
+}
+
+.hou_admin_hot_box {
+  margin-top: 0;
+}
+
+.hou_admin_box_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--hou_border);
+}
+
+.hou_admin_box_head h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hou_admin_box_head a {
+  font-size: 13px;
+  color: var(--hou_text_sub);
+}
+
+.hou_admin_box_head a:hover {
+  color: var(--hou_red);
+}
+
+.hou_admin_hot_box .hou_table th {
+  padding: 10px 20px;
+}
+
+.hou_admin_hot_box .hou_table td {
+  padding: 12px 20px;
+}
+
+.hou_admin_rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f2f2f2;
+  color: var(--hou_text_sub);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hou_admin_rank_top {
+  background: var(--hou_red);
+  color: #fff;
+}
+
+.hou_admin_views {
+  color: var(--hou_text_sub);
+}

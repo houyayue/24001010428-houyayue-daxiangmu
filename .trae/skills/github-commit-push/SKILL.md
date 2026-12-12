@@ -45,7 +45,15 @@ powershell -ExecutionPolicy Bypass -File .trae\skills\github-commit-push\scripts
 powershell -ExecutionPolicy Bypass -File .trae\skills\github-commit-push\scripts\hou_git_push.ps1 -SkipCommit
 ```
 
-脚本会依次完成：校验仓库 → 配置/校正 `origin` → 校正 `.gitignore` → `git add -A` 并提交 → `git push -u origin master`。
+脚本会依次完成：校验仓库 → 配置/校正 `origin` → 校正 `.gitignore` → `git add -A` 并提交 → 探测远程连通性 → `git push -u origin master`。
+
+本机 22 端口被网络阻断，`ssh -p 22 git@github.com` 会连接被拒。脚本已内置回退：探测失败时自动改用 `ssh -p 443 -o HostName=ssh.github.com`，不需要改 `~/.ssh/config`，也不需要改远程地址。
+
+## 维护注意
+
+- 修改 `scripts/hou_git_push.ps1` 后必须保存为 **UTF-8 with BOM**。PowerShell 5 会把无 BOM 的 UTF-8 当 ANSI 读取，脚本里的中文会被解析成乱码并直接报语法错误。
+- 提交信息统一由脚本写入临时 UTF-8 文件后经 `git commit -F` 传入，避免 PowerShell 5 向 git 传中文参数时乱码；手工提交时同样建议用 `-F`。
+
 
 ## 成功判据
 

@@ -1,0 +1,145 @@
+=====================================================
+高级网页设计I 三级项目
+项目名称：汽车之家的模仿和制作
+=====================================================
+一、项目基本信息
+1. 开发平台：PC端网站（不做响应式，仅适配PC浏览器）
+2. 后端路径：路径A Node.js Express + MySQL
+3. 开发人员：【侯雅月】
+4. 学号：【24001010428】
+5. Git仓库地址：【https://github.com/houyayue/24001010428-houyayue-daxiangmu.git】
+
+二、技术栈
+前端：HTML5、CSS3、原生JavaScript ES6+
+允许库：Swiper（本地）、ECharts（本地）、animate.css（本地）、iconfont字体（本地fonts目录）
+后端：Node.js + Express
+数据库：MySQL
+规范约束：禁止Vue、React、jQuery、Bootstrap，禁止CDN，全部静态资源存放本地images、fonts文件夹。
+
+三、前台页面清单（共8个前台页面）
+1. index.html          首页（一级页面，包含语音提问录音按钮）
+2. car-list.html       车型列表页（二级）
+3. car-detail.html     车型详情页（三级，URL传参id加载数据；展示AI生成的车型口碑评价；底部展示自研算法相似车型推荐）
+4. article-list.html   资讯文章列表页
+5. article-detail.html 资讯详情页
+6. login.html          登录页面
+7. register.html      注册页面
+8. profile.html        个人中心（我的）
+每个页面统一包含页头header、主体main、页脚footer，设置正确viewport。
+
+四、后台管理页面（不计入前台8页）
+1. admin-index.html    仪表盘首页（ECharts图表，接口真实数据驱动）
+2. admin-car.html      车型管理（CRUD、搜索、分页；内置【AI生成车型口碑评价】按钮，需要管理员token鉴权）
+3. admin-article.html  资讯文章管理（CRUD、搜索、分页）
+4. admin-user.html     用户管理（CRUD、搜索、分页）
+鉴权规则：访问后台页面检查localStorage中的token；未登录直接跳转login.html；所有/admin/*接口需要在请求头携带token，未登录返回code:401。
+
+五、数据库实体（3张核心数据表）
+1. lisi_user    用户表：存储账号密码（密码加密存储）、手机号、创建时间等
+2. lisi_car     车型表：品牌、车系、价格、封面图片、配置参数、是否热门、create_time；扩展字段：car_type(车型类别SUV/轿车/MPV)、displacement(排量)、ai_comment text（LLM生成车型口碑评价）
+3. lisi_article 汽车资讯表：标题、封面、正文、category分类、view_count阅读量、create_time
+
+六、接口说明
+接口统一返回JSON格式：
+成功：{"code":0,"message":"ok","data":{...}}
+未登录：{"code":401,"message":"未登录，请登录","data":null}
+
+主要接口列表：
+GET  /api/car/list         车型分页列表
+GET  /api/car/detail?id=xx 车型详情
+GET  /api/car/search       车型关键词搜索
+GET  /api/article/list    资讯列表
+GET  /api/article/detail  资讯详情
+POST /api/user/login      用户登录，返回token
+POST /api/user/register   用户注册，密码加密
+后台接口 /api/admin/* 全部需要token鉴权
+GET  /api/admin/stat/data 仪表盘统计数据接口
+
+POST /api/ai/asrVoiceQuestion        LLM1：云端ASR语音转文字，语音提问购车需求（公开接口）
+POST /api/admin/car/aiGenComment     LLM2：云端大模型生成车型口碑评价（需管理员token鉴权）
+GET  /api/car/recommend?id=xx        自研加权相似度算法，获取相似车型推荐
+
+七、JS交互效果（共6项基础JS效果，另含扩展交互）
+1. 首页轮播图：Swiper实现，自动播放+点击指示点切换
+2. Tab选项卡：首页车型分类点击切换内容
+3. 表单校验：登录、注册页面submit事件正则校验
+4. localStorage本地存储：token登录态、浏览历史、搜索记录
+5. scroll滚动监听：导航吸顶、返回顶部按钮显示隐藏
+6. 搜索过滤：列表页输入关键词回车发起搜索请求
+
+扩展交互：首页录音采集、语音提问弹窗交互；后台AI生成评价按钮交互；算法推荐卡片渲染。
+
+八、动画效果（3处，覆盖transition、animation、canvas两类以上）
+1. transition：车型卡片hover上浮+阴影过渡，0.3s ease
+2. animation：首页标签呼吸闪烁循环动画
+3. Canvas：首页粒子背景动画，requestAnimationFrame绘制粒子
+
+九、LLM大模型调用功能（共2项云端API；LLM1为语音识别能力，LLM2为文本生成能力；密钥全部存放后端.env，前端绝不暴露API密钥，本地不部署大模型）
+LLM功能1：首页语音提问‑ASR语音转文字【云端API调用，前台index.html】
+功能位置：首页index.html，录音麦克风按钮弹窗
+业务描述：用户点击录音按钮，浏览器MediaRecorder采集麦克风音频；音频文件提交后端接口/api/ai/asrVoiceQuestion；后端把音频转发云端ASR语音识别API，将语音转换成文本购车问题；后端拿着识别出来的文本查询车型数据库，组装提示词调用大模型得到购车建议，把文字建议返回前端展示。
+权限：前台公开接口，不需要管理员token；音频、大模型请求全部经过Node.js后端转发，前端不直接访问云端接口。
+
+LLM功能2：后台AI生成车型口碑评价【云端文本大模型API调用，后台admin‑car.html】
+功能位置：后台车型新增/编辑页面 admin‑car.html
+业务描述：管理员选定当前车型，读取车型品牌、价格、配置信息，点击【AI生成车型口碑评价】按钮；后端将车型参数组装prompt提交云端文本大模型API；大模型输出该车型的用户口碑，包含优点、缺点、适合购买人群；生成内容回填表单ai_comment文本域，管理员可以二次修改，保存入库lisi_car表ai_comment字段；前台车型详情页car‑detail.html展示这份AI生成口碑评价。
+权限：接口/api/admin/car/aiGenComment必须携带管理员token鉴权，仅登录管理员可调用。
+安全处理：两项LLM功能的API密钥全部存放在后端.env环境变量，前端抓包无法拿到密钥；完全依赖云端API，项目本地不需要任何模型文件。
+
+十、自研业务算法模块（1套加权相似度推荐算法，原生JS手写实现，不调用第三方大模型接口）
+算法名称：车型加权相似度推荐算法
+功能位置：车型详情页car‑detail.html页面底部【算法为你推荐相似车型】板块
+业务描述：访问车型详情时，携带车型id请求后端接口/api/car/recommend，后端执行自研算法计算库中其他车型与当前车型的相似度，输出排序后的相似车型列表给前端渲染。
+
+算法计算规则：
+输入：当前车型id，读取当前车型的 价格、车型类别(car_type)、排量(displacement)
+1、遍历数据库全部车型数据，排除当前打开车型；
+2、三维度加权打分：
+   - 价格相似度（权重0.5）：价格差值越小得分越高
+   - 车型类别相似度（权重0.3）：同为SUV/轿车/MPV获得高分
+   - 排量相似度（权重0.2）：排量数值越接近得分越高
+3、加权求和得到每条车型总相似度score；
+4、按score降序排序，取前4条作为相似推荐结果返回前端。
+
+十一、项目目录说明
+project-carhome/
+├── *.html                 所有html页面
+├── agents.md              项目命名、目录、代码风格约定
+├── README.md              项目简介、运行步骤
+├── css/                   全局样式文件（以本人拼音命名.css）
+├── js/                    前端脚本，common.js封装fetch、token拦截
+├── images/                图片素材全部本地
+├── fonts/                 iconfont字体文件本地
+└── backend/               Node.js后端代码、sql建表文件
+
+十二、运行说明
+1. 导入backend/sql下的sql数据库脚本到MySQL（包含lisi_car新增字段：car_type、displacement、ai_comment）
+2. 进入backend目录执行npm install安装依赖
+3. 修改.env配置数据库账号密码、云端ASR语音识别API密钥、文本大模型API密钥
+4. node app.js 启动后端服务
+5. 使用VSCode的Live Server打开前端index.html访问网站；首页语音功能需要浏览器麦克风权限，需要localhost环境。
+6. 本项目两项LLM全部调用云端API，需要网络访问云端服务；算法模块无需额外第三方服务，导入数据库字段即可直接运行。
+
+十三、提交物清单
+1. 源码压缩包：学号-姓名.zip，排除node_modules、.env
+2. agents.md、README.md
+3. 学号-姓名-prompt.md   AI提示词记录，不少于10条（包含ASR之后购车咨询prompt、生成车型口碑评价prompt，以及调试修改记录）
+4. 学号-姓名-interface.md 接口文档（新增2个LLM接口、1个算法接口补充请求与响应示例）
+5. 学号-姓名-database.md 数据库文档（记录lisi_car新增字段 car_type、displacement、ai_comment）
+6. 数据库导出sql文件
+7. 演示视频：学号-姓名.mp4（时长1‑3分钟 MP4；演示：项目介绍、前台、后台、LLM1语音提问识别输出购车建议、LLM2后台AI生成车型口碑评价并在前台详情页展示、自研算法推荐效果）
+8. 项目报告docx+pdf
+
+十四、自查重点（避免扣分）
+1. 所有资源本地，禁止CDN链接
+2. 详情页通过URLSearchParams解析id获取数据，禁止写死
+3. 仪表盘图表数据来自统计接口，禁止写死静态数据
+4. 清除token测试后台访问，确认鉴权拦截生效
+5. 文件目录全部英文，不使用中文文件名
+6. 密码加密存储，实现登录注册高阶功能
+7. LLM具备实际业务功能，不是单纯静态界面
+8. 根目录存在agents.md，不为空文件
+9. 两项云端LLM功能，密钥存后端.env，前端绝不泄露密钥；一个语音识别，一个文本生成。
+10. 车型推荐为后端手写加权相似度算法，不可直接调用大模型充当推荐逻辑
+11. /api/car/recommend接口由后端执行算法运算，返回计算完成后的推荐数据
+12. 首页语音录音功能依赖浏览器MediaRecorder麦克风权限。

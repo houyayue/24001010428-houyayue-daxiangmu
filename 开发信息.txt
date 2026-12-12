@@ -1,0 +1,15 @@
+githab仓库地址：https://github.com/houyayue/24001010428-houyayue-daxiangmu.git
+管理端首页地址：http://localhost:8000/admin-index.html
+后台管理员账号：admin@hou.com / HouAdmin123
+硅基流动api-key：
+curl --request POST \
+  --url https://api.siliconflow.cn/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "messages": [
+      {"role": "system", "content": "You are a helpful assistant."},
+      {"role": "user", "content": "Hello, please introduce yourself."}
+    ]
+  }'

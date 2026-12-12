@@ -1,116 +1,691 @@
 <!DOCTYPE html>
 <!--
 姓名：侯雅月 | 学号：24001010428
-时间：2026-11-30 | 大模型：Kimi-K3.1-Pro
+时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+页面说明：汽车之家 PC 端首页复刻（顶栏 / 搜索头部 / 左侧频道栏 / 选车 / 今日焦点 / 视频 / 文章 / 论坛 / 车型库 / 口碑 / 优惠 / 二手车 / 车友会 / 金融 / 榜单 / 页脚）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HOU 优选商城项目首页与页面导航，由侯雅月设计开发。">
-  <title>HOU 优选商城 · 项目导航</title>
-  <link rel="stylesheet" href="css/index.css">
+  <meta name="description" content="汽车之家 PC 端模仿与制作：车型、资讯、论坛、口碑、优惠与 AI 购车顾问。">
+  <title>汽车之家_看车·买车·用车·换车_汽车之家</title>
+  <link rel="stylesheet" href="css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/hou_common.css?v=20261210">
+  <link rel="stylesheet" href="css/animate.min.css">
+  <link rel="stylesheet" href="fonts/download/font_5247138_vjeiggmyqu/iconfont.css">
+  <link rel="stylesheet" href="css/hou_chat.css">
+  <link rel="stylesheet" href="css/hou_index.css?v=20261210b">
 </head>
-<body class="hou_page">
-  <canvas id="hou_background_canvas" class="hou_background_canvas" aria-hidden="true"></canvas>
-  <div class="hou_pointer_glow" aria-hidden="true"></div>
-  <div class="hou_noise" aria-hidden="true"></div>
-
-  <div class="hou_page_shell">
-    <header class="hou_topbar">
-      <a class="hou_brand" href="index.html" aria-label="HOU 优选商城首页">
-        <span class="hou_brand_mark">H</span>
-        <span class="hou_brand_text">HOU<span>优选</span></span>
-      </a>
-      <div class="hou_student_badge" aria-label="开发者信息">
-        <span class="hou_student_name">侯雅月</span>
-        <span class="hou_student_divider" aria-hidden="true"></span>
-        <span class="hou_student_id">24001010428</span>
+<body class="hou_ah_page">
+  <div class="hou_ah_topbar">
+    <div class="hou_ah_topbar_inner">
+      <div class="hou_ah_topbar_left">
+        <a href="index.html">汽车之家</a>
+        <a href="car-list.html">选车</a>
+        <a href="car-list.html">报价</a>
+        <a href="article-list.html">论坛</a>
+        <a href="car-list.html">经销商</a>
       </div>
-    </header>
+      <div class="hou_ah_topbar_right">
+        <a href="profile.html">我的汽车之家</a>
+        <a href="login.html">登录</a>
+        <a href="register.html">注册</a>
+        <a href="admin-index.html">后台管理</a>
+      </div>
+    </div>
+  </div>
 
-    <main class="hou_main">
-      <section class="hou_hero" aria-labelledby="hou_hero_title">
-        <div class="hou_hero_copy">
-          <p class="hou_eyebrow"><span class="hou_status_dot" aria-hidden="true"></span> E-COMMERCE EXPERIENCE · 2026</p>
-          <h1 id="hou_hero_title" class="hou_hero_title">发现好物，<br><span>从这里开始。</span></h1>
-          <p class="hou_hero_description">一个关于品质、灵感与便捷购物体验的电商项目。以简洁界面连接每一件值得选择的商品。</p>
+  <header class="hou_ah_header">
+    <div class="hou_ah_header_inner">
+      <a class="hou_ah_logo" href="index.html">汽车之家<span>.com</span></a>
+      <div class="hou_ah_city">大连 <em>晴 12℃</em></div>
+      <form class="hou_ah_search" id="hou_ah_search_form" action="car-list.html" method="get">
+        <select name="type" aria-label="搜索类型">
+          <option value="car">综合</option>
+          <option value="car">车型</option>
+          <option value="article">文章</option>
+          <option value="forum">论坛</option>
+        </select>
+        <input type="text" name="keyword" id="hou_ah_search_input" placeholder="吉利银河M8上市 限时16.98万起" autocomplete="off">
+        <button type="submit">搜索</button>
+      </form>
+      <div class="hou_ah_header_user" id="hou_header_user"></div>
+      <div class="hou_ah_header_tools">
+        <a href="profile.html"><i class="iconfont icon-wenzhang"></i>发布作品</a>
+        <a href="index.html"><i class="iconfont icon-store"></i>下载APP</a>
+        <a href="index.html"><i class="iconfont icon-xitong"></i>小程序</a>
+        <a href="login.html"><i class="iconfont icon-dianzan"></i>认证</a>
+        <a href="#hou_page_nav"><i class="iconfont icon-xiaoyuanquan"></i>更多</a>
+      </div>
+    </div>
+    <div class="hou_ah_hotwords hou_ah_header_inner" style="height:auto;padding-bottom:8px;">
+      <span>热门搜索：</span>
+      <a href="car-list.html?keyword=汉EV">汉EV</a>
+      <a href="car-list.html?keyword=Model%20Y">Model Y</a>
+      <a href="car-list.html?keyword=理想L7">理想L7</a>
+      <a href="car-list.html?keyword=小米SU7">小米SU7</a>
+      <a href="car-list.html?keyword=凯美瑞">凯美瑞</a>
+      <a href="car-list.html?keyword=CR-V">CR-V</a>
+    </div>
+  </header>
 
-          <dl class="hou_project_meta">
-            <div class="hou_meta_item">
-              <dt>项目名称</dt>
-              <dd>HOU 优选商城</dd>
-            </div>
-            <div class="hou_meta_item">
-              <dt>项目类别</dt>
-              <dd>自选 · 电商/商城</dd>
-            </div>
-            <div class="hou_meta_item">
-              <dt>开发者</dt>
-              <dd>侯雅月 · 24001010428</dd>
-            </div>
-          </dl>
+  <div class="hou_ah_body">
+    <aside class="hou_ah_rail">
+      <a class="is-active" href="index.html"><i class="iconfont icon-shouye"></i>首页</a>
+      <a href="car-list.html" data-more="1"><i class="iconfont icon-xuanche"></i>选车</a>
+      <a href="car-list.html"><i class="iconfont icon-guojiabutie"></i>国家补贴</a>
+      <a href="car-list.html"><i class="iconfont icon-tuku"></i>图库</a>
+      <a href="car-list.html"><i class="iconfont icon-31paixingbang"></i>排行榜</a>
+      <a href="article-list.html"><i class="iconfont icon-dengpao"></i>每日热榜</a>
+      <a href="article-list.html" data-more="1"><i class="iconfont icon-wenzhang"></i>文章</a>
+      <a href="article-list.html" data-more="1"><i class="iconfont icon-shipin"></i>视频</a>
+      <a href="article-list.html"><i class="iconfont icon-zhibo"></i>直播<em class="hou_ah_rail_dot">···</em></a>
+      <a href="article-list.html"><i class="iconfont icon-kaixin"></i>车家号</a>
+      <a href="article-list.html" data-more="1"><i class="iconfont icon-14"></i>论坛</a>
+      <a href="car-detail.html?id=1"><i class="iconfont icon-dianzan"></i>口碑</a>
+      <a href="car-list.html" data-more="1"><i class="iconfont icon-jingxiaoshang"></i>经销商</a>
+      <a href="car-list.html" data-more="1"><i class="iconfont icon-ershouche"></i>二手车</a>
+      <a href="car-list.html"><i class="iconfont icon-store"></i>超级补贴</a>
+      <a href="car-list.html"><i class="iconfont icon-jiangjia"></i>降价</a>
+      <a href="car-list.html"><i class="iconfont icon-pinpaikongjian"></i>品牌空间</a>
+      <a href="car-list.html" data-more="1"><i class="iconfont icon-shenqingyongche"></i>用车</a>
+      <a href="car-3d.html" data-more="1"><i class="iconfont icon-a-44tubiao-144"></i>工具</a>
+      <a href="profile.html" data-more="1"><i class="iconfont icon-zuijinliulan"></i>最近浏览</a>
+      <div class="hou_ah_rail_divider"></div>
+      <a href="profile.html" data-more="1"><i class="iconfont icon-xitong"></i>问题举报</a>
+    </aside>
+
+    <main class="hou_ah_main">
+      <!-- 选车 + 今日热榜 -->
+      <div class="hou_ah_top_split hou_ah_sec">
+      <section class="hou_ah_pick hou_ah_col_main">
+        <div class="hou_ah_pick_types">
+          <div class="hou_ah_pick_type is-active"><i class="iconfont icon-dengpao"></i>新能源</div>
+          <div class="hou_ah_pick_type"><i class="iconfont icon-xuanche"></i>轿车</div>
+          <div class="hou_ah_pick_type"><i class="iconfont icon-store"></i>SUV</div>
+          <div class="hou_ah_pick_type"><i class="iconfont icon-14"></i>MPV</div>
+          <div class="hou_ah_pick_type"><i class="iconfont icon-jiangjia"></i>跑车</div>
+          <div class="hou_ah_pick_type"><i class="iconfont icon-a-44tubiao-144"></i>皮卡</div>
+          <div class="hou_ah_pick_type"><i class="iconfont icon-xiaoyuanquan"></i>摩托车</div>
+          <div class="hou_ah_pick_type"><i class="iconfont icon-kaixin"></i>电动车</div>
         </div>
+        <div class="hou_ah_pick_bar">
+          <span class="hou_ah_radio is-active" data-newcar="1"><i></i>新车</span>
+          <span class="hou_ah_radio" data-newcar="0"><i></i>二手车</span>
+          <span class="hou_ah_bar_sep"></span>
+          <select class="hou_ah_select" id="hou_ah_brand_select">
+            <option value="">请选择品牌 / 车系</option>
+          </select>
+          <select class="hou_ah_select" id="hou_ah_series_select">
+            <option value="">请选择车型（可不选）</option>
+          </select>
+          <button class="hou_ah_btn_blue" id="hou_ah_pick_btn" type="button">找车</button>
+          <button class="hou_ah_link" type="button" onclick="location.href='car-list.html'">精准找车</button>
+          <button class="hou_ah_link" type="button" onclick="location.href='car-list.html'">品牌找车</button>
+          <button class="hou_ah_link" id="hou_ah_voice_open" type="button">语音找车</button>
+        </div>
+        <div class="hou_ah_price_tabs" id="hou_ah_price_tabs">
+          <button class="is-active" type="button" data-range="hot">热门车</button>
+          <button type="button" data-range="5-8">5-8万</button>
+          <button type="button" data-range="8-15">8-15万</button>
+          <button type="button" data-range="15-20">15-20万</button>
+          <button type="button" data-range="20-30">20-30万</button>
+          <button type="button" data-range="30-50">30-50万</button>
+          <button type="button" data-range="rec">推荐车</button>
+          <button type="button" data-range="used">二手车</button>
+          <button type="button" data-range="biz">商用车</button>
+          <button type="button" data-range="moto">摩托车</button>
+          <button type="button" data-range="subsidy">超级补贴</button>
+          <a class="hou_ah_sec_more" href="car-list.html" style="margin-left:auto;">更多 &gt;</a>
+        </div>
+        <div class="hou_ah_brand_rows" id="hou_brand_matrix"></div>
+        <div class="hou_ah_thumb_row" id="hou_pick_thumbs"></div>
+      </section>
+      <aside class="hou_ah_top_side">
+        <div class="hou_ah_hot_tabs" data-hou-tabs="tophot">
+          <button class="is-active" type="button"><i class="iconfont icon-dengpao"></i>每日热榜</button>
+          <button type="button">最新优惠</button>
+          <button type="button">重磅新车</button>
+        </div>
+        <div class="hou_ah_hot_panel" id="hou_top_hot"></div>
+        <a class="hou_ah_hot_more" href="article-list.html">查看完整榜单 &gt;</a>
+      </aside>
+      </div>
 
-        <div class="hou_hero_visual" aria-hidden="true">
-          <div class="hou_orbit hou_orbit--outer"></div>
-          <div class="hou_orbit hou_orbit--inner"></div>
-          <div class="hou_product_card">
-            <div class="hou_product_card_header">
-              <span>HOU / SELECTED</span>
-              <span class="hou_product_card_dot"></span>
+      <!-- 今日焦点 -->
+      <section class="hou_ah_sec" id="hou_focus">
+        <div class="hou_ah_sec_head">
+          <h2 class="hou_ah_sec_title">今日焦点 <em>NEWS</em></h2>
+          <a class="hou_ah_sec_more" href="article-list.html">选车先看优惠，不花冤枉钱 &gt;</a>
+        </div>
+        <div class="hou_ah_focus_grid">
+          <div class="hou_ah_focus_swiper swiper" id="hou_focus_swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <img src="images/hou_car_01.jpg" alt="比亚迪汉EV 新车快讯">
+                <div class="hou_ah_focus_caption">
+                  <span class="hou_ah_focus_tag">新车快讯</span>
+                  <strong>2026款比亚迪汉EV上市</strong>
+                  <p>续航升级至 715km，外观细节与智能座舱同步焕新</p>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <img src="images/hou_car_11.jpg" alt="小鹏G6 官图">
+                <div class="hou_ah_focus_caption">
+                  <span class="hou_ah_focus_tag">原创</span>
+                  <strong>小鹏G6改款官图发布</strong>
+                  <p>智驾配置加码，800V 高压平台继续下放</p>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <img src="images/hou_car_06.jpg" alt="本田CR-V 到店">
+                <div class="hou_ah_focus_caption">
+                  <span class="hou_ah_focus_tag">到店实拍</span>
+                  <strong>本田CR-V混动版到店</strong>
+                  <p>空间与油耗兼顾，家用 SUV 热门之选</p>
+                </div>
+              </div>
             </div>
-            <div class="hou_product_symbol">
-              <svg viewBox="0 0 120 120" role="presentation">
-                <path d="M28 42h64l-6 58H34L28 42Z" fill="none" stroke="currentColor" stroke-width="3"/>
-                <path d="M45 46V32a15 15 0 0 1 30 0v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-                <path d="M48 70h24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <p>CURATED FOR YOU</p>
-            <strong>甄选日常好物</strong>
+            <div class="swiper-pagination hou_ah_focus_pagination"></div>
           </div>
-          <span class="hou_floating_tag hou_floating_tag--top">QUALITY</span>
-          <span class="hou_floating_tag hou_floating_tag--bottom">NEW STYLE</span>
+          <div class="hou_ah_focus_list">
+            <a class="hou_ah_focus_headline" href="article-list.html">限时16.98万起 吉利银河M8上市</a>
+            <div class="hou_ah_focus_cols" id="hou_focus_cols"></div>
+            <div class="hou_ah_focus_tags">
+              <span class="hou_ah_tag hou_ah_tag--red">全新蔚来ES7 预售</span>
+              <span class="hou_ah_tag hou_ah_tag--red">坦克300新版本上市</span>
+              <span class="hou_ah_tag">11月BBA车型销量</span>
+              <span class="hou_ah_tag">华为Mate70发布会</span>
+            </div>
+            <div class="hou_ah_focus_bottom">
+              <span>腾势N8跑山，穷还是拉？</span>
+              <span>腾势N8，更年轻的大五座SUV！</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="hou_navigation" aria-labelledby="hou_navigation_title">
-        <div class="hou_section_heading">
-          <div>
-            <p class="hou_section_index">01 / PAGES</p>
-            <h2 id="hou_navigation_title">页面导航</h2>
-          </div>
-          <p>所有已完成 HTML 页面入口</p>
-        </div>
+      <section class="hou_ah_ad_strip" id="hou_ad_strip"></section>
 
-        <div class="hou_nav_grid">
-          <a class="hou_nav_card" href="index.html" aria-label="进入商城首页">
-            <div class="hou_nav_card_top">
-              <span class="hou_nav_number">01</span>
-              <span class="hou_nav_status"><span aria-hidden="true"></span> 已完成</span>
+      <!-- MCN -->
+      <section class="hou_ah_sec">
+        <div class="hou_ah_sec_head">
+          <h2 class="hou_ah_sec_title">汽车之家 · MCN</h2>
+          <div class="hou_ah_tabs" data-hou-tabs="mcn">
+            <button class="is-active" type="button">推荐</button>
+            <button type="button">新车首测</button>
+            <button type="button">首发首测</button>
+            <button type="button">运行日记</button>
+            <button type="button">智能车工作室</button>
+            <button type="button">极速三分半</button>
+            <button type="button">之家试车</button>
+            <button type="button">选车智囊团</button>
+            <button type="button">超级测试</button>
+            <a class="hou_ah_sec_more" href="article-list.html">更多 &gt;</a>
+          </div>
+        </div>
+        <div class="hou_ah_grid4" id="hou_mcn_grid"></div>
+        <div class="hou_ah_grid4" id="hou_mcn_grid2" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- 直播 -->
+      <section class="hou_ah_sec">
+        <div class="hou_ah_sec_head">
+          <h2 class="hou_ah_sec_title">之家直播</h2>
+          <a class="hou_ah_sec_more" href="article-list.html">更多直播 &gt;</a>
+        </div>
+        <div class="hou_ah_grid4" id="hou_live_grid"></div>
+      </section>
+
+      <!-- 视频 + 排行榜 -->
+      <section class="hou_ah_sec hou_ah_split">
+        <div class="hou_ah_col_main">
+          <div class="hou_ah_sec_head">
+            <h2 class="hou_ah_sec_title">汽车视频</h2>
+            <div class="hou_ah_tabs" data-hou-tabs="video">
+              <button class="is-active" type="button">最新</button>
+              <button type="button">新车</button>
+              <button type="button">安全智能</button>
+              <button type="button">评测</button>
+              <button type="button">导购</button>
+              <button type="button">越野竞速</button>
+              <button type="button">行业文化</button>
+              <a class="hou_ah_sec_more" href="article-list.html">更多视频 &gt;</a>
             </div>
-            <div class="hou_nav_icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" role="presentation">
-                <path d="M8 21 24 8l16 13v19H28V29h-8v11H8V21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-              </svg>
+          </div>
+          <div class="hou_ah_grid3 hou_ah_video_grid3" id="hou_video_grid"></div>
+        </div>
+        <aside class="hou_ah_col_side">
+          <div class="hou_ah_rank_box">
+            <div class="hou_ah_rank_head">
+              <h3>视频排行榜</h3>
+              <a class="hou_ah_sec_more" href="article-list.html">查看完整榜单 &gt;</a>
             </div>
-            <div class="hou_nav_content">
-              <h3>商城首页</h3>
-              <p>项目信息、视觉展示与全站页面导航</p>
-            </div>
-            <span class="hou_nav_action">进入页面 <span aria-hidden="true">↗</span></span>
+            <ul class="hou_ah_rank_list" id="hou_video_rank"></ul>
+          </div>
+          <a class="hou_ah_side_ad" href="car-detail.html?id=11">
+            <strong>奥迪Q4 e-tron 操控稳</strong>
+            <p>21.69万起 续航605km</p>
+            <img src="images/hou_car_15.jpg" alt="奥迪车型优惠">
           </a>
+        </aside>
+      </section>
+
+      <!-- 文章 + 排行榜 -->
+      <section class="hou_ah_sec hou_ah_split">
+        <div class="hou_ah_col_main">
+          <div class="hou_ah_sec_head">
+            <h2 class="hou_ah_sec_title">热门文章</h2>
+            <div class="hou_ah_tabs" data-hou-tabs="article">
+              <button class="is-active" type="button">最新</button>
+              <button type="button">导购</button>
+              <button type="button">试驾评测</button>
+              <button type="button">车闻</button>
+              <button type="button">用车</button>
+              <button type="button">文化</button>
+              <button type="button">游记</button>
+              <button type="button">技术</button>
+              <button type="button">改装/赛事</button>
+              <button type="button">车家号</button>
+              <button type="button">新能源</button>
+              <button type="button">行业</button>
+              <a class="hou_ah_sec_more" href="article-list.html">更多 &gt;</a>
+            </div>
+          </div>
+          <div class="hou_ah_grid3" id="hou_article_grid"></div>
+        </div>
+        <aside class="hou_ah_col_side">
+          <div class="hou_ah_rank_box">
+            <div class="hou_ah_rank_head">
+              <h3>文章排行榜</h3>
+              <a class="hou_ah_sec_more" href="article-list.html">查看完整榜单 &gt;</a>
+            </div>
+            <ul class="hou_ah_rank_list" id="hou_article_rank"></ul>
+          </div>
+          <a class="hou_ah_side_ad" href="car-detail.html?id=9">
+            <strong>岚图泰山选装立减五千</strong>
+            <p>Max Ultra版 本月购车可享</p>
+            <img src="images/hou_car_09.jpg" alt="岚图优惠">
+          </a>
+        </aside>
+      </section>
+
+      <!-- 论坛 -->
+      <section class="hou_ah_sec hou_ah_split">
+        <div class="hou_ah_col_main">
+          <div class="hou_ah_sec_head">
+            <h2 class="hou_ah_sec_title">论坛精选</h2>
+            <div class="hou_ah_tabs" data-hou-tabs="forum">
+              <button class="is-active" type="button">热门</button>
+              <button type="button">新能源</button>
+              <button type="button">媳妇当车模</button>
+              <button type="button">SUV</button>
+              <span class="hou_ah_forum_links"><a href="article-list.html">问答</a><a href="article-list.html">车主价格</a><a href="article-list.html">口碑</a><a href="article-list.html">论坛首页 &gt;</a></span>
+            </div>
+          </div>
+          <div class="hou_ah_grid3" id="hou_forum_big"></div>
+          <div class="hou_ah_posts_box">
+            <div class="hou_ah_posts_head"><h3>热门帖精选</h3><span>超级试驾员 &gt;</span></div>
+            <div class="hou_ah_posts_grid" id="hou_forum_posts"></div>
+          </div>
+          <div class="hou_ah_forum_tags">
+            <span class="hou_ah_tag">宝马3系论坛</span>
+            <span class="hou_ah_tag">RAV4荣放论坛</span>
+            <span class="hou_ah_tag">奥迪A6L/A6(进口)论坛</span>
+            <span class="hou_ah_tag">海鸥论坛</span>
+            <span class="hou_ah_tag">汉</span>
+            <a class="hou_ah_sec_more" href="article-list.html">更多论坛 &gt;</a>
+          </div>
+        </div>
+        <aside class="hou_ah_col_side">
+          <div class="hou_ah_rank_box">
+            <div class="hou_ah_rank_head">
+              <h3>车主价格</h3>
+              <a class="hou_ah_sec_more" href="car-list.html">查看最新车主价格 &gt;</a>
+            </div>
+            <ul class="hou_ah_owner_list" id="hou_forum_owner"></ul>
+            <a class="hou_ah_owner_btn" href="car-list.html">查看最新车主价格 &gt;</a>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 车型广告条 -->
+      <div class="hou_ah_deal_strip">
+        <a class="hou_ah_deal_card" href="car-detail.html?id=7">
+          <div><strong>吉利星越L</strong><span>四屏联动</span></div>
+          <img src="images/hou_thumb_02.png" alt="吉利星越L">
+        </a>
+        <a class="hou_ah_deal_card" href="car-list.html">
+          <div><strong>零跑D19</strong><span>远光不晃眼</span></div>
+          <img src="images/hou_thumb_05.png" alt="零跑D19">
+        </a>
+        <a class="hou_ah_deal_card" href="car-list.html">
+          <div><strong>吉利星瑞</strong><span>5年低息</span></div>
+          <img src="images/hou_thumb_06.png" alt="吉利星瑞">
+        </a>
+        <a class="hou_ah_deal_card" href="car-list.html">
+          <div><strong>岚图泰山</strong><span>置换享补贴</span></div>
+          <img src="images/hou_thumb_08.png" alt="岚图泰山">
+        </a>
+        <a class="hou_ah_deal_card" href="car-list.html">
+          <div><strong>速享特惠</strong><span>领享优惠</span></div>
+          <img src="images/hou_thumb_09.png" alt="速享特惠">
+        </a>
+        <a class="hou_ah_deal_card" href="car-list.html">
+          <div><strong>丰田亚洲龙</strong><span>享现金优惠</span></div>
+          <img src="images/hou_thumb_03.png" alt="丰田亚洲龙">
+        </a>
+      </div>
+
+      <!-- 车型库 -->
+      <section class="hou_ah_sec hou_ah_split">
+        <div class="hou_ah_col_main">
+          <div class="hou_ah_sec_head">
+            <h2 class="hou_ah_sec_title">车型库</h2>
+            <div class="hou_ah_tabs" data-hou-tabs="carlib">
+              <button class="is-active" type="button">报价</button>
+              <button type="button">图片</button>
+              <button type="button">视频</button>
+              <button type="button">VR看车</button>
+              <button type="button">二手车</button>
+              <button type="button">百科</button>
+              <button type="button">精图</button>
+              <button type="button">智能买车</button>
+              <a class="hou_ah_sec_more" href="car-list.html">更多 &gt;</a>
+            </div>
+          </div>
+          <div class="hou_ah_grid3" id="hou_carlib_grid"></div>
+        </div>
+        <aside class="hou_ah_col_side">
+          <div class="hou_ah_rank_box">
+            <div class="hou_ah_rank_head">
+              <h3>销量排行榜 <em style="font-size:11px;color:#fff;background:#ff5a00;padding:1px 5px;font-style:normal;">11月</em></h3>
+              <a class="hou_ah_sec_more" href="car-list.html">更多 &gt;</a>
+            </div>
+            <div class="hou_ah_tabs" data-hou-tabs="sales" style="margin-bottom:6px;">
+              <button class="is-active" type="button">月销榜</button>
+              <button type="button">周销榜</button>
+              <button type="button">品牌月销榜</button>
+            </div>
+            <ul class="hou_ah_rank_list" id="hou_sales_rank"></ul>
+            <p style="font-size:11px;color:#bbb;margin-top:6px;">* 数据源于行业综合销量，每月10日左右更新</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 口碑 -->
+      <section class="hou_ah_sec hou_ah_split">
+        <div class="hou_ah_col_main">
+          <div class="hou_ah_sec_head">
+            <h2 class="hou_ah_sec_title">车主口碑</h2>
+            <div class="hou_ah_tabs" data-hou-tabs="koubei">
+              <button class="is-active" type="button">热门</button>
+              <button type="button">新能源</button>
+              <button type="button">轿车</button>
+              <button type="button">SUV</button>
+              <button type="button">MPV</button>
+            </div>
+          </div>
+          <div class="hou_ah_grid3" id="hou_koubei_grid"></div>
+        </div>
+        <aside class="hou_ah_col_side">
+          <div class="hou_ah_rank_box">
+            <div class="hou_ah_rank_head">
+              <h3>最新精选口碑</h3>
+              <a class="hou_ah_sec_more" href="car-list.html">更多口碑 &gt;</a>
+            </div>
+            <ul class="hou_ah_rank_list" id="hou_koubei_rank"></ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 本地优惠 -->
+      <section class="hou_ah_sec">
+        <div class="hou_ah_sec_head">
+          <h2 class="hou_ah_sec_title">本地优惠
+            <button class="hou_ah_city_pick" type="button">大连<i></i></button>
+          </h2>
+          <a class="hou_ah_sec_more" href="car-list.html">更多优惠 &gt;</a>
+        </div>
+        <div class="hou_ah_offer_grid" id="hou_offer_grid"></div>
+        <div class="hou_ah_split hou_ah_offer_bottom">
+          <div class="hou_ah_col_main">
+            <div class="hou_ah_offer_news">
+              <div class="hou_ah_offer_news_head">
+                <h3>大连降价信息</h3>
+                <a href="car-list.html">更多降价信息 &gt;</a>
+              </div>
+              <div class="hou_ah_offer_news_body" id="hou_price_news"></div>
+            </div>
+          </div>
+          <aside class="hou_ah_col_side">
+            <div class="hou_ah_offer_promo">
+              <div class="hou_ah_offer_promo_head">
+                <h3>经销商促销</h3>
+                <a href="car-list.html">更多 &gt;</a>
+              </div>
+              <div class="hou_ah_offer_promo_list" id="hou_dealer_promo"></div>
+            </div>
+          </aside>
+        </div>
+        <div class="hou_ah_dealer_logo_row" id="hou_dealer_row"></div>
+      </section>
+
+      <a class="hou_ah_banner" href="car-list.html">
+        <strong>相伴四季 全家满意</strong>
+        <span>红旗HS6周年感恩季 限时购车16.7万元起 · 8,000元置换专享礼 · 5,000元品牌保险专享券</span>
+      </a>
+
+      <section class="hou_ah_sec">
+        <div class="hou_ah_sec_head">
+          <h2 class="hou_ah_sec_title">超级补贴</h2>
+          <a class="hou_ah_sec_more" href="car-list.html">进入超级补贴 &gt;</a>
+        </div>
+        <div class="hou_ah_grid3" id="hou_subsidy_grid"></div>
+      </section>
+
+      <a class="hou_ah_banner hou_ah_banner--promo" href="car-list.html">
+        <canvas class="hou_ah_banner_canvas" id="hou_ah_banner_canvas" aria-hidden="true"></canvas>
+        <strong>购车盛典 底价来袭</strong>
+        <span>限时抢购 · 万元补贴 · 到店礼包 · 金融贴息</span>
+      </a>
+
+      <!-- 二手车 -->
+      <section class="hou_ah_sec">
+        <div class="hou_ah_sec_head">
+          <h2 class="hou_ah_sec_title">大连二手车</h2>
+          <div class="hou_ah_tabs hou_ah_used_city_tabs" data-hou-tabs="used">
+            <button class="is-active" type="button">全国</button>
+            <button type="button">北京</button>
+            <button type="button">上海</button>
+            <button type="button">广东</button>
+            <button type="button">山东</button>
+            <button type="button">浙江</button>
+            <button type="button">江苏</button>
+            <button type="button">河北</button>
+            <button type="button">河南</button>
+            <button type="button">辽宁</button>
+            <button type="button">安徽</button>
+            <button type="button">重庆</button>
+            <button type="button">四川</button>
+            <button type="button">山西</button>
+            <button type="button">湖南</button>
+            <button type="button">湖北</button>
+            <a class="hou_ah_used_city_more" href="car-list.html">更多 &gt;</a>
+          </div>
+        </div>
+        <div class="hou_ah_split hou_ah_used_split">
+          <div class="hou_ah_col_main">
+            <div class="hou_ah_grid3" id="hou_used_grid"></div>
+          </div>
+          <aside class="hou_ah_col_side">
+            <div class="hou_ah_side_panel">
+              <h3>热门品牌</h3>
+              <div class="hou_ah_brand_grid" id="hou_used_brands"></div>
+            </div>
+            <div class="hou_ah_side_panel">
+              <h3>价格</h3>
+              <div class="hou_ah_used_price_grid" id="hou_used_prices"></div>
+            </div>
+            <div class="hou_ah_side_panel">
+              <h3>热门车系</h3>
+              <div class="hou_ah_used_series_grid" id="hou_used_series"></div>
+              <div class="hou_ah_used_actions">
+                <a class="hou_ah_used_action is-sell" href="car-list.html">我要卖车</a>
+                <a class="hou_ah_used_action is-value" href="car-list.html">爱车估值</a>
+              </div>
+              <a class="hou_ah_used_enter" href="car-list.html">进入二手车之家 查看更多车源 &gt;</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 车友会 -->
+      <section class="hou_ah_sec hou_ah_split">
+        <div class="hou_ah_col_main">
+          <div class="hou_ah_sec_head">
+            <h2 class="hou_ah_sec_title">之家车友会</h2>
+            <a class="hou_ah_sec_more" href="article-list.html">进入车友会 &gt;</a>
+          </div>
+          <div class="hou_ah_grid4" id="hou_club_grid"></div>
+          <div class="hou_ah_sec_head" style="margin-top:18px;">
+            <h3 style="font-size:16px;font-weight:700;">车友会活动</h3>
+          </div>
+          <div class="hou_ah_grid2" id="hou_activity_list"></div>
+        </div>
+        <aside class="hou_ah_col_side">
+          <a class="hou_ah_side_ad" href="profile.html">
+            <strong>车主认证双重礼遇</strong>
+            <p>晒车认证 · 解锁专属权益</p>
+            <img src="images/hou_car_10.jpg" alt="车主认证">
+          </a>
+        </aside>
+      </section>
+
+      <!-- 汽车金融 -->
+      <section class="hou_ah_sec hou_ah_split hou_ah_fin_split">
+        <div class="hou_ah_col_main">
+          <div class="hou_ah_sec_head">
+            <h2 class="hou_ah_sec_title">汽车金融</h2>
+          </div>
+          <div class="hou_ah_grid3" id="hou_finance_grid"></div>
+        </div>
+        <aside class="hou_ah_col_side hou_ah_fin_side">
+          <div class="hou_ah_side_panel">
+            <h3>热门品牌</h3>
+            <div class="hou_ah_brand_grid" id="hou_fin_brands"></div>
+            <a class="hou_ah_fin_more" href="car-list.html">查看更多品牌 &gt;</a>
+          </div>
+          <div class="hou_ah_side_panel">
+            <h3>按车价</h3>
+            <div class="hou_ah_used_price_grid" id="hou_fin_prices"></div>
+          </div>
+          <div class="hou_ah_side_panel">
+            <h3>按优惠特色</h3>
+            <div class="hou_ah_used_price_grid" id="hou_fin_features"></div>
+          </div>
+          <div class="hou_ah_side_panel">
+            <h3>找贷款</h3>
+            <div class="hou_ah_fin_actions">
+              <a class="hou_ah_fin_action is-calc" href="login.html">贷款计算器</a>
+              <a class="hou_ah_fin_action is-apply" href="login.html">申请贷款</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 四榜 -->
+      <section class="hou_ah_sec">
+        <div class="hou_ah_grid4" id="hou_four_rank"></div>
+      </section>
+
+      <div style="font-size:11px;color:#bbb;">* 页面数据部分来源于汽车之家公开榜单结构，仅用于课程模仿练习。</div>
+
+      <!-- 项目页面导航 -->
+      <section class="hou_ah_sec hou_ah_page_nav" id="hou_page_nav">
+        <div class="hou_ah_sec_head">
+          <h2 class="hou_ah_sec_title">页面导航 <em>ALL PAGES</em></h2>
+          <span class="hou_ah_sec_more">本项目全部 HTML 页面入口</span>
+        </div>
+        <div class="hou_ah_page_grid">
+          <a class="hou_ah_page_item" href="index.html"><strong>首页</strong><p>汽车之家首页复刻：选车、焦点、视频、文章与榜单</p><span>进入页面 &gt;</span></a>
+          <a class="hou_ah_page_item" href="car-list.html"><strong>车型列表</strong><p>品牌、价格、类别筛选，关键词搜索与分页</p><span>进入页面 &gt;</span></a>
+          <a class="hou_ah_page_item" href="car-detail.html?id=1"><strong>车型详情</strong><p>URL 参数加载车型、AI 口碑与相似车型推荐</p><span>进入页面 &gt;</span></a>
+          <a class="hou_ah_page_item" href="article-list.html"><strong>资讯列表</strong><p>汽车资讯分类筛选、分页与阅读量展示</p><span>进入页面 &gt;</span></a>
+          <a class="hou_ah_page_item" href="article-detail.html?id=1"><strong>资讯详情</strong><p>正文渲染、阅读量自增与相关推荐</p><span>进入页面 &gt;</span></a>
+          <a class="hou_ah_page_item" href="login.html"><strong>登录</strong><p>邮箱密码正则校验，Supabase Auth 登录</p><span>进入页面 &gt;</span></a>
+          <a class="hou_ah_page_item" href="register.html"><strong>注册</strong><p>账号注册与表单校验，密码加密存储</p><span>进入页面 &gt;</span></a>
+          <a class="hou_ah_page_item" href="profile.html"><strong>个人中心</strong><p>账号信息、浏览历史、搜索记录与后台入口</p><span>进入页面 &gt;</span></a>
+          <a class="hou_ah_page_item" href="admin-index.html"><strong>后台仪表盘</strong><p>ECharts 图表读取真实统计数据</p><span>进入页面 &gt;</span></a>
+          <a class="hou_ah_page_item" href="admin-car.html"><strong>车型管理</strong><p>车型 CRUD、搜索分页、AI 生成口碑</p><span>进入页面 &gt;</span></a>
+          <a class="hou_ah_page_item" href="admin-article.html"><strong>资讯管理</strong><p>资讯 CRUD、搜索与分页</p><span>进入页面 &gt;</span></a>
+          <a class="hou_ah_page_item" href="admin-user.html"><strong>用户管理</strong><p>用户列表、搜索、禁用与启用</p><span>进入页面 &gt;</span></a>
+          <a class="hou_ah_page_item" href="car-3d.html"><strong>3D 展车台</strong><p>Three.js 立体车模，4 款车型切换与拖拽旋转</p><span>进入页面 &gt;</span></a>
         </div>
       </section>
     </main>
-
-    <footer class="hou_footer">
-      <span>© 2026 HOU 优选商城</span>
-      <span>HTML · CSS · JavaScript · Supabase</span>
-    </footer>
   </div>
 
-  <script src="js/index.js"></script>
+  <footer class="hou_ah_footer" id="hou_pages">
+    <div class="hou_ah_footer_inner">
+      <div class="hou_ah_footer_links">
+        <strong>友情链接：</strong>
+        <a href="index.html">汽车之家首页</a>
+        <a href="car-list.html">车型大全</a>
+        <a href="article-list.html">汽车资讯</a>
+        <a href="car-3d.html">3D 展车台</a>
+        <a href="profile.html">个人中心</a>
+      </div>
+      <nav>
+        <a href="index.html">首页</a>
+        <a href="car-list.html">车型列表</a>
+        <a href="car-detail.html?id=1">车型详情</a>
+        <a href="article-list.html">资讯列表</a>
+        <a href="article-detail.html?id=1">资讯详情</a>
+        <a href="login.html">登录</a>
+        <a href="register.html">注册</a>
+        <a href="profile.html">我的</a>
+        <a href="admin-index.html">后台管理</a>
+        <a href="admin-car.html">车型管理</a>
+        <a href="admin-article.html">资讯管理</a>
+        <a href="admin-user.html">用户管理</a>
+        <a href="car-3d.html">3D 展车台</a>
+      </nav>
+      <p>关于我们 | 联系我们 | 加入汽车之家 | 商家入驻 | 隐私政策 | 营业执照 | 儿童隐私保护指引 | App客户端 | 手机网页版</p>
+      <p>© 2004-2026 www.autohome.com.cn All Rights Reserved. 汽车之家 版权所有</p>
+      <p>本项目为《高级网页设计I》三级项目教学模仿练习，非汽车之家官方页面。</p>
+      <p class="hou_ah_copyright">姓名：侯雅月 | 学号：24001010428 | 技术栈：HTML5 + CSS3 + 原生 JavaScript + Supabase</p>
+    </div>
+  </footer>
+
+  <div class="hou_ah_quickbar">
+    <a href="#hou_focus"><i class="iconfont icon-dianzan"></i>今日<br>焦点</a>
+    <a href="article-list.html"><i class="iconfont icon-tuku"></i>之家<br>精选</a>
+    <a href="article-list.html"><i class="iconfont icon-zhibo"></i>之家<br>直播</a>
+    <a href="#hou_page_nav"><i class="iconfont icon-xitong"></i>页面<br>导航</a>
+    <a href="car-3d.html"><i class="iconfont icon-xuanche"></i>3D<br>展车</a>
+    <a href="javascript:void(0)" id="hou_ah_quick_ai"><i class="iconfont icon-wenzhang"></i>AI<br>助手</a>
+  </div>
+  <button class="hou_ah_backtop" id="hou_ah_backtop" type="button">顶部</button>
+
+  <!-- 语音找车弹窗 -->
+  <div class="hou_ah_voice_mask" id="hou_ah_voice_mask">
+    <div class="hou_ah_voice">
+      <h3>语音找车 · AI 购车顾问</h3>
+      <p>点击开始录音，说出预算和用车需求，例如“20万左右想买一台省油的家用SUV”。</p>
+      <div class="hou_ah_voice_actions">
+        <button type="button" id="hou_ah_voice_record">开始录音</button>
+        <button type="button" id="hou_ah_voice_close">关闭</button>
+      </div>
+      <div class="hou_ah_voice_result" id="hou_ah_voice_result">等待录音…</div>
+    </div>
+  </div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/hou_common.js"></script>
+  <script src="js/swiper-bundle.min.js"></script>
+  <script src="js/hou_chat.js"></script>
+  <script src="js/hou_index.js"></script>
 </body>
 </html>

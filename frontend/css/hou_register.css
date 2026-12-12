@@ -1,0 +1,120 @@
+@charset "UTF-8";
+/*
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：注册页样式（居中注册卡片，红白灰汽车之家风格）
+*/
+
+.hou_page_register {
+  background:
+    radial-gradient(900px 420px at 50% -160px, rgba(230, 0, 18, 0.14), rgba(230, 0, 18, 0) 70%),
+    #f5f5f5;
+}
+
+.hou_register_wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 42px 0 24px;
+}
+
+.hou_register_card {
+  position: relative;
+  width: 500px;
+  padding: 32px 44px 26px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.hou_register_card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #e60012, #ff7a45);
+}
+
+.hou_register_head {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.hou_register_logo {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #e60012, #ff5a4e);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(230, 0, 18, 0.28);
+}
+
+.hou_register_head h1 {
+  font-size: 23px;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 1px;
+}
+
+.hou_register_sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #999;
+}
+
+.hou_register_card .hou_form_item {
+  margin-bottom: 12px;
+}
+
+.hou_register_error {
+  min-height: 18px;
+  margin-bottom: 10px;
+}
+
+.hou_register_submit {
+  width: 100%;
+  height: 44px;
+  font-size: 16px;
+  letter-spacing: 2px;
+  border-radius: 6px;
+}
+
+.hou_register_notice {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid #ffd4d4;
+  border-radius: 6px;
+  background: #fff6f6;
+  color: #bf0010;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.hou_register_notice a {
+  color: #e60012;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.hou_register_foot {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+  text-align: center;
+  font-size: 13px;
+  color: #999;
+}
+
+.hou_register_foot a {
+  color: #e60012;
+  font-weight: 600;
+}

@@ -1,0 +1,3077 @@
+/*
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+说明：汽车之家 PC 端首页样式（复刻原版布局：顶栏 / 头部搜索 / 左侧频道栏 / 主内容 + 右栏）
+*/
+
+:root {
+  --hou_ah_red: #e60012;
+  --hou_ah_orange: #ff5a00;
+  --hou_ah_blue: #2f6ae0;
+  --hou_ah_text: #333;
+  --hou_ah_muted: #999;
+  --hou_ah_line: #eee;
+  --hou_ah_bg: #f5f6f7;
+}
+
+body {
+  background: #fff;
+}
+
+.hou_ah_topbar {
+  height: 32px;
+  background: #f7f8fa;
+  border-bottom: 1px solid #eee;
+  font-size: 12px;
+  color: #666;
+}
+
+.hou_ah_topbar_inner {
+  width: 100%;
+  margin: 0 auto;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hou_ah_topbar a {
+  color: #666;
+  margin-right: 16px;
+}
+
+.hou_ah_topbar a:hover {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_topbar_left,
+.hou_ah_topbar_right {
+  display: flex;
+  align-items: center;
+}
+
+.hou_ah_header {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.hou_ah_header_inner {
+  width: 100%;
+  margin: 0 auto;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hou_ah_logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a6dff;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.hou_ah_logo span {
+  color: #1a6dff;
+}
+
+.hou_ah_city {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #333;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.hou_ah_city em {
+  font-style: normal;
+  color: #999;
+  font-size: 12px;
+}
+
+.hou_ah_search {
+  flex: 1;
+  display: flex;
+  height: 40px;
+  border: 2px solid var(--hou_ah_blue);
+  border-radius: 2px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.hou_ah_search select {
+  width: 76px;
+  border: none;
+  border-right: 1px solid #eee;
+  outline: none;
+  font-size: 13px;
+  color: #333;
+  padding-left: 10px;
+  background: #fafafa;
+}
+
+.hou_ah_search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0 14px;
+  font-size: 14px;
+  color: #333;
+}
+
+.hou_ah_search button {
+  width: 96px;
+  border: none;
+  background: var(--hou_ah_blue);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  letter-spacing: 4px;
+}
+
+.hou_ah_header_tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 12px;
+  color: #666;
+}
+
+.hou_ah_header_tools a {
+  color: #666;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.hou_ah_header_tools a:hover {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_header_tools i {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0 auto 3px;
+  border: none;
+  font-size: 19px;
+  line-height: 1;
+  color: #6b7280;
+}
+
+.hou_ah_header_tools a:hover i {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_header_user {
+  min-width: 90px;
+  font-size: 12px;
+  color: #666;
+  text-align: right;
+}
+
+.hou_ah_header_user a {
+  color: var(--hou_ah_blue);
+}
+
+.hou_ah_body {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+}
+
+.hou_ah_rail {
+  width: 172px;
+  flex: 0 0 172px;
+  border-right: 1px solid #f0f0f0;
+  background: #fff;
+  padding: 8px 10px 24px;
+  position: sticky;
+  top: 0;
+}
+
+.hou_ah_rail a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #333;
+  border-left: none;
+  text-align: left;
+}
+
+.hou_ah_rail a:hover {
+  color: #1a6dff;
+  background: #f4f8ff;
+}
+
+.hou_ah_rail a.is-active {
+  color: #1a6dff;
+  background: #e8f3ff;
+  font-weight: 600;
+}
+
+.hou_ah_rail i {
+  display: block;
+  font-size: 18px;
+  line-height: 1;
+  color: #5f6672;
+  margin-bottom: 0;
+}
+
+.hou_ah_rail a:hover i,
+.hou_ah_rail a.is-active i {
+  color: #1a6dff;
+}
+
+.hou_ah_rail a[data-more]::after {
+  content: "›";
+  margin-left: auto;
+  color: #bbb;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.hou_ah_rail a[data-more]:hover::after {
+  color: #1a6dff;
+}
+
+.hou_ah_rail_dot {
+  margin-left: auto;
+  color: #ff3b30;
+  font-style: normal;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.hou_ah_rail_divider {
+  height: 1px;
+  background: #f0f0f0;
+  margin: 8px 10px;
+}
+
+.hou_ah_main {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 18px 40px;
+}
+
+.hou_ah_split {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.hou_ah_col_main {
+  flex: 1;
+  min-width: 0;
+}
+
+.hou_ah_col_side {
+  width: 288px;
+  flex: 0 0 288px;
+}
+
+.hou_ah_sec {
+  margin-bottom: 26px;
+}
+
+.hou_ah_sec_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.hou_ah_sec_title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.hou_ah_sec_title em {
+  font-style: normal;
+  color: var(--hou_ah_red);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.hou_ah_sec_more {
+  font-size: 12px;
+  color: #999;
+}
+
+.hou_ah_sec_more:hover {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 13px;
+  color: #333;
+  flex-wrap: wrap;
+}
+
+.hou_ah_tabs button {
+  border: none;
+  background: none;
+  padding: 4px 0;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+  position: relative;
+}
+
+.hou_ah_tabs button:hover {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_tabs button.is-active {
+  color: var(--hou_ah_red);
+  font-weight: 700;
+}
+
+.hou_ah_tabs button.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--hou_ah_red);
+}
+
+/* 选车 */
+.hou_ah_pick {
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 18px;
+}
+
+.hou_ah_pick_types {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0 16px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.hou_ah_pick_type {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.hou_ah_pick_type i {
+  display: block;
+  width: auto;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-size: 23px;
+  line-height: 1;
+  color: #6b7280;
+}
+
+.hou_ah_pick_type:hover i,
+.hou_ah_pick_type.is-active i {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_pick_type.is-active {
+  color: var(--hou_ah_red);
+  font-weight: 700;
+}
+
+.hou_ah_pick_bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0 10px;
+  font-size: 13px;
+  color: #333;
+  flex-wrap: wrap;
+}
+
+.hou_ah_radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hou_ah_radio i {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #bbb;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.hou_ah_radio.is-active i {
+  border-color: var(--hou_ah_blue);
+  box-shadow: inset 0 0 0 3px #fff;
+  background: var(--hou_ah_blue);
+}
+
+.hou_ah_select {
+  height: 32px;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  padding: 0 8px;
+  font-size: 13px;
+  color: #666;
+  background: #fff;
+  outline: none;
+}
+
+.hou_ah_btn_blue {
+  height: 32px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 2px;
+  background: var(--hou_ah_blue);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.hou_ah_btn_blue:hover {
+  background: #285ecb;
+}
+
+.hou_ah_link {
+  color: #666;
+  font-size: 13px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hou_ah_link:hover {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_price_tabs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: #333;
+  padding: 6px 0 12px;
+  border-bottom: 1px solid #f5f5f5;
+  flex-wrap: wrap;
+}
+
+.hou_ah_price_tabs button {
+  border: none;
+  background: none;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.hou_ah_price_tabs button:hover,
+.hou_ah_price_tabs button.is-active {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_brand_rows {
+  padding-top: 4px;
+}
+
+.hou_ah_brand_row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.hou_ah_brand_label {
+  width: 64px;
+  flex: 0 0 64px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+}
+
+.hou_ah_brand_cells {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.hou_ah_brand_cell {
+  padding: 11px 10px;
+  border-left: 1px solid #f5f5f5;
+  font-size: 12px;
+  color: #333;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hou_ah_brand_cell strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.hou_ah_cell_links {
+  display: flex;
+  gap: 7px;
+}
+
+.hou_ah_cell_links a {
+  font-size: 11px;
+  color: #999;
+}
+
+.hou_ah_cell_links a:hover {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_brand_cell span {
+  color: var(--hou_ah_orange);
+  font-size: 11px;
+}
+
+.hou_ah_brand_cell:hover strong {
+  color: var(--hou_ah_red);
+}
+
+/* 今日焦点 */
+.hou_ah_focus_grid {
+  display: flex;
+  gap: 16px;
+}
+
+.hou_ah_focus_swiper {
+  width: 500px;
+  flex: 0 0 500px;
+  position: relative;
+}
+
+.hou_ah_focus_swiper .swiper-slide {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  background: #111;
+}
+
+.hou_ah_focus_swiper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hou_ah_focus_caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 30px 16px 12px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+  color: #fff;
+}
+
+.hou_ah_focus_caption strong {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.hou_ah_focus_caption p {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hou_ah_focus_tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  background: var(--hou_ah_blue);
+  color: #fff;
+  font-size: 11px;
+}
+
+.hou_ah_focus_pagination {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+}
+
+.hou_ah_focus_list {
+  flex: 1;
+  min-width: 0;
+}
+
+.hou_ah_focus_headline {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--hou_ah_orange);
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.hou_ah_focus_cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 8px;
+}
+
+.hou_ah_focus_cols a,
+.hou_ah_focus_cols span {
+  display: block;
+  font-size: 12px;
+  color: #555;
+  line-height: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_focus_cols a:hover {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_focus_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.hou_ah_tag {
+  padding: 3px 9px;
+  font-size: 11px;
+  color: #666;
+  background: #f5f6f7;
+  border-radius: 2px;
+}
+
+.hou_ah_tag--red {
+  color: var(--hou_ah_red);
+  background: #fff1f1;
+}
+
+.hou_ah_focus_bottom {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 8px;
+  font-size: 12px;
+  color: #555;
+}
+
+/* 广告条 */
+.hou_ah_ad_strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.hou_ah_ad_card {
+  display: block;
+  border: 1px solid #f0f0f0;
+  background: #fff;
+  padding: 10px;
+}
+
+.hou_ah_ad_card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.hou_ah_ad_card img {
+  width: 100%;
+  height: 64px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.hou_ah_ad_card h4 {
+  font-size: 13px;
+  color: #333;
+  font-weight: 400;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_ad_card button {
+  height: 24px;
+  padding: 0 10px;
+  border: none;
+  background: var(--hou_ah_blue);
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* 通用卡片 */
+.hou_ah_grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.hou_ah_grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.hou_ah_grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.hou_ah_video_card {
+  display: block;
+  color: #333;
+}
+
+.hou_ah_video_grid3 .hou_ah_video_card .hou_ah_cover {
+  height: 146px;
+}
+
+.hou_ah_video_card .hou_ah_cover {
+  position: relative;
+  height: 118px;
+  background: #111;
+  overflow: hidden;
+}
+
+.hou_ah_video_card .hou_ah_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hou_ah_video_card .hou_ah_duration {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 5px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 11px;
+}
+
+.hou_ah_video_card .hou_ah_play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  text-align: center;
+  line-height: 34px;
+  font-size: 14px;
+}
+
+.hou_ah_video_card h4 {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #333;
+  line-height: 1.5;
+  height: 39px;
+  overflow: hidden;
+}
+
+.hou_ah_video_card:hover h4 {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_video_card span.hou_ah_meta {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #999;
+}
+
+.hou_ah_live_card .hou_ah_cover {
+  height: 132px;
+}
+
+.hou_ah_live_badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 1px 6px;
+  background: var(--hou_ah_red);
+  color: #fff;
+  font-size: 11px;
+}
+
+.hou_ah_live_views {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  color: #fff;
+  font-size: 11px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 1px 5px;
+}
+
+/* 排行榜 */
+.hou_ah_rank_box {
+  border-top: 2px solid #333;
+  padding-top: 10px;
+}
+
+.hou_ah_rank_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.hou_ah_rank_head h3 {
+  font-size: 17px;
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+.hou_ah_rank_list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hou_ah_rank_list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  font-size: 13px;
+  color: #333;
+}
+
+.hou_ah_rank_list li .hou_ah_rank_no {
+  width: 16px;
+  flex: 0 0 16px;
+  color: #999;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.hou_ah_rank_list li:nth-child(-n + 3) .hou_ah_rank_no {
+  color: var(--hou_ah_red);
+  font-weight: 700;
+}
+
+.hou_ah_rank_list li .hou_ah_rank_name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_rank_list li .hou_ah_rank_val {
+  color: #999;
+  font-size: 12px;
+}
+
+.hou_ah_rank_list li:hover .hou_ah_rank_name {
+  color: var(--hou_ah_red);
+  cursor: pointer;
+}
+
+.hou_ah_side_ad {
+  display: block;
+  margin-top: 16px;
+  border: 1px solid #f0f0f0;
+  padding: 10px;
+  background: linear-gradient(160deg, #eef4ff, #fff);
+}
+
+.hou_ah_side_ad strong {
+  display: block;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.hou_ah_side_ad p {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.hou_ah_side_ad img {
+  width: 100%;
+  height: 86px;
+  object-fit: cover;
+  display: block;
+}
+
+/* 文章 */
+.hou_ah_article_card {
+  display: block;
+  color: #333;
+}
+
+.hou_ah_article_card .hou_ah_cover {
+  height: 120px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.hou_ah_article_card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hou_ah_article_card h4 {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  height: 39px;
+  overflow: hidden;
+}
+
+.hou_ah_article_card:hover h4 {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_article_card p {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #999;
+}
+
+/* 论坛 */
+.hou_ah_forum_big {
+  position: relative;
+  height: 168px;
+  overflow: hidden;
+  background: #111;
+  display: block;
+}
+
+.hou_ah_forum_big img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.92;
+}
+
+.hou_ah_forum_big .hou_ah_forum_cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 10px 8px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  color: #fff;
+}
+
+.hou_ah_forum_cap h4 {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0 0 2px;
+}
+
+.hou_ah_forum_cap p {
+  font-size: 12px;
+  color: #cfd6de;
+  margin: 0;
+}
+
+.hou_ah_forum_badge {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  background: #1a6dff;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 2px;
+}
+
+.hou_ah_forum_links {
+  display: flex;
+  gap: 14px;
+  margin-left: 12px;
+  font-size: 12px;
+  color: #666;
+}
+
+.hou_ah_forum_links a:hover {
+  color: #ff2b2b;
+}
+
+.hou_ah_posts_box {
+  margin-top: 12px;
+  background: #f7f9fc;
+  padding: 12px 14px 6px;
+}
+
+.hou_ah_posts_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.hou_ah_posts_head h3 {
+  font-size: 15px;
+  color: #333;
+}
+
+.hou_ah_posts_head span {
+  font-size: 12px;
+  color: #1a6dff;
+}
+
+.hou_ah_posts_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.hou_ah_post_head {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.hou_ah_post_head img {
+  width: 96px;
+  height: 66px;
+  object-fit: cover;
+  flex: 0 0 96px;
+}
+
+.hou_ah_post_head h4 {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.hou_ah_post_head p {
+  font-size: 12px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.hou_ah_post_col ul {
+  padding: 2px 0 8px;
+}
+
+.hou_ah_post_col li {
+  font-size: 12px;
+  color: #666;
+  line-height: 30px;
+  border-top: 1px dashed #e6ebf2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_post_col li a:hover {
+  color: #1a6dff;
+}
+
+.hou_ah_owner_list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #eee;
+}
+
+.hou_ah_owner_list img {
+  width: 66px;
+  height: 44px;
+  object-fit: cover;
+  flex: 0 0 66px;
+}
+
+.hou_ah_owner_list p {
+  font-size: 12px;
+  color: #333;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+
+.hou_ah_owner_list strong {
+  font-size: 14px;
+  color: #ff5a00;
+}
+
+.hou_ah_owner_btn {
+  display: block;
+  margin-top: 10px;
+  padding: 7px 0;
+  text-align: center;
+  font-size: 12px;
+  color: #1a6dff;
+  border: 1px solid #d6e4ff;
+  background: #f5f9ff;
+}
+
+.hou_ah_post_list {
+  margin-top: 14px;
+}
+
+.hou_ah_post_item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #f5f5f5;
+}
+
+.hou_ah_post_item img {
+  width: 96px;
+  height: 64px;
+  object-fit: cover;
+  flex: 0 0 96px;
+}
+
+.hou_ah_post_item h4 {
+  font-size: 13px;
+  font-weight: 400;
+  color: #333;
+  line-height: 1.6;
+}
+
+.hou_ah_post_item p {
+  font-size: 11px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.hou_ah_post_item:hover h4 {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_forum_tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+/* 车型广告条 */
+.hou_ah_deal_strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 6px 0 14px;
+}
+
+.hou_ah_deal_card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 62px;
+  padding: 0 6px 0 12px;
+  background: linear-gradient(135deg, #f4f8ff 0%, #e2edff 100%);
+  overflow: hidden;
+}
+
+.hou_ah_deal_card::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 0;
+  width: 24px;
+  height: 100%;
+  background: #fff;
+  transform: skewX(-16deg);
+}
+
+.hou_ah_deal_card div {
+  position: relative;
+  z-index: 1;
+  max-width: 96px;
+}
+
+.hou_ah_deal_card strong {
+  display: block;
+  font-size: 12px;
+  color: #333;
+  line-height: 1.4;
+}
+
+.hou_ah_deal_card span {
+  display: block;
+  font-size: 11px;
+  color: #8a94a6;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.hou_ah_deal_card img {
+  width: 92px;
+  height: 50px;
+  object-fit: contain;
+  margin-left: auto;
+  flex: 0 0 92px;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.hou_ah_deal_card:hover img {
+  transform: translateY(-2px);
+}
+
+/* 车型库 */
+.hou_ah_car_card {
+  display: block;
+  border: 1px solid #f0f0f0;
+  background: #fff;
+  padding: 8px;
+  color: #333;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.hou_ah_car_card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.hou_ah_car_card .hou_ah_cover {
+  height: 108px;
+  background: #f7f8fa;
+  overflow: hidden;
+}
+
+.hou_ah_car_card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hou_ah_car_card h4 {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_car_card p {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--hou_ah_orange);
+  text-align: center;
+}
+
+/* 车型库大卡 */
+.hou_ah_carlib_card {
+  display: block;
+  color: #333;
+}
+
+.hou_ah_carlib_card .hou_ah_carlib_img {
+  height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #eef2f7 0%, #f8fafc 100%);
+  overflow: hidden;
+}
+
+.hou_ah_carlib_card .hou_ah_carlib_img img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.hou_ah_carlib_card:hover .hou_ah_carlib_img img {
+  transform: scale(1.04);
+}
+
+.hou_ah_carlib_card p {
+  margin-top: 9px;
+  font-size: 13px;
+  color: #777;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_carlib_card p strong {
+  color: #222;
+  font-weight: 600;
+}
+
+/* 口碑 */
+.hou_ah_koubei_card {
+  display: block;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  color: #333;
+}
+
+.hou_ah_kb_top {
+  position: relative;
+  height: 96px;
+  padding: 10px 12px;
+  background: linear-gradient(120deg, #f4f9ff 0%, #dbe9ff 100%);
+  overflow: hidden;
+}
+
+.hou_ah_kb_score {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ff5a00;
+}
+
+.hou_ah_kb_score small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #ff8b52;
+  margin-left: 2px;
+}
+
+.hou_ah_kb_all {
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  font-size: 11px;
+  color: #8aa0bd;
+}
+
+.hou_ah_kb_top img {
+  position: absolute;
+  right: 4px;
+  bottom: 0;
+  width: 150px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.hou_ah_kb_name {
+  padding: 9px 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.hou_ah_kb_count {
+  padding: 3px 12px 9px;
+  font-size: 12px;
+  color: #999;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.hou_ah_kb_user {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px 0;
+  font-size: 12px;
+  color: #666;
+}
+
+.hou_ah_kb_user i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #dce7f8;
+}
+
+.hou_ah_kb_ver {
+  padding: 7px 12px 0;
+  font-size: 13px;
+  color: #333;
+}
+
+.hou_ah_kb_stars {
+  padding: 4px 12px 0;
+  font-size: 12px;
+  color: #ff9c00;
+  letter-spacing: 2px;
+}
+
+.hou_ah_kb_stars b {
+  color: #ff5a00;
+  font-weight: 600;
+  margin-left: 6px;
+  letter-spacing: 0;
+}
+
+.hou_ah_kb_text {
+  padding: 6px 12px 12px;
+  font-size: 12px;
+  color: #666;
+  line-height: 1.75;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 本地优惠 */
+.hou_ah_city_pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: none;
+  padding: 0;
+  margin-left: 6px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #333;
+  cursor: pointer;
+}
+
+.hou_ah_city_pick i {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #666;
+  margin-top: 3px;
+}
+
+.hou_ah_city_pick:hover {
+  color: var(--hou_ah_blue);
+}
+
+.hou_ah_city_pick:hover i {
+  border-top-color: var(--hou_ah_blue);
+}
+
+.hou_ah_offer_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.hou_ah_offer_bottom {
+  margin-top: 16px;
+  align-items: stretch;
+}
+
+.hou_ah_offer_card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #f0f0f0;
+  padding: 14px 14px 12px;
+  background: #fff;
+  transition: box-shadow 0.2s;
+}
+
+.hou_ah_offer_card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.hou_ah_offer_top {
+  display: flex;
+  gap: 6px;
+  min-height: 52px;
+}
+
+.hou_ah_offer_top h4 {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: #333;
+  line-height: 1.5;
+  max-height: 45px;
+  overflow: hidden;
+}
+
+.hou_ah_offer_top img {
+  flex: 0 0 150px;
+  width: 150px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.hou_ah_offer_dealer {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #999;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_offer_btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hou_ah_offer_bid {
+  height: 28px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 2px;
+  background: var(--hou_ah_blue);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.hou_ah_offer_bid:hover {
+  background: #1a5fd0;
+}
+
+.hou_ah_offer_tel {
+  flex: 1;
+  height: 28px;
+  border: 1px solid #cfe0ff;
+  border-radius: 2px;
+  background: #fff;
+  color: var(--hou_ah_blue);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.hou_ah_offer_tel:hover {
+  background: #f4f8ff;
+}
+
+.hou_ah_offer_news {
+  height: 100%;
+  border: 1px solid #f0f0f0;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.hou_ah_offer_news_head,
+.hou_ah_offer_promo_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 14px;
+  background: #f4f9ff;
+}
+
+.hou_ah_offer_news_head h3,
+.hou_ah_offer_promo_head h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+}
+
+.hou_ah_offer_news_head a,
+.hou_ah_offer_promo_head a {
+  font-size: 12px;
+  color: #999;
+}
+
+.hou_ah_offer_news_head a:hover,
+.hou_ah_offer_promo_head a:hover {
+  color: var(--hou_ah_blue);
+}
+
+.hou_ah_offer_news_body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+  padding: 14px;
+}
+
+.hou_ah_offer_news_col {
+  min-width: 0;
+}
+
+.hou_ah_offer_news_feature {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.hou_ah_offer_news_feature img {
+  flex: 0 0 92px;
+  width: 92px;
+  height: 60px;
+  object-fit: cover;
+  background: #f7f8fa;
+}
+
+.hou_ah_offer_news_feature a {
+  display: block;
+  font-size: 13px;
+  color: #333;
+  line-height: 1.55;
+  max-height: 41px;
+  overflow: hidden;
+}
+
+.hou_ah_offer_news_feature a:hover {
+  color: var(--hou_ah_blue);
+}
+
+.hou_ah_offer_news_feature span {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #999;
+}
+
+.hou_ah_offer_news_links a {
+  position: relative;
+  display: block;
+  padding-left: 10px;
+  font-size: 13px;
+  color: #555;
+  line-height: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_offer_news_links a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #c9c9c9;
+}
+
+.hou_ah_offer_news_links a:hover {
+  color: var(--hou_ah_blue);
+}
+
+.hou_ah_offer_promo {
+  height: 100%;
+  border: 1px solid #f0f0f0;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.hou_ah_offer_promo_list {
+  flex: 1;
+  padding: 8px 14px 12px;
+}
+
+.hou_ah_offer_promo_item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed #f2f2f2;
+}
+
+.hou_ah_offer_promo_item:last-child {
+  border-bottom: none;
+}
+
+.hou_ah_offer_promo_item img {
+  flex: 0 0 84px;
+  width: 84px;
+  height: 54px;
+  object-fit: contain;
+}
+
+.hou_ah_offer_promo_item strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #333;
+}
+
+.hou_ah_offer_promo_item em {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 12px;
+  color: #999;
+}
+
+.hou_ah_offer_promo_item em b {
+  margin-left: 2px;
+  font-weight: 700;
+  color: var(--hou_ah_orange);
+}
+
+.hou_ah_dealer_logo_row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: #f7faff;
+}
+
+.hou_ah_dealer_logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.hou_ah_dealer_logo_badge {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e6e6e6;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.hou_ah_dealer_logo_body {
+  min-width: 0;
+}
+
+.hou_ah_dealer_logo_body strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_dealer_logo_body em {
+  display: block;
+  font-style: normal;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--hou_ah_orange);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_dealer_logo_body span {
+  display: block;
+  font-size: 11px;
+  color: #8a94a6;
+}
+
+.hou_ah_banner {
+  position: relative;
+  overflow: hidden;
+  margin: 18px 0;
+  height: 88px;
+  background: linear-gradient(100deg, #a4000b, #d8141f 55%, #8f0009);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+}
+
+.hou_ah_banner_canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.hou_ah_banner strong,
+.hou_ah_banner span {
+  position: relative;
+  z-index: 1;
+}
+
+/* 呼吸闪烁动画（直播角标） */
+@keyframes hou_ah_breath {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.hou_ah_live_badge {
+  animation: hou_ah_breath 1.8s ease-in-out infinite;
+}
+
+.hou_ah_banner strong {
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.hou_ah_banner span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.hou_ah_banner--promo {
+  background: linear-gradient(100deg, #1b74e4, #5aa9ff 50%, #ff8a00);
+}
+
+/* 超级补贴 */
+.hou_ah_subsidy_card {
+  border: 1px solid #f0f0f0;
+  padding: 10px;
+  background: #fff;
+}
+
+.hou_ah_subsidy_card img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+}
+
+.hou_ah_subsidy_card h4 {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #333;
+}
+
+.hou_ah_subsidy_card p {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--hou_ah_orange);
+}
+
+/* 二手车 */
+.hou_ah_used_city_tabs {
+  flex: 1;
+  margin-left: 28px;
+  justify-content: space-between;
+  gap: 0 10px;
+}
+
+.hou_ah_used_city_tabs button,
+.hou_ah_used_city_tabs button.is-active {
+  color: #555;
+  font-weight: 400;
+}
+
+.hou_ah_used_city_tabs button:hover {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_used_city_tabs button.is-active::after {
+  display: none;
+}
+
+.hou_ah_used_city_more {
+  font-size: 12px;
+  color: #999;
+  white-space: nowrap;
+}
+
+.hou_ah_used_city_more:hover {
+  color: var(--hou_ah_red);
+}
+
+/* 左右两栏等高，避免卡片下方出现空白 */
+.hou_ah_used_split {
+  align-items: stretch;
+}
+
+.hou_ah_used_split .hou_ah_col_main {
+  display: flex;
+  flex-direction: column;
+}
+
+.hou_ah_used_split #hou_used_grid {
+  flex: 1;
+  grid-auto-rows: 1fr;
+}
+
+.hou_ah_used_split .hou_ah_used_card {
+  display: flex;
+  flex-direction: column;
+}
+
+.hou_ah_used_split .hou_ah_used_card img {
+  flex: 1;
+  height: auto;
+  min-height: 180px;
+}
+
+.hou_ah_used_split .hou_ah_col_side {
+  display: flex;
+  flex-direction: column;
+}
+
+.hou_ah_used_split .hou_ah_side_panel {
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.hou_ah_used_split .hou_ah_side_panel:last-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.hou_ah_used_split .hou_ah_side_panel h3 {
+  margin-bottom: 8px;
+}
+
+.hou_ah_used_split .hou_ah_used_actions {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.hou_ah_used_card {
+  background: #fff;
+}
+
+.hou_ah_used_card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.hou_ah_used_card h4 {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #333;
+  line-height: 1.5;
+  max-height: 42px;
+  overflow: hidden;
+}
+
+.hou_ah_used_meta {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #999;
+}
+
+.hou_ah_used_meta em {
+  font-style: normal;
+  margin: 0 8px;
+  color: #ddd;
+}
+
+.hou_ah_used_price_row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.hou_ah_used_price_row strong {
+  color: var(--hou_ah_orange);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hou_ah_used_price_row span {
+  flex: 1;
+  font-size: 12px;
+  color: #999;
+}
+
+.hou_ah_used_price_row span b {
+  font-weight: 400;
+  color: #333;
+}
+
+.hou_ah_used_price_row button {
+  height: 28px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 2px;
+  background: var(--hou_ah_blue);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.hou_ah_used_price_row button:hover {
+  background: #1a5fd0;
+}
+
+.hou_ah_used_price_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-size: 13px;
+}
+
+.hou_ah_used_price_grid a {
+  padding-left: 10px;
+  border-left: 1px dashed #eee;
+  line-height: 24px;
+  color: #555;
+  white-space: nowrap;
+}
+
+.hou_ah_used_price_grid a:nth-child(3n + 1) {
+  padding-left: 0;
+  border-left: none;
+}
+
+.hou_ah_used_price_grid a:hover {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_used_series_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-size: 13px;
+}
+
+.hou_ah_used_series_grid a {
+  line-height: 22px;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_used_series_grid a:hover {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_used_actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.hou_ah_used_action {
+  flex: 1;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  font-size: 13px;
+  color: #fff;
+  border-radius: 2px;
+}
+
+.hou_ah_used_action.is-sell {
+  background: #1a6dff;
+}
+
+.hou_ah_used_action.is-value {
+  background: #16233a;
+}
+
+.hou_ah_used_action:hover {
+  opacity: 0.9;
+}
+
+.hou_ah_used_enter {
+  display: block;
+  margin-top: 8px;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  font-size: 13px;
+  color: #1a6dff;
+  border: 1px solid #cfe0ff;
+  background: #f7fbff;
+}
+
+.hou_ah_used_enter:hover {
+  background: #eef6ff;
+}
+
+.hou_ah_city_links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+/* 车友会 */
+.hou_ah_club_card {
+  position: relative;
+  height: 140px;
+  overflow: hidden;
+  display: block;
+  background: #111;
+}
+
+.hou_ah_club_card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.9;
+}
+
+.hou_ah_club_card span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 10px 8px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.hou_ah_activity {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #f0f0f0;
+}
+
+.hou_ah_activity img {
+  width: 76px;
+  height: 52px;
+  object-fit: cover;
+  flex: 0 0 76px;
+}
+
+.hou_ah_activity h4 {
+  font-size: 12px;
+  font-weight: 400;
+  color: #333;
+  line-height: 1.5;
+}
+
+.hou_ah_activity p {
+  font-size: 11px;
+  color: #999;
+  margin-top: 3px;
+}
+
+/* 汽车金融 */
+.hou_ah_fin_split {
+  align-items: stretch;
+}
+
+.hou_ah_fin_split .hou_ah_col_main {
+  display: flex;
+  flex-direction: column;
+}
+
+.hou_ah_fin_split #hou_finance_grid {
+  flex: 1;
+  grid-auto-rows: 1fr;
+}
+
+.hou_ah_fin_split .hou_ah_finance_card {
+  display: flex;
+  flex-direction: column;
+}
+
+.hou_ah_fin_split .hou_ah_finance_card img {
+  flex: 1;
+  height: auto;
+  min-height: 190px;
+}
+
+.hou_ah_fin_split .hou_ah_col_side {
+  display: flex;
+  flex-direction: column;
+}
+
+.hou_ah_fin_split .hou_ah_col_side .hou_ah_side_panel:last-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.hou_ah_fin_split .hou_ah_fin_actions {
+  margin-top: auto;
+}
+
+.hou_ah_finance_card {
+  background: #fff;
+}
+
+.hou_ah_finance_card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.hou_ah_finance_card h4 {
+  margin-top: 12px;
+  font-size: 15px;
+  color: #333;
+  font-weight: 400;
+}
+
+.hou_ah_finance_nums {
+  display: flex;
+  margin-top: 10px;
+}
+
+.hou_ah_finance_nums div {
+  flex: 1;
+  text-align: left;
+}
+
+.hou_ah_finance_nums b {
+  display: block;
+  color: var(--hou_ah_orange);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hou_ah_finance_nums b.is-term {
+  color: #333;
+  font-weight: 400;
+}
+
+.hou_ah_finance_nums span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: #999;
+}
+
+/* 金融侧栏 */
+.hou_ah_fin_side .hou_ah_side_panel {
+  border: none;
+  padding: 0;
+  margin-bottom: 20px;
+  background: transparent;
+}
+
+.hou_ah_fin_side .hou_ah_side_panel h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.hou_ah_fin_side .hou_ah_brand_grid i {
+  width: 38px;
+  height: 38px;
+  font-size: 14px;
+}
+
+.hou_ah_fin_more {
+  display: block;
+  margin-top: 12px;
+  height: 34px;
+  line-height: 34px;
+  text-align: center;
+  font-size: 13px;
+  color: #1a6dff;
+  border: 1px solid #cfe0ff;
+  background: #fff;
+}
+
+.hou_ah_fin_more:hover {
+  background: #f4f8ff;
+}
+
+.hou_ah_fin_side .hou_ah_used_price_grid a.is-more {
+  color: #999;
+}
+
+.hou_ah_fin_actions {
+  display: flex;
+  gap: 10px;
+}
+
+.hou_ah_fin_action {
+  flex: 1;
+  height: 38px;
+  line-height: 38px;
+  text-align: center;
+  font-size: 14px;
+  color: #fff;
+  border-radius: 2px;
+}
+
+.hou_ah_fin_action.is-calc {
+  background: #1a6dff;
+}
+
+.hou_ah_fin_action.is-apply {
+  background: #16233a;
+}
+
+.hou_ah_fin_action:hover {
+  opacity: 0.9;
+}
+
+/* 通用小列表 */
+.hou_ah_mini_list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #555;
+  line-height: 30px;
+  border-bottom: 1px dashed #f5f5f5;
+}
+
+.hou_ah_mini_list a:hover {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_mini_list em {
+  font-style: normal;
+  color: var(--hou_ah_orange);
+}
+
+/* 侧边小型面板 */
+.hou_ah_side_panel {
+  border: 1px solid #f0f0f0;
+  padding: 12px;
+  margin-bottom: 14px;
+  background: #fff;
+}
+
+.hou_ah_side_panel h3 {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.hou_ah_brand_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px 6px;
+  text-align: center;
+  font-size: 12px;
+  color: #333;
+}
+
+.hou_ah_brand_grid span {
+  display: block;
+}
+
+.hou_ah_brand_grid i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 4px;
+  border: 1px solid #eee;
+  border-radius: 50%;
+  background: #fafafa;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 页脚 */
+.hou_ah_footer {
+  border-top: 1px solid #eee;
+  background: #fff;
+  padding: 26px 0 34px;
+  margin-top: 10px;
+}
+
+.hou_ah_footer_inner {
+  width: 100%;
+  margin: 0 auto;
+  font-size: 12px;
+  color: #666;
+}
+
+.hou_ah_footer_links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.hou_ah_footer nav {
+  margin: 12px 0;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hou_ah_footer nav a {
+  color: #666;
+}
+
+.hou_ah_footer nav a:hover {
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_footer p {
+  line-height: 2;
+  color: #999;
+}
+
+.hou_ah_footer .hou_ah_copyright {
+  margin-top: 10px;
+  color: #888;
+}
+
+/* 返回顶部 */
+.hou_ah_backtop {
+  position: fixed;
+  right: 18px;
+  bottom: 96px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #eee;
+  background: #fff;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+  display: none;
+  z-index: 60;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.hou_ah_backtop.is-show {
+  display: block;
+}
+
+.hou_ah_backtop:hover {
+  color: var(--hou_ah_red);
+}
+
+/* 悬浮快捷栏 */
+.hou_ah_quickbar {
+  position: fixed;
+  right: 18px;
+  bottom: 160px;
+  width: 44px;
+  background: #fff;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  z-index: 60;
+}
+
+.hou_ah_quickbar a {
+  display: block;
+  padding: 8px 2px;
+  text-align: center;
+  font-size: 11px;
+  color: #666;
+  border-bottom: 1px solid #f5f5f5;
+  line-height: 1.4;
+}
+
+.hou_ah_quickbar a:hover {
+  color: var(--hou_ah_red);
+  background: #fff7f7;
+}
+
+.hou_ah_quickbar i {
+  display: block;
+  font-size: 18px;
+  line-height: 1;
+  margin-bottom: 3px;
+  color: #6b7280;
+}
+
+.hou_ah_quickbar a:hover i {
+  color: var(--hou_ah_red);
+}
+
+/* 语音找车弹窗 */
+.hou_ah_voice_mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.hou_ah_voice_mask.is-show {
+  display: flex;
+}
+
+.hou_ah_voice {
+  width: 420px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 22px;
+}
+
+.hou_ah_voice h3 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.hou_ah_voice p {
+  font-size: 12px;
+  color: #888;
+  line-height: 1.7;
+}
+
+.hou_ah_voice_actions {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.hou_ah_voice_actions button {
+  flex: 1;
+  height: 38px;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.hou_ah_voice_actions button.is-recording {
+  background: var(--hou_ah_red);
+  border-color: var(--hou_ah_red);
+  color: #fff;
+}
+
+.hou_ah_voice_result {
+  min-height: 80px;
+  padding: 10px;
+  background: #f7f8fa;
+  font-size: 12px;
+  color: #555;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* 搜索热词 */
+.hou_ah_hotwords {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: #999;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.hou_ah_hotwords a {
+  color: #999;
+}
+
+.hou_ah_hotwords a:hover {
+  color: var(--hou_ah_red);
+}
+
+/* 选车 + 今日热榜 双栏 */
+.hou_ah_top_split {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.hou_ah_top_side {
+  width: 258px;
+  flex: 0 0 258px;
+  border-left: 1px solid #f0f0f0;
+  padding-left: 16px;
+}
+
+.hou_ah_hot_tabs {
+  display: flex;
+  background: #eaf3ff;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hou_ah_hot_tabs button {
+  flex: 1;
+  height: 40px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.hou_ah_hot_tabs button.is-active {
+  background: #f7fbff;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.hou_ah_hot_tabs button i {
+  font-size: 15px;
+  color: var(--hou_ah_red);
+}
+
+.hou_ah_hot_list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hou_ah_hot_list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 31px;
+  font-size: 13px;
+}
+
+.hou_ah_hot_list .hou_ah_hot_no {
+  width: 18px;
+  flex: 0 0 18px;
+  font-style: italic;
+  color: #c0c4cc;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hou_ah_hot_list li:nth-child(-n + 3) .hou_ah_hot_no {
+  color: #333;
+}
+
+.hou_ah_hot_list .hou_ah_hot_title {
+  flex: 1;
+  min-width: 0;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_hot_list li:hover .hou_ah_hot_title {
+  color: var(--hou_ah_red);
+  cursor: pointer;
+}
+
+.hou_ah_hot_list .hou_ah_hot_val {
+  color: #999;
+  font-size: 12px;
+}
+
+.hou_ah_hot_more {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+  margin-top: 10px;
+}
+
+.hou_ah_hot_more:hover {
+  color: var(--hou_ah_red);
+}
+
+/* 最新优惠卡片 */
+.hou_ah_hot_offer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 14px 12px;
+  border-radius: 4px;
+  background: linear-gradient(120deg, #eaf4ff, #dcebff);
+  overflow: hidden;
+}
+
+.hou_ah_hot_offer > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.hou_ah_hot_offer h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_hot_offer p {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #8a94a6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_hot_offer button {
+  margin-top: 10px;
+  height: 26px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 2px;
+  background: #1a6dff;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.hou_ah_hot_offer img {
+  flex: 0 0 104px;
+  width: 104px;
+  height: 66px;
+  object-fit: contain;
+}
+
+/* 重磅新车卡片 */
+.hou_ah_hot_new {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 12px 10px;
+  border-radius: 4px;
+  background: linear-gradient(120deg, #eaf4ff, #dcebff);
+  overflow: hidden;
+}
+
+.hou_ah_hot_new_info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hou_ah_hot_date {
+  display: inline-block;
+  height: 18px;
+  line-height: 18px;
+  padding: 0 5px;
+  border-radius: 2px;
+  background: #2b3a4f;
+  color: #fff;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.hou_ah_hot_tag {
+  margin-left: 4px;
+  font-size: 11px;
+  color: #333;
+  white-space: nowrap;
+}
+
+.hou_ah_hot_new_info h4 {
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hou_ah_hot_new_info p {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--hou_ah_orange);
+}
+
+.hou_ah_hot_new img {
+  flex: 0 0 92px;
+  width: 92px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.hou_ah_bar_sep {
+  width: 1px;
+  height: 16px;
+  background: #e5e5e5;
+  margin: 0 2px;
+}
+
+/* 底部小车型缩略图行 */
+.hou_ah_thumb_row {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 6px;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid #f5f5f5;
+}
+
+.hou_ah_thumb {
+  display: block;
+  text-align: center;
+  font-size: 11px;
+  color: #666;
+}
+
+.hou_ah_thumb img {
+  width: 100%;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.hou_ah_thumb:hover {
+  color: var(--hou_ah_red);
+}
+
+/* 车型格内标签 */
+.hou_ah_cell_tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 14px;
+  color: #ff5a00;
+  border: 1px solid #ffb27a;
+  border-radius: 2px;
+  vertical-align: 1px;
+}
+
+.hou_ah_cell_sub {
+  font-size: 11px;
+  color: #ff5a00;
+}
+
+/* 推荐车卡片 */
+.hou_ah_promo_row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  padding-top: 10px;
+}
+
+.hou_ah_promo_card {
+  position: relative;
+  height: 132px;
+  padding: 12px;
+  background: linear-gradient(160deg, #eef6ff, #d8e9ff);
+  overflow: hidden;
+  color: #333;
+  display: block;
+}
+
+.hou_ah_promo_card h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.hou_ah_promo_card p {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.hou_ah_promo_card button {
+  height: 24px;
+  padding: 0 10px;
+  border: none;
+  background: #2f6ae0;
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.hou_ah_promo_card img {
+  position: absolute;
+  right: -4px;
+  bottom: 0;
+  width: 96px;
+  height: 56px;
+  object-fit: cover;
+}
+
+.hou_ah_promo_card:hover {
+  box-shadow: 0 6px 16px rgba(47, 106, 224, 0.16);
+}
+
+/* 超级补贴卡片 */
+.hou_ah_sub_row {
+  display: flex;
+  gap: 10px;
+  padding-top: 10px;
+}
+
+.hou_ah_sub_cards {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.hou_ah_sub_card {
+  position: relative;
+  height: 126px;
+  padding: 12px;
+  background: linear-gradient(150deg, #eaf3ff, #c9e0ff);
+  overflow: hidden;
+  color: #333;
+}
+
+.hou_ah_sub_card h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.hou_ah_sub_card p {
+  font-size: 12px;
+  color: #555;
+  margin-top: 5px;
+}
+
+.hou_ah_sub_card .hou_ah_qiang {
+  position: absolute;
+  left: 8px;
+  bottom: 2px;
+  font-size: 46px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1;
+}
+
+.hou_ah_sub_card img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 104px;
+  height: 58px;
+  object-fit: cover;
+}
+
+.hou_ah_sub_brands {
+  width: 176px;
+  flex: 0 0 176px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  border: 1px solid #eef0f3;
+}
+
+.hou_ah_sub_brands a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #333;
+  border-right: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.hou_ah_sub_brands a:nth-child(2n) {
+  border-right: none;
+}
+
+.hou_ah_sub_brands a:nth-child(n + 5) {
+  border-bottom: none;
+}
+
+.hou_ah_sub_brands a:hover {
+  color: var(--hou_ah_red);
+}
+
+/* 项目页面导航 */
+.hou_ah_page_nav {
+  padding-top: 8px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.hou_ah_page_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.hou_ah_page_item {
+  display: block;
+  padding: 14px 16px;
+  border: 1px solid #f0f0f0;
+  background: #fff;
+  color: #333;
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+
+.hou_ah_page_item strong {
+  display: block;
+  font-size: 14px;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.hou_ah_page_item p {
+  font-size: 12px;
+  color: #999;
+  line-height: 1.6;
+  min-height: 38px;
+}
+
+.hou_ah_page_item span {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #1a6dff;
+}
+
+.hou_ah_page_item:hover {
+  border-color: #d6e4ff;
+  box-shadow: 0 6px 18px rgba(26, 109, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.hou_ah_page_item:hover strong {
+  color: #1a6dff;
+}

@@ -1,0 +1,194 @@
+@charset "UTF-8";
+/*
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：汽车资讯列表页样式（PC 定宽 1200px，红白灰风格）
+*/
+
+.hou_article_head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 22px 26px;
+  margin-bottom: 16px;
+  background: #fff;
+  border-left: 4px solid var(--hou_red);
+  border-radius: 8px;
+  box-shadow: var(--hou_shadow);
+}
+
+.hou_article_head h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hou_article_head p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--hou_text_sub);
+}
+
+.hou_article_head_note {
+  font-size: 13px;
+  color: var(--hou_text_light);
+}
+
+.hou_article_head_note b {
+  margin: 0 4px;
+  font-size: 20px;
+  color: var(--hou_red);
+}
+
+/* 分类筛选条 */
+.hou_article_filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  margin-bottom: 18px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: var(--hou_shadow);
+}
+
+.hou_article_filter_label {
+  margin-right: 2px;
+  font-size: 13px;
+  color: var(--hou_text_sub);
+}
+
+.hou_filter_btn {
+  height: 32px;
+  padding: 0 20px;
+  border: 1px solid var(--hou_border);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--hou_text_sub);
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.hou_filter_btn:hover {
+  border-color: var(--hou_red);
+  color: var(--hou_red);
+}
+
+.hou_filter_btn.hou_active {
+  background: var(--hou_red);
+  border-color: var(--hou_red);
+  color: #fff;
+}
+
+/* 资讯卡片列表 */
+.hou_article_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hou_article_grid:empty {
+  display: none;
+}
+
+.hou_article_card {
+  display: block;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: var(--hou_shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hou_article_card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--hou_shadow_hover);
+}
+
+.hou_article_card_cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #eeeeee;
+}
+
+.hou_article_card_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.hou_article_card:hover .hou_article_card_cover img {
+  transform: scale(1.05);
+}
+
+.hou_article_card_tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: rgba(230, 0, 18, 0.92);
+  color: #fff;
+  font-size: 12px;
+  line-height: 26px;
+  letter-spacing: 1px;
+}
+
+.hou_article_card_body {
+  padding: 16px 18px 18px;
+}
+
+.hou_article_card_title {
+  display: -webkit-box;
+  height: 51px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.hou_article_card:hover .hou_article_card_title {
+  color: var(--hou_red);
+}
+
+.hou_article_card_desc {
+  display: -webkit-box;
+  height: 47px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--hou_text_sub);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.hou_article_card_meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px dashed var(--hou_border);
+  font-size: 12px;
+  color: var(--hou_text_light);
+}
+
+.hou_article_card_meta .iconfont {
+  margin-right: 4px;
+  font-size: 13px;
+}
+
+.hou_article_card_views {
+  color: var(--hou_text_sub);
+}
+
+.hou_article_card_views b {
+  color: var(--hou_red);
+  font-weight: 600;
+}

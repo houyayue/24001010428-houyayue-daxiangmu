@@ -1,0 +1,262 @@
+@charset "UTF-8";
+/*
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：个人中心样式（账号卡片、后台入口、浏览历史、搜索记录）
+*/
+
+.hou_page_profile {
+  background: #f5f5f5;
+}
+
+/* ===================== 账号卡片 ===================== */
+.hou_profile_account {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  margin-bottom: 26px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--hou_shadow);
+  overflow: hidden;
+}
+
+.hou_profile_account::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #e60012, #ff7a45);
+}
+
+.hou_profile_account::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -70px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 0, 18, 0.08), rgba(230, 0, 18, 0) 70%);
+  pointer-events: none;
+}
+
+.hou_profile_avatar {
+  width: 96px;
+  height: 96px;
+  flex: none;
+  border-radius: 50%;
+  border: 4px solid #ffe3e0;
+  background: #fff;
+  object-fit: cover;
+}
+
+.hou_profile_info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hou_profile_title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.hou_profile_title h1 {
+  font-size: 24px;
+  line-height: 1.2;
+  color: #222;
+}
+
+.hou_profile_line {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #333;
+}
+
+.hou_profile_label {
+  flex: none;
+  width: 56px;
+  color: #999;
+}
+
+.hou_profile_logout {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: 36px;
+}
+
+/* ===================== 后台管理入口卡片 ===================== */
+.hou_entry_card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 26px;
+  background: #fff;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: var(--hou_shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hou_entry_card:hover {
+  transform: translateY(-2px);
+  border-color: #ffd4d4;
+  box-shadow: var(--hou_shadow_hover);
+}
+
+.hou_entry_icon {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #fff2f1;
+  color: #e60012;
+}
+
+.hou_entry_icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.hou_entry_body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hou_entry_body strong {
+  font-size: 17px;
+  color: #222;
+}
+
+.hou_entry_body em {
+  font-style: normal;
+  font-size: 13px;
+  color: #999;
+}
+
+.hou_entry_arrow {
+  font-size: 20px;
+  color: #ccc;
+  transition: color 0.2s ease;
+}
+
+.hou_entry_card:hover .hou_entry_arrow {
+  color: #e60012;
+}
+
+/* ===================== 浏览历史 ===================== */
+.hou_history_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.hou_history_card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--hou_shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hou_history_card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--hou_shadow_hover);
+}
+
+.hou_history_cover {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.hou_history_body {
+  padding: 12px 14px 14px;
+}
+
+.hou_history_name {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hou_history_brand {
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #999;
+}
+
+.hou_history_body .hou_price {
+  font-size: 15px;
+}
+
+.hou_history_empty {
+  grid-column: 1 / -1;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--hou_shadow);
+}
+
+/* ===================== 搜索记录 ===================== */
+.hou_search_tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 88px;
+  padding: 22px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--hou_shadow);
+}
+
+.hou_search_tag {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: #f7f7f7;
+  color: #555;
+  font-size: 13px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hou_search_tag::before {
+  content: "#";
+  margin-right: 4px;
+  color: #bbb;
+}
+
+.hou_search_tag:hover {
+  background: #fff2f1;
+  color: #e60012;
+}
+
+.hou_search_tag:hover::before {
+  color: #e60012;
+}
+
+.hou_search_tags .hou_empty {
+  width: 100%;
+  padding: 22px 0;
+}

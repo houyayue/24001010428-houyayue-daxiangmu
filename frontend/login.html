@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：汽车之家 PC 端模仿 - 用户登录页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽车之家 PC 端模仿 - 用户登录">
+  <title>登录 · 汽车之家</title>
+  <link rel="stylesheet" href="css/hou_common.css?v=20261210">
+  <link rel="stylesheet" href="fonts/download/font_5247138_vjeiggmyqu/iconfont.css">
+  <link rel="stylesheet" href="css/hou_chat.css">
+  <link rel="stylesheet" href="css/hou_login.css">
+</head>
+<body class="hou_page_login">
+  <header class="hou_header">
+    <div class="hou_header_inner">
+      <a class="hou_logo" href="index.html"><span class="hou_logo_icon">车</span>汽车之家</a>
+      <nav class="hou_header_nav">
+        <a href="index.html">首页</a>
+        <a href="car-list.html">车型</a>
+        <a href="article-list.html">资讯</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <div class="hou_header_search"><input type="text" placeholder="搜索品牌 / 车系"><button type="button">搜索</button></div>
+      <div class="hou_header_user" id="hou_header_user"></div>
+    </div>
+  </header>
+
+  <main class="hou_main">
+    <div class="hou_container">
+      <section class="hou_login_wrap">
+        <div class="hou_login_card">
+          <div class="hou_login_head">
+            <div class="hou_login_logo">车</div>
+            <h1>登录汽车之家</h1>
+            <p class="hou_login_sub">登录后可同步浏览历史，享受更懂你的选车服务</p>
+          </div>
+
+          <form id="hou_login_form" novalidate>
+            <div class="hou_form_item">
+              <label class="hou_form_label" for="hou_login_email"><em>*</em>邮箱</label>
+              <input class="hou_input" id="hou_login_email" type="email" placeholder="请输入注册邮箱" autocomplete="username">
+              <div class="hou_form_error" id="hou_login_email_error"></div>
+            </div>
+
+            <div class="hou_form_item">
+              <label class="hou_form_label" for="hou_login_password"><em>*</em>密码</label>
+              <input class="hou_input" id="hou_login_password" type="password" placeholder="请输入 6-20 位字母、数字或下划线" autocomplete="current-password">
+              <div class="hou_form_error" id="hou_login_password_error"></div>
+            </div>
+
+            <div class="hou_form_error hou_login_error" id="hou_login_error"></div>
+
+            <button class="hou_btn hou_login_submit" id="hou_login_submit" type="submit">立即登录</button>
+          </form>
+
+          <div class="hou_login_foot">还没有账号？<a href="register.html">去注册</a></div>
+        </div>
+
+        <ul class="hou_login_highlights">
+          <li><strong>20 万+</strong><span>在售车型数据</span></li>
+          <li><strong>实时</strong><span>汽车资讯更新</span></li>
+          <li><strong>智能</strong><span>AI 购车顾问</span></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="hou_footer">
+    <div class="hou_footer_inner">
+      <div class="hou_footer_col"><h4>汽车之家 · 课程项目</h4><p>姓名：侯雅月 | 学号：24001010428</p><p>《高级网页设计I》三级项目</p></div>
+      <div class="hou_footer_col"><h4>快速导航</h4><a href="index.html">首页</a><a href="car-list.html">车型列表</a><a href="article-list.html">汽车资讯</a></div>
+      <div class="hou_footer_col"><h4>账号</h4><a href="login.html">登录</a><a href="register.html">注册</a><a href="profile.html">个人中心</a></div>
+      <div class="hou_footer_col"><h4>说明</h4><p>本项目为教学模仿练习</p><p>数据来自 Supabase</p></div>
+    </div>
+    <div class="hou_footer_bottom"><span>© 2026 汽车之家 PC 端模仿与制作</span><span>HTML5 · CSS3 · ES6+ · Supabase</span></div>
+  </footer>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/hou_common.js"></script>
+  <script src="js/hou_chat.js"></script>
+  <script src="js/hou_login.js"></script>
+</body>
+</html>

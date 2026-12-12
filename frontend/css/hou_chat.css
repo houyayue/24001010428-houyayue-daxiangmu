@@ -1,0 +1,259 @@
+@charset "UTF-8";
+/*
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：全站悬浮 AI 聊天窗样式
+*/
+
+.hou_chat {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 800;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.hou_chat_toggle {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e60012, #ff5a4e);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 22px rgba(230, 0, 18, 0.36);
+  transition: transform 0.25s ease;
+}
+
+.hou_chat_toggle:hover {
+  transform: scale(1.06);
+}
+
+.hou_chat_pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(230, 0, 18, 0.5);
+  animation: hou_chat_pulse 2s ease-out infinite;
+}
+
+@keyframes hou_chat_pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.hou_chat_panel {
+  position: absolute;
+  right: 0;
+  bottom: 76px;
+  display: none;
+  flex-direction: column;
+  width: 380px;
+  height: 540px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+.hou_chat_panel.hou_chat_open {
+  display: flex;
+  animation: hou_chat_in 0.22s ease;
+}
+
+@keyframes hou_chat_in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hou_chat_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #e60012, #ff5a4e);
+  color: #fff;
+}
+
+.hou_chat_head strong {
+  display: block;
+  font-size: 15px;
+}
+
+.hou_chat_head span {
+  display: block;
+  font-size: 12px;
+  opacity: 0.82;
+  margin-top: 2px;
+}
+
+.hou_chat_close {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.hou_chat_close:hover {
+  opacity: 1;
+}
+
+.hou_chat_body {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  background: #f7f7f8;
+}
+
+.hou_chat_msg {
+  display: flex;
+  margin-bottom: 14px;
+}
+
+.hou_chat_msg_user {
+  justify-content: flex-end;
+}
+
+.hou_chat_bubble {
+  max-width: 78%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.hou_chat_msg_assistant .hou_chat_bubble {
+  background: #fff;
+  color: #333;
+  border: 1px solid #eee;
+  border-top-left-radius: 2px;
+}
+
+.hou_chat_msg_user .hou_chat_bubble {
+  background: #e60012;
+  color: #fff;
+  border-top-right-radius: 2px;
+}
+
+.hou_chat_msg_error .hou_chat_bubble {
+  background: #fff2f1;
+  color: #bf0010;
+  border-color: #ffd4d4;
+}
+
+.hou_chat_loading {
+  display: inline-flex;
+  gap: 4px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 10px;
+}
+
+.hou_chat_loading i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e60012;
+  animation: hou_chat_dot 1s ease-in-out infinite;
+}
+
+.hou_chat_loading i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.hou_chat_loading i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes hou_chat_dot {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.hou_chat_quick {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 0;
+  background: #fff;
+  flex-wrap: wrap;
+}
+
+.hou_chat_quick button {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid #eee;
+  border-radius: 13px;
+  background: #fafafa;
+  color: #666;
+  font-size: 12px;
+}
+
+.hou_chat_quick button:hover {
+  border-color: #e60012;
+  color: #e60012;
+}
+
+.hou_chat_form {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+}
+
+.hou_chat_form input {
+  flex: 1;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #e8e8e8;
+  border-radius: 19px;
+  background: #fafafa;
+  font-size: 13px;
+}
+
+.hou_chat_form input:focus {
+  border-color: #e60012;
+  background: #fff;
+}
+
+.hou_chat_form button {
+  height: 38px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 19px;
+  background: #e60012;
+  color: #fff;
+  font-size: 13px;
+}
+
+.hou_chat_form button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

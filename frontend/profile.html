@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：汽车之家 PC 端模仿 - 个人中心
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽车之家 PC 端模仿 - 个人中心">
+  <title>我的 · 汽车之家</title>
+  <link rel="stylesheet" href="css/hou_common.css?v=20261210">
+  <link rel="stylesheet" href="fonts/download/font_5247138_vjeiggmyqu/iconfont.css">
+  <link rel="stylesheet" href="css/hou_chat.css">
+  <link rel="stylesheet" href="css/hou_profile.css">
+</head>
+<body class="hou_page_profile">
+  <header class="hou_header">
+    <div class="hou_header_inner">
+      <a class="hou_logo" href="index.html"><span class="hou_logo_icon">车</span>汽车之家</a>
+      <nav class="hou_header_nav">
+        <a href="index.html">首页</a>
+        <a href="car-list.html">车型</a>
+        <a href="article-list.html">资讯</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <div class="hou_header_search"><input type="text" placeholder="搜索品牌 / 车系"><button type="button">搜索</button></div>
+      <div class="hou_header_user" id="hou_header_user"></div>
+    </div>
+  </header>
+
+  <main class="hou_main">
+    <div class="hou_container">
+      <div class="hou_breadcrumb"><a href="index.html">首页</a><span>&gt;</span>个人中心</div>
+
+      <section class="hou_profile_account">
+        <img class="hou_profile_avatar" src="images/hou_avatar.svg" alt="用户头像">
+        <div class="hou_profile_info">
+          <div class="hou_profile_title">
+            <h1 id="hou_profile_nickname">加载中…</h1>
+            <span class="hou_tag hou_tag_gray" id="hou_profile_role">普通用户</span>
+          </div>
+          <p class="hou_profile_line"><span class="hou_profile_label">邮箱</span><span id="hou_profile_email">--</span></p>
+          <p class="hou_profile_line"><span class="hou_profile_label">手机号</span><span id="hou_profile_phone">--</span></p>
+        </div>
+        <button class="hou_btn hou_btn_danger hou_profile_logout" id="hou_profile_logout" type="button">退出登录</button>
+      </section>
+
+      <section class="hou_section">
+        <div class="hou_section_head">
+          <h2>快捷入口</h2>
+        </div>
+        <a class="hou_entry_card" href="admin-index.html">
+          <span class="hou_entry_icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M3 9h18"></path>
+              <path d="M8 14h4"></path>
+            </svg>
+          </span>
+          <span class="hou_entry_body">
+            <strong>后台管理</strong>
+            <em>进入管理后台，维护车型、资讯与用户数据</em>
+          </span>
+          <span class="hou_entry_arrow">→</span>
+        </a>
+      </section>
+
+      <section class="hou_section">
+        <div class="hou_section_head">
+          <h2>浏览历史</h2>
+          <a class="hou_section_more" href="car-list.html">更多车型</a>
+        </div>
+        <div class="hou_history_grid" id="hou_history_list"></div>
+      </section>
+
+      <section class="hou_section">
+        <div class="hou_section_head">
+          <h2>搜索记录</h2>
+          <span class="hou_section_more">最近 10 条</span>
+        </div>
+        <div class="hou_search_tags" id="hou_search_list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="hou_footer">
+    <div class="hou_footer_inner">
+      <div class="hou_footer_col"><h4>汽车之家 · 课程项目</h4><p>姓名：侯雅月 | 学号：24001010428</p><p>《高级网页设计I》三级项目</p></div>
+      <div class="hou_footer_col"><h4>快速导航</h4><a href="index.html">首页</a><a href="car-list.html">车型列表</a><a href="article-list.html">汽车资讯</a></div>
+      <div class="hou_footer_col"><h4>账号</h4><a href="login.html">登录</a><a href="register.html">注册</a><a href="profile.html">个人中心</a></div>
+      <div class="hou_footer_col"><h4>说明</h4><p>本项目为教学模仿练习</p><p>数据来自 Supabase</p></div>
+    </div>
+    <div class="hou_footer_bottom"><span>© 2026 汽车之家 PC 端模仿与制作</span><span>HTML5 · CSS3 · ES6+ · Supabase</span></div>
+  </footer>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/hou_common.js"></script>
+  <script src="js/hou_chat.js"></script>
+  <script src="js/hou_profile.js"></script>
+</body>
+</html>

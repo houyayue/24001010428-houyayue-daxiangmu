@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+页面说明：汽车之家 PC 端车型详情页（参数配置、AI 口碑、相似车型推荐）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽车之家 PC 端模仿车型详情页，展示车型参数、AI 口碑评价与相似车型推荐。">
+  <title>车型详情 · 汽车之家</title>
+  <link rel="stylesheet" href="css/hou_common.css?v=20261210">
+  <link rel="stylesheet" href="fonts/download/font_5247138_vjeiggmyqu/iconfont.css">
+  <link rel="stylesheet" href="css/hou_chat.css">
+  <link rel="stylesheet" href="css/hou_car_detail.css">
+</head>
+<body>
+  <header class="hou_header">
+    <div class="hou_header_inner">
+      <a class="hou_logo" href="index.html"><span class="hou_logo_icon">车</span>汽车之家</a>
+      <nav class="hou_header_nav">
+        <a href="index.html">首页</a>
+        <a href="car-list.html">车型</a>
+        <a href="article-list.html">资讯</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <div class="hou_header_search"><input type="text" placeholder="搜索品牌 / 车系"><button type="button">搜索</button></div>
+      <div class="hou_header_user" id="hou_header_user"></div>
+    </div>
+  </header>
+
+  <main class="hou_main">
+    <div class="hou_container">
+      <div class="hou_breadcrumb" id="hou_detail_breadcrumb">
+        <a href="index.html">首页</a><span>&gt;</span><a href="car-list.html">车型列表</a><span>&gt;</span><span id="hou_breadcrumb_current">车型详情</span>
+      </div>
+
+      <div class="hou_loading hou_detail_loading" id="hou_detail_loading">车型信息加载中…</div>
+
+      <div class="hou_detail_error hou_hidden" id="hou_detail_error">
+        <h2>车型信息加载失败</h2>
+        <p id="hou_detail_error_text">未找到对应的车型，请返回列表重新选择。</p>
+        <a class="hou_btn" href="car-list.html">返回车型列表</a>
+      </div>
+
+      <div class="hou_detail_content hou_hidden" id="hou_detail_content">
+        <section class="hou_detail_top">
+          <div class="hou_detail_gallery">
+            <img id="hou_detail_cover" src="images/hou_car_01.svg" alt="车型封面">
+            <span class="hou_detail_hot_badge hou_hidden" id="hou_detail_hot">热门车型</span>
+          </div>
+          <div class="hou_detail_info">
+            <h1 class="hou_detail_title" id="hou_detail_title">车型详情</h1>
+            <div class="hou_detail_price_row">
+              <span class="hou_detail_price" id="hou_detail_price">--</span>
+              <span class="hou_detail_price_note">厂商指导价</span>
+            </div>
+            <div class="hou_detail_tags" id="hou_detail_tags"></div>
+            <div class="hou_detail_meta" id="hou_detail_meta"></div>
+            <table class="hou_detail_config" id="hou_detail_config"></table>
+            <div class="hou_detail_actions">
+              <a class="hou_btn" href="car-list.html">查看更多车型</a>
+              <a class="hou_btn hou_btn_ghost" href="index.html">返回首页</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="hou_detail_section">
+          <div class="hou_section_head">
+            <h2>AI 口碑评价</h2>
+            <span class="hou_section_more">由 AI 基于车主口碑整理</span>
+          </div>
+          <div class="hou_ai_comment" id="hou_ai_comment"></div>
+        </section>
+
+        <section class="hou_detail_section">
+          <div class="hou_section_head">
+            <h2>算法为你推荐相似车型</h2>
+            <span class="hou_section_more">价格 0.5 · 类别 0.3 · 排量 0.2 加权计算</span>
+          </div>
+          <div class="hou_recommend_grid" id="hou_recommend_grid"></div>
+          <div class="hou_loading" id="hou_recommend_loading">推荐计算中…</div>
+          <div class="hou_empty hou_hidden" id="hou_recommend_empty">推荐加载失败</div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="hou_footer">
+    <div class="hou_footer_inner">
+      <div class="hou_footer_col"><h4>汽车之家 · 课程项目</h4><p>姓名：侯雅月 | 学号：24001010428</p><p>《高级网页设计I》三级项目</p></div>
+      <div class="hou_footer_col"><h4>快速导航</h4><a href="index.html">首页</a><a href="car-list.html">车型列表</a><a href="article-list.html">汽车资讯</a></div>
+      <div class="hou_footer_col"><h4>账号</h4><a href="login.html">登录</a><a href="register.html">注册</a><a href="profile.html">个人中心</a></div>
+      <div class="hou_footer_col"><h4>说明</h4><p>本项目为教学模仿练习</p><p>数据来自 Supabase</p></div>
+    </div>
+    <div class="hou_footer_bottom"><span>© 2026 汽车之家 PC 端模仿与制作</span><span>HTML5 · CSS3 · ES6+ · Supabase</span></div>
+  </footer>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/hou_common.js"></script>
+  <script src="js/hou_chat.js"></script>
+  <script src="js/hou_car_detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+@charset "UTF-8";
+/*
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：车型列表页样式（PC 定宽 1200px，不含响应式）
+*/
+
+/* 页面标题区 */
+.hou_list_head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 4px 0 18px;
+}
+
+.hou_list_title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--hou_text);
+  line-height: 1.3;
+}
+
+.hou_list_subtitle {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--hou_text_light);
+}
+
+.hou_list_count {
+  font-size: 13px;
+  color: var(--hou_text_sub);
+}
+
+.hou_list_count strong {
+  color: var(--hou_red);
+}
+
+/* 筛选栏 */
+.hou_filter_bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  padding: 18px 20px;
+  background: var(--hou_white);
+  border-radius: var(--hou_radius);
+  box-shadow: var(--hou_shadow);
+}
+
+.hou_filter_item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hou_filter_item_keyword {
+  flex: 1;
+  min-width: 380px;
+}
+
+.hou_filter_label {
+  flex: none;
+  font-size: 13px;
+  color: var(--hou_text_sub);
+}
+
+.hou_filter_input,
+.hou_filter_select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--hou_border);
+  border-radius: var(--hou_radius);
+  background: #fff;
+  color: var(--hou_text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hou_filter_input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.hou_filter_select {
+  width: 150px;
+  cursor: pointer;
+}
+
+.hou_filter_input:focus,
+.hou_filter_select:focus {
+  border-color: var(--hou_red);
+  box-shadow: 0 0 0 3px rgba(230, 0, 18, 0.08);
+}
+
+.hou_filter_submit {
+  height: 40px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: var(--hou_radius);
+  background: var(--hou_red);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hou_filter_submit:hover {
+  background: var(--hou_red_dark);
+}
+
+.hou_filter_submit:active {
+  transform: translateY(1px);
+}
+
+/* 结果区 */
+.hou_list_result {
+  margin-top: 22px;
+}
+
+.hou_car_grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hou_car_card {
+  display: block;
+  color: var(--hou_text);
+  background: #fff;
+}
+
+.hou_car_card:hover {
+  color: var(--hou_text);
+}
+
+.hou_car_card_cover {
+  position: relative;
+  height: 170px;
+  overflow: hidden;
+  background: #f0f2f5;
+}
+
+.hou_car_card_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.hou_car_card:hover .hou_car_card_cover img {
+  transform: scale(1.06);
+}
+
+.hou_car_card_tags {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.hou_car_tag_type,
+.hou_car_tag_hot {
+  animation: none;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.hou_car_tag_type {
+  background: rgba(22, 26, 35, 0.66);
+  color: #fff;
+}
+
+.hou_car_tag_hot {
+  background: var(--hou_red);
+  color: #fff;
+  animation: hou_breathe 2.4s ease-in-out infinite;
+}
+
+.hou_car_card_body {
+  padding: 14px 16px 16px;
+}
+
+.hou_car_card_brand {
+  font-size: 12px;
+  color: var(--hou_text_light);
+  letter-spacing: 0.5px;
+}
+
+.hou_car_card_title {
+  margin: 3px 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--hou_text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hou_car_card_price {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--hou_red);
+  line-height: 1.2;
+}
+
+.hou_car_card_meta {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f2f2f2;
+  font-size: 12px;
+  color: var(--hou_text_sub);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hou_car_card_meta em {
+  font-style: normal;
+  color: var(--hou_text_light);
+}
+
+/* 分页补充 */
+.hou_pagination {
+  flex-wrap: wrap;
+}
+
+.hou_page_info {
+  color: var(--hou_text_sub);
+}
+
+/* 列表加载与空态 */
+.hou_list_result .hou_loading,
+.hou_list_result .hou_empty {
+  background: var(--hou_white);
+  border-radius: var(--hou_radius);
+  box-shadow: var(--hou_shadow);
+}

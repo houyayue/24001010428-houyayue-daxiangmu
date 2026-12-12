@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：汽车资讯列表页（分类筛选 + Supabase 分页查询）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽车之家 PC 端模仿 · 汽车资讯列表，涵盖新车、行业、导购、评测与用车内容。">
+  <title>汽车资讯 · 汽车之家</title>
+  <link rel="stylesheet" href="css/hou_common.css?v=20261210">
+  <link rel="stylesheet" href="fonts/download/font_5247138_vjeiggmyqu/iconfont.css">
+  <link rel="stylesheet" href="css/hou_chat.css">
+  <link rel="stylesheet" href="css/hou_article_list.css">
+</head>
+<body>
+  <header class="hou_header">
+    <div class="hou_header_inner">
+      <a class="hou_logo" href="index.html"><span class="hou_logo_icon">车</span>汽车之家</a>
+      <nav class="hou_header_nav">
+        <a href="index.html">首页</a>
+        <a href="car-list.html">车型</a>
+        <a href="article-list.html">资讯</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <div class="hou_header_search"><input type="text" placeholder="搜索品牌 / 车系"><button type="button">搜索</button></div>
+      <div class="hou_header_user" id="hou_header_user"></div>
+    </div>
+  </header>
+
+  <main class="hou_main">
+    <div class="hou_container">
+      <nav class="hou_breadcrumb"><a href="index.html">首页</a><span>&gt;</span>汽车资讯</nav>
+
+      <section class="hou_article_head">
+        <div>
+          <h1>汽车资讯</h1>
+          <p>新车上市 · 行业动态 · 购车导购 · 深度评测 · 用车指南</p>
+        </div>
+        <div class="hou_article_head_note">共 <b id="hou_article_total">0</b> 篇资讯</div>
+      </section>
+
+      <div class="hou_article_filter" id="hou_article_filter">
+        <span class="hou_article_filter_label">分类：</span>
+      </div>
+
+      <div class="hou_article_state" id="hou_article_state">
+        <div class="hou_loading" id="hou_article_loading">正在加载资讯…</div>
+        <div class="hou_empty hou_hidden" id="hou_article_empty">暂无相关资讯</div>
+      </div>
+
+      <div class="hou_article_grid" id="hou_article_grid"></div>
+
+      <div class="hou_pagination" id="hou_article_pagination"></div>
+    </div>
+  </main>
+
+  <footer class="hou_footer">
+    <div class="hou_footer_inner">
+      <div class="hou_footer_col"><h4>汽车之家 · 课程项目</h4><p>姓名：侯雅月 | 学号：24001010428</p><p>《高级网页设计I》三级项目</p></div>
+      <div class="hou_footer_col"><h4>快速导航</h4><a href="index.html">首页</a><a href="car-list.html">车型列表</a><a href="article-list.html">汽车资讯</a></div>
+      <div class="hou_footer_col"><h4>账号</h4><a href="login.html">登录</a><a href="register.html">注册</a><a href="profile.html">个人中心</a></div>
+      <div class="hou_footer_col"><h4>说明</h4><p>本项目为教学模仿练习</p><p>数据来自 Supabase</p></div>
+    </div>
+    <div class="hou_footer_bottom"><span>© 2026 汽车之家 PC 端模仿与制作</span><span>HTML5 · CSS3 · ES6+ · Supabase</span></div>
+  </footer>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/hou_common.js"></script>
+  <script src="js/hou_chat.js"></script>
+  <script src="js/hou_article_list.js"></script>
+</body>
+</html>

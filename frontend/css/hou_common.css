@@ -1,0 +1,748 @@
+@charset "UTF-8";
+/*
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：汽车之家 PC 端全站公共样式（PC 定宽 1200px，不含响应式）
+*/
+
+:root {
+  --hou_red: #e60012;
+  --hou_red_dark: #bf0010;
+  --hou_orange: #ff6700;
+  --hou_text: #333333;
+  --hou_text_sub: #666666;
+  --hou_text_light: #999999;
+  --hou_border: #e8e8e8;
+  --hou_bg: #f5f5f5;
+  --hou_white: #ffffff;
+  --hou_radius: 4px;
+  --hou_shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --hou_shadow_hover: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 1200px;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--hou_text);
+  background: var(--hou_bg);
+}
+
+a {
+  color: var(--hou_text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--hou_red);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  border: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hou_container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hou_hidden {
+  display: none !important;
+}
+
+.hou_text_red {
+  color: var(--hou_red) !important;
+}
+
+.hou_text_sub {
+  color: var(--hou_text_sub) !important;
+}
+
+.hou_text_light {
+  color: var(--hou_text_light) !important;
+}
+
+.hou_ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ===================== 页面头部 ===================== */
+.hou_header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--hou_white);
+  border-bottom: 1px solid var(--hou_border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.hou_header_inner {
+  width: 100%;
+  height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.hou_logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--hou_red);
+  letter-spacing: 1px;
+  flex: none;
+}
+
+.hou_logo:hover {
+  color: var(--hou_red);
+}
+
+.hou_logo_icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--hou_red), #ff5a4e);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hou_header_nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.hou_header_nav a {
+  display: block;
+  padding: 8px 14px;
+  font-size: 16px;
+  border-radius: var(--hou_radius);
+}
+
+.hou_header_nav a:hover {
+  background: #fff2f1;
+  color: var(--hou_red);
+}
+
+.hou_header_nav a.hou_active {
+  color: var(--hou_red);
+  font-weight: 600;
+  background: #fff2f1;
+}
+
+.hou_header_search {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  width: 300px;
+  height: 38px;
+  border: 2px solid var(--hou_red);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.hou_header_search input {
+  flex: 1;
+  height: 100%;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--hou_text);
+}
+
+.hou_header_search button {
+  width: 62px;
+  height: 100%;
+  border: 0;
+  background: var(--hou_red);
+  color: #fff;
+  font-size: 14px;
+}
+
+.hou_header_search button:hover {
+  background: var(--hou_red_dark);
+}
+
+.hou_header_user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+  font-size: 14px;
+  color: var(--hou_text_sub);
+}
+
+.hou_header_user a:hover {
+  color: var(--hou_red);
+}
+
+/* ===================== 主体与页脚 ===================== */
+.hou_main {
+  min-height: calc(100vh - 300px);
+  padding: 24px 0 48px;
+}
+
+.hou_footer {
+  background: #262626;
+  color: #a6a6a6;
+  padding: 36px 0 24px;
+  margin-top: 40px;
+}
+
+.hou_footer_inner {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hou_footer_col h4 {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.hou_footer_col p,
+.hou_footer_col a {
+  display: block;
+  color: #a6a6a6;
+  font-size: 13px;
+  line-height: 26px;
+}
+
+.hou_footer_col a:hover {
+  color: #fff;
+}
+
+.hou_footer_bottom {
+  width: 100%;
+  margin: 24px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid #3a3a3a;
+  font-size: 12px;
+  color: #7a7a7a;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ===================== 通用组件 ===================== */
+.hou_panel {
+  background: var(--hou_white);
+  border-radius: var(--hou_radius);
+  box-shadow: var(--hou_shadow);
+  padding: 20px;
+}
+
+.hou_section {
+  margin-bottom: 28px;
+}
+
+.hou_section_head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--hou_red);
+  padding-bottom: 10px;
+}
+
+.hou_section_head h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--hou_text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hou_section_head h2::before {
+  content: "";
+  width: 5px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--hou_red);
+}
+
+.hou_section_more {
+  font-size: 13px;
+  color: var(--hou_text_sub);
+}
+
+.hou_breadcrumb {
+  font-size: 13px;
+  color: var(--hou_text_light);
+  margin-bottom: 16px;
+}
+
+.hou_breadcrumb a {
+  color: var(--hou_text_sub);
+}
+
+.hou_breadcrumb span {
+  margin: 0 6px;
+}
+
+.hou_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--hou_radius);
+  background: var(--hou_red);
+  color: #fff;
+  font-size: 14px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hou_btn:hover {
+  background: var(--hou_red_dark);
+  color: #fff;
+}
+
+.hou_btn:active {
+  transform: translateY(1px);
+}
+
+.hou_btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.hou_btn_ghost {
+  background: #fff;
+  border-color: var(--hou_border);
+  color: var(--hou_text);
+}
+
+.hou_btn_ghost:hover {
+  background: #fafafa;
+  border-color: var(--hou_red);
+  color: var(--hou_red);
+}
+
+.hou_btn_small {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.hou_btn_danger {
+  background: #fff;
+  border-color: #ffd4d4;
+  color: var(--hou_red);
+}
+
+.hou_btn_danger:hover {
+  background: #fff2f1;
+}
+
+.hou_input,
+.hou_select,
+.hou_textarea {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--hou_border);
+  border-radius: var(--hou_radius);
+  background: #fff;
+  color: var(--hou_text);
+  transition: border-color 0.2s ease;
+}
+
+.hou_textarea {
+  height: auto;
+  min-height: 110px;
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.hou_input:focus,
+.hou_select:focus,
+.hou_textarea:focus {
+  border-color: var(--hou_red);
+}
+
+.hou_form_item {
+  margin-bottom: 18px;
+}
+
+.hou_form_label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--hou_text_sub);
+}
+
+.hou_form_label em {
+  color: var(--hou_red);
+  font-style: normal;
+  margin-right: 4px;
+}
+
+.hou_form_error {
+  min-height: 18px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--hou_red);
+}
+
+.hou_field_group {
+  margin-bottom: 18px;
+}
+
+.hou_field_group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--hou_text_sub);
+}
+
+/* 标签呼吸动画 */
+.hou_tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: #fff2f1;
+  color: var(--hou_red);
+  font-size: 12px;
+  animation: hou_breathe 2.4s ease-in-out infinite;
+}
+
+.hou_tag_gray {
+  background: #f2f2f2;
+  color: var(--hou_text_sub);
+  animation: none;
+}
+
+@keyframes hou_breathe {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(230, 0, 18, 0.28);
+  }
+  50% {
+    opacity: 0.72;
+    box-shadow: 0 0 0 6px rgba(230, 0, 18, 0);
+  }
+}
+
+/* 卡片悬浮过渡 */
+.hou_card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--hou_shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hou_card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--hou_shadow_hover);
+}
+
+.hou_card_cover {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.hou_card_body {
+  padding: 14px 16px 16px;
+}
+
+.hou_card_title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.hou_card_desc {
+  font-size: 13px;
+  color: var(--hou_text_sub);
+  line-height: 1.6;
+}
+
+.hou_price {
+  color: var(--hou_red);
+  font-weight: 700;
+}
+
+.hou_price small {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* 分页 */
+.hou_pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.hou_page_btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--hou_border);
+  border-radius: var(--hou_radius);
+  background: #fff;
+  color: var(--hou_text_sub);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.hou_page_btn:hover:not(:disabled) {
+  border-color: var(--hou_red);
+  color: var(--hou_red);
+}
+
+.hou_page_btn.hou_active {
+  background: var(--hou_red);
+  border-color: var(--hou_red);
+  color: #fff;
+}
+
+.hou_page_btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hou_page_info {
+  margin: 0 8px;
+  font-size: 13px;
+  color: var(--hou_text_light);
+}
+
+/* 表格（后台） */
+.hou_table_wrap {
+  background: #fff;
+  border-radius: var(--hou_radius);
+  box-shadow: var(--hou_shadow);
+  overflow: hidden;
+}
+
+.hou_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.hou_table th,
+.hou_table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--hou_border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.hou_table th {
+  background: #fafafa;
+  color: var(--hou_text_sub);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.hou_table tbody tr:hover {
+  background: #fffafa;
+}
+
+.hou_table_actions {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.hou_table_empty {
+  padding: 50px 0;
+  text-align: center;
+  color: var(--hou_text_light);
+}
+
+/* 弹窗 */
+.hou_modal_mask {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hou_modal {
+  width: 560px;
+  max-height: 84vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
+}
+
+.hou_modal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--hou_border);
+}
+
+.hou_modal_head h3 {
+  font-size: 17px;
+}
+
+.hou_modal_close {
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--hou_text_light);
+}
+
+.hou_modal_close:hover {
+  color: var(--hou_red);
+}
+
+.hou_modal_body {
+  padding: 20px;
+}
+
+.hou_modal_foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--hou_border);
+}
+
+/* 状态提示 */
+.hou_loading,
+.hou_empty {
+  padding: 46px 0;
+  text-align: center;
+  color: var(--hou_text_light);
+  font-size: 14px;
+}
+
+.hou_toast {
+  position: fixed;
+  top: 100px;
+  left: 50%;
+  z-index: 1200;
+  transform: translateX(-50%) translateY(-10px);
+  padding: 10px 22px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hou_toast.hou_show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.hou_toast.hou_toast_error {
+  background: rgba(191, 0, 16, 0.92);
+}
+
+/* 返回顶部 */
+.hou_backtop {
+  position: fixed;
+  right: 32px;
+  bottom: 150px;
+  z-index: 300;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--hou_border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--hou_text_sub);
+  font-size: 20px;
+  box-shadow: var(--hou_shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+}
+
+.hou_backtop.hou_show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.hou_backtop:hover {
+  color: var(--hou_red);
+  border-color: var(--hou_red);
+}
+
+/* 外部脚本加载失败提示 */
+.hou_lib_error {
+  margin: 20px auto;
+  width: 1200px;
+  padding: 14px 18px;
+  border: 1px solid #ffd4d4;
+  border-radius: var(--hou_radius);
+  background: #fff6f6;
+  color: var(--hou_red);
+  font-size: 13px;
+}

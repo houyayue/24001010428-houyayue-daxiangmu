@@ -1,0 +1,208 @@
+@charset "UTF-8";
+/*
+姓名：侯雅月 | 学号：24001010428
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+文件说明：汽车资讯详情页样式（PC 定宽 1200px，红白灰风格）
+*/
+
+.hou_container > .hou_breadcrumb {
+  width: 100%;
+  margin: 0 auto 16px;
+}
+
+.hou_breadcrumb #hou_detail_crumb {
+  margin: 0;
+  color: var(--hou_text_sub);
+}
+
+/* 正文卡片 */
+.hou_detail_article {
+  width: 100%;
+  margin: 0 auto;
+  padding: 38px 48px 36px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: var(--hou_shadow);
+}
+
+.hou_detail_tag {
+  display: inline-block;
+  height: 26px;
+  padding: 0 12px;
+  margin-bottom: 14px;
+  border-radius: 4px;
+  background: var(--hou_red);
+  color: #fff;
+  font-size: 12px;
+  line-height: 26px;
+  letter-spacing: 1px;
+}
+
+.hou_detail_title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--hou_text);
+}
+
+.hou_detail_meta {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hou_border);
+  font-size: 13px;
+  color: var(--hou_text_light);
+}
+
+.hou_detail_meta .iconfont {
+  margin-right: 4px;
+  font-size: 14px;
+}
+
+.hou_detail_meta b {
+  margin: 0 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--hou_red);
+}
+
+.hou_detail_cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 26px 0 30px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #f2f2f2;
+}
+
+.hou_detail_content p {
+  margin-bottom: 18px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #333333;
+  text-indent: 2em;
+  word-wrap: break-word;
+}
+
+.hou_detail_content p:last-child {
+  margin-bottom: 0;
+}
+
+.hou_detail_foot {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--hou_border);
+  text-align: right;
+}
+
+/* 相关推荐 */
+.hou_detail_related {
+  width: 100%;
+  margin: 28px auto 0;
+}
+
+.hou_related_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.hou_related_card {
+  display: block;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: var(--hou_shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hou_related_card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--hou_shadow_hover);
+}
+
+.hou_related_cover {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #eeeeee;
+}
+
+.hou_related_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.hou_related_card:hover .hou_related_cover img {
+  transform: scale(1.05);
+}
+
+.hou_related_body {
+  padding: 12px 14px 14px;
+}
+
+.hou_related_title {
+  display: -webkit-box;
+  height: 44px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.hou_related_card:hover .hou_related_title {
+  color: var(--hou_red);
+}
+
+.hou_related_meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--hou_text_light);
+}
+
+.hou_related_meta .iconfont {
+  margin-right: 3px;
+  font-size: 12px;
+}
+
+/* 错误提示 */
+.hou_detail_error {
+  width: 100%;
+  margin: 0 auto;
+  padding: 70px 40px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: var(--hou_shadow);
+  text-align: center;
+}
+
+.hou_detail_error_icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #fff2f1;
+  color: var(--hou_red);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 64px;
+}
+
+.hou_detail_error h2 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.hou_detail_error p {
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: var(--hou_text_sub);
+}

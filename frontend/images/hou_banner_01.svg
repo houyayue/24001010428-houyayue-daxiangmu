@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1b17"/><stop offset="1" stop-color="#7f5539"/></linearGradient>
+<radialGradient id="r" cx="0.8" cy="0.2" r="0.7"><stop offset="0" stop-color="#ede0d4" stop-opacity="0.28"/><stop offset="1" stop-color="#ede0d4" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="360" fill="url(#g)"/>
+<rect width="1200" height="360" fill="url(#r)"/>
+<g opacity="0.16" fill="none" stroke="#ede0d4" stroke-width="2">
+<circle cx="960" cy="120" r="150"/><circle cx="960" cy="120" r="220"/><circle cx="960" cy="120" r="290"/>
+</g>
+<text x="80" y="150" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="46" font-weight="700">新车上市｜智能电动新选择</text>
+<text x="82" y="200" fill="#ede0d4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" opacity="0.9">聚合全网车型报价与真实口碑，买车先上汽车之家</text>
+<g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" transform="translate(760 170) scale(1.25)">
+<path d="M20 90h210c8 0 14-6 14-14v-12c0-6-4-11-10-13l-44-17-28-25c-5-4-11-6-17-6H86c-7 0-13 3-18 8L46 36 12 48c-6 2-10 7-10 13v15c0 8 6 14 14 14z"/>
+<circle cx="66" cy="91" r="16"/><circle cx="204" cy="91" r="16"/>
+</g>
+<text x="80" y="320" fill="#ede0d4" font-family="Arial, sans-serif" font-size="13" letter-spacing="6" opacity="0.65">AUTOHOME · PC CLONE PROJECT</text>
+</svg>

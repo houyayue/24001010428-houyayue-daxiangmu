@@ -132,3 +132,5 @@ hou_database.md：每次建表、改表或插入数据后，
 2026-12-13 13:26:16 | /spec 指导书、开发信息.txt、项目说明.txt 帮我在检查一下（第二轮对照评分标准复查） | DeepSeek-V4.1-Flash
 
 2026-12-13 13:30:27 | 我整个项目用的是Supabase（路径 B），不涉及到Mysql数据库（据此重写项目说明.txt） | DeepSeek-V4.1-Flash
+
+2026-12-13 13:41:20 | 先帮我修复后台新增用户的 403 错误（已在 Supabase 执行管理员策略与 delete 授权，实测 CRUD 通过） | DeepSeek-V4.1-Flash

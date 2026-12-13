@@ -449,3 +449,9 @@ create policy hou_profiles_admin_update on public.hou_profiles
 drop policy if exists hou_profiles_admin_delete on public.hou_profiles;
 create policy hou_profiles_admin_delete on public.hou_profiles
   for delete using (public.hou_is_admin());
+-- ============================================================
+-- 2026-12-13 补授权：hou_profiles 缺少 delete 表权限
+-- 现象：管理员删除用户返回 HTTP 403；策略已建，但第 383 行 grants 只有 select/insert/update
+-- 执行位置：Supabase 控制台 → SQL Editor → 粘贴执行
+-- ============================================================
+grant delete on public.hou_profiles to authenticated, service_role;

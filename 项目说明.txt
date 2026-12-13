@@ -4,142 +4,174 @@
 =====================================================
 一、项目基本信息
 1. 开发平台：PC端网站（不做响应式，仅适配PC浏览器）
-2. 后端路径：路径A Node.js Express + MySQL
-3. 开发人员：【侯雅月】
-4. 学号：【24001010428】
-5. Git仓库地址：【https://github.com/houyayue/24001010428-houyayue-daxiangmu.git】
+2. 后端路径：路径B BaaS 平台（Supabase：PostgreSQL + Auth + Edge Functions）
+3. 开发人员：侯雅月
+4. 学号：24001010428
+5. Git仓库地址：https://github.com/houyayue/24001010428-houyayue-daxiangmu.git
+6. 管理端地址：http://localhost:8000/admin-index.html
+7. 后台管理员账号：admin@hou.com / HouAdmin123
+
+说明：本项目全程使用 Supabase，不使用 Node.js 后端，也不涉及 MySQL 数据库。
+数据存储、登录鉴权、文件与接口全部由 Supabase 提供，前端为纯静态页面，通过 supabase-js 与 PostgREST 直接访问。
 
 二、技术栈
-前端：HTML5、CSS3、原生JavaScript ES6+
-允许库：Swiper（本地）、ECharts（本地）、animate.css（本地）、iconfont字体（本地fonts目录）
-后端：Node.js + Express
-数据库：MySQL
-规范约束：禁止Vue、React、jQuery、Bootstrap，禁止CDN，全部静态资源存放本地images、fonts文件夹。
+前端：HTML5、CSS3、原生 JavaScript ES6+、Three.js（3D 展车台）
+允许库：Swiper（本地）、ECharts（本地）、animate.css（本地）、iconfont 字体（本地 fonts 目录）、Three.js（本地）
+后端：Supabase（路径 B）
+  · 数据库：PostgreSQL（5 张表，全部以 hou_ 前缀命名）
+  · 鉴权：Supabase Auth（邮箱 + 密码，密码由服务端加密存储，登录返回 JWT）
+  · 接口：PostgREST 自动 RESTful 接口 + 4 个 Edge Functions（Deno 运行时）
+  · 数据安全：全表开启 RLS 行级安全策略
+规范约束：禁止 Vue、React、jQuery、Bootstrap，禁止 CDN，全部静态资源存放本地 css、js、images、fonts 文件夹。
 
-三、前台页面清单（共8个前台页面）
-1. index.html          首页（一级页面，包含语音提问录音按钮）
-2. car-list.html       车型列表页（二级）
-3. car-detail.html     车型详情页（三级，URL传参id加载数据；展示AI生成的车型口碑评价；底部展示自研算法相似车型推荐）
+三、前台页面清单（共9个前台页面）
+1. index.html          首页（一级页面，含轮播、车型库、口碑、二手/金融/热榜等板块与语音提问录音按钮）
+2. car-list.html       车型列表页（二级，关键词搜索 + 类别筛选 + 分页）
+3. car-detail.html     车型详情页（三级，URL 传参 id 加载数据；展示 AI 生成的车型口碑评价；底部展示自研算法相似车型推荐）
 4. article-list.html   资讯文章列表页
-5. article-detail.html 资讯详情页
-6. login.html          登录页面
-7. register.html      注册页面
-8. profile.html        个人中心（我的）
-每个页面统一包含页头header、主体main、页脚footer，设置正确viewport。
+5. article-detail.html 资讯详情页（URL 传参 id）
+6. login.html          登录页面（Supabase Auth）
+7. register.html       注册页面
+8. profile.html        个人中心（我的，含固定「后台管理」入口）
+9. car-3d.html         3D 展车台（Three.js 参数化立体车模，支持切换车型、拖拽旋转、滚轮缩放、自动旋转）
+每个页面统一包含页头 header、主体 main、页脚 footer，并设置正确 viewport。
 
-四、后台管理页面（不计入前台8页）
-1. admin-index.html    仪表盘首页（ECharts图表，接口真实数据驱动）
-2. admin-car.html      车型管理（CRUD、搜索、分页；内置【AI生成车型口碑评价】按钮，需要管理员token鉴权）
-3. admin-article.html  资讯文章管理（CRUD、搜索、分页）
-4. admin-user.html     用户管理（CRUD、搜索、分页）
-鉴权规则：访问后台页面检查localStorage中的token；未登录直接跳转login.html；所有/admin/*接口需要在请求头携带token，未登录返回code:401。
+四、后台管理页面（不计入前台9页，共4页）
+1. admin-index.html    仪表盘首页（ECharts 三个图表，数据来自 hou_stat_overview() 实时统计，非写死）
+2. admin-car.html      车型管理（增删改查、搜索、分页；内置「AI 生成车型口碑评价」按钮）
+3. admin-article.html  资讯文章管理（增删改查、搜索、分页）
+4. admin-user.html     用户管理（增删改查、搜索、分页、禁用/启用）
+鉴权规则：访问后台页面先检查本地保存的登录态，未登录直接跳转 login.html；
+后台写操作由数据库 RLS 策略校验管理员身份，非管理员写入会被拒绝（403）。
 
-五、数据库实体（3张核心数据表）
-1. lisi_user    用户表：存储账号密码（密码加密存储）、手机号、创建时间等
-2. lisi_car     车型表：品牌、车系、价格、封面图片、配置参数、是否热门、create_time；扩展字段：car_type(车型类别SUV/轿车/MPV)、displacement(排量)、ai_comment text（LLM生成车型口碑评价）
-3. lisi_article 汽车资讯表：标题、封面、正文、category分类、view_count阅读量、create_time
+五、数据库实体（5张表，表名与字段一律 hou_ 前缀，每表预置20条模拟数据）
+1. hou_car            车型表：hou_brand 品牌、hou_series 车系、hou_price 价格、hou_cover 封面、hou_config 配置(JSONB)、
+                      hou_is_hot 是否热门、hou_car_type 类别(SUV/轿车/MPV)、hou_displacement 排量、
+                      hou_ai_comment AI 口碑、hou_view_count 阅读量、hou_create_time 创建时间
+2. hou_article        汽车资讯表：hou_title 标题、hou_cover 封面、hou_content 正文、hou_category 分类、
+                      hou_view_count 阅读量、hou_create_time 创建时间
+3. hou_profiles       用户资料表：hou_id(主键，对应 Auth 用户)、hou_nickname 昵称、hou_phone 手机号、
+                      hou_role 角色(user/admin)、hou_status 状态(active/disabled)、hou_created_at
+4. hou_chat_session   AI 会话表：hou_user_id、hou_title 会话标题、创建时间
+5. hou_chat_message   AI 消息表：hou_session_id、hou_role 角色、hou_content 内容、创建时间
+统计函数：hou_stat_overview()（仪表盘总览）、hou_car_view(id)、hou_article_view(id)（阅读量自增）
 
 六、接口说明
-接口统一返回JSON格式：
-成功：{"code":0,"message":"ok","data":{...}}
-未登录：{"code":401,"message":"未登录，请登录","data":null}
+数据查询接口由 PostgREST 提供，统一为 RESTful 风格：
+  GET  /rest/v1/hou_car?select=*&offset=0&limit=12          车型列表（分页）
+  GET  /rest/v1/hou_car?or=(hou_brand.ilike.*关键词*,...)   车型搜索
+  GET  /rest/v1/hou_car?select=*&hou_id=eq.1                车型详情
+  GET  /rest/v1/hou_article?select=*&hou_id=eq.5            资讯列表 / 详情
+  POST /rest/v1/rpc/hou_stat_overview                       仪表盘统计
+  POST /rest/v1/rpc/hou_car_view                            车型阅读量 +1
+  POST /rest/v1/rpc/hou_article_view                        资讯阅读量 +1
+  POST /rest/v1/hou_profiles  /  PATCH  /  DELETE           后台用户增删改（管理员）
 
-主要接口列表：
-GET  /api/car/list         车型分页列表
-GET  /api/car/detail?id=xx 车型详情
-GET  /api/car/search       车型关键词搜索
-GET  /api/article/list    资讯列表
-GET  /api/article/detail  资讯详情
-POST /api/user/login      用户登录，返回token
-POST /api/user/register   用户注册，密码加密
-后台接口 /api/admin/* 全部需要token鉴权
-GET  /api/admin/stat/data 仪表盘统计数据接口
+Edge Functions（自定义接口，统一返回 {"code":0,"message":"ok","data":{...}}）：
+  POST /functions/v1/hou-ai-chat          LLM1：AI 购车顾问聊天（注入车型上下文，代理硅基流动 chat/completions）
+  POST /functions/v1/hou-ai-voice-ask     LLM2：云端 ASR 语音转文字 + 购车建议（multipart 上传录音）
+  POST /functions/v1/hou-ai-car-comment   LLM3：管理员生成车型口碑评价（需管理员 token）
+  GET  /functions/v1/hou-car-recommend    自研加权相似度算法，返回相似车型推荐
 
-POST /api/ai/asrVoiceQuestion        LLM1：云端ASR语音转文字，语音提问购车需求（公开接口）
-POST /api/admin/car/aiGenComment     LLM2：云端大模型生成车型口碑评价（需管理员token鉴权）
-GET  /api/car/recommend?id=xx        自研加权相似度算法，获取相似车型推荐
+错误与未登录：
+  未登录 / 无权限：{"code":401,"message":"未登录或没有管理员权限","data":null}
+  RLS 拒绝：HTTP 403；接口文档见 houyayue_interface.md
 
-七、JS交互效果（共6项基础JS效果，另含扩展交互）
-1. 首页轮播图：Swiper实现，自动播放+点击指示点切换
-2. Tab选项卡：首页车型分类点击切换内容
-3. 表单校验：登录、注册页面submit事件正则校验
-4. localStorage本地存储：token登录态、浏览历史、搜索记录
-5. scroll滚动监听：导航吸顶、返回顶部按钮显示隐藏
-6. 搜索过滤：列表页输入关键词回车发起搜索请求
+七、JS交互效果（6项基础JS效果，另含扩展交互）
+1. 首页轮播图：Swiper 实现，自动播放 + 点击指示点切换
+2. Tab 选项卡：首页选车价格、视频、文章、论坛、口碑等板块点击切换内容
+3. 表单校验：登录、注册页面 submit 事件正则校验（邮箱、手机号、密码强度）
+4. localStorage 本地存储：登录态 token、浏览历史、搜索记录
+5. scroll 滚动监听：导航吸顶、返回顶部按钮显示隐藏
+6. 搜索过滤：车型列表输入关键词回车发起搜索请求（PostgREST ilike）
+扩展交互：首页录音采集与语音提问弹窗、3D 展车台拖拽旋转与滚轮缩放、后台 AI 生成口碑按钮、
+         后台弹窗表单与删除二次确认、分页与列表渲染。
 
-扩展交互：首页录音采集、语音提问弹窗交互；后台AI生成评价按钮交互；算法推荐卡片渲染。
+八、动画效果（3处，覆盖 transition、animation、canvas 三类）
+1. transition：车型卡片 hover 上浮 + 阴影过渡，0.3s ease
+2. animation：首页标签呼吸闪烁循环动画、3D 页加载转圈动画
+3. Canvas：首页粒子背景动画（requestAnimationFrame 绘制）；3D 展车台 WebGL 实时渲染与自动旋转
 
-八、动画效果（3处，覆盖transition、animation、canvas两类以上）
-1. transition：车型卡片hover上浮+阴影过渡，0.3s ease
-2. animation：首页标签呼吸闪烁循环动画
-3. Canvas：首页粒子背景动画，requestAnimationFrame绘制粒子
+九、LLM 大模型调用功能（共3项云端 API，语音识别 + 文本生成；密钥只存 Supabase Edge Function Secrets，前端绝不暴露）
+LLM功能1：AI 购车顾问聊天【hou-ai-chat，首页聊天窗口】
+用户输入购车问题，前端调用 Edge Function；函数注入汽车领域 system prompt 与站内热门车型上下文，
+转发硅基流动 chat/completions（deepseek-ai/DeepSeek-V4-Flash），并把对话写入 hou_chat_session / hou_chat_message。
+权限：公开接口，匿名可用。
+LLM功能2：语音提问【hou-ai-voice-ask，首页录音麦克风按钮】
+浏览器 MediaRecorder 采集音频 → 上传 Edge Function → 转发云端 ASR 得到问题文本 → 检索 hou_car 组装提示词 →
+调用大模型生成购车建议返回前端。音频与模型请求全部在服务端完成，前端不接触云端密钥。
+权限：公开接口。
+LLM功能3：后台 AI 生成车型口碑评价【hou-ai-car-comment，admin-car.html】
+管理员在车型新增/编辑弹窗点击按钮，函数读取车型品牌、价格、配置，生成含优点、缺点、适合人群的口碑，
+回填 hou_car.hou_ai_comment，前台 car-detail.html 展示。
+权限：仅管理员（携带 access_token，函数内校验角色）。
+安全处理：SILICONFLOW_API_KEY 只存放在 Supabase Edge Function Secrets，前端代码与浏览器抓包均无法获取。
 
-九、LLM大模型调用功能（共2项云端API；LLM1为语音识别能力，LLM2为文本生成能力；密钥全部存放后端.env，前端绝不暴露API密钥，本地不部署大模型）
-LLM功能1：首页语音提问‑ASR语音转文字【云端API调用，前台index.html】
-功能位置：首页index.html，录音麦克风按钮弹窗
-业务描述：用户点击录音按钮，浏览器MediaRecorder采集麦克风音频；音频文件提交后端接口/api/ai/asrVoiceQuestion；后端把音频转发云端ASR语音识别API，将语音转换成文本购车问题；后端拿着识别出来的文本查询车型数据库，组装提示词调用大模型得到购车建议，把文字建议返回前端展示。
-权限：前台公开接口，不需要管理员token；音频、大模型请求全部经过Node.js后端转发，前端不直接访问云端接口。
-
-LLM功能2：后台AI生成车型口碑评价【云端文本大模型API调用，后台admin‑car.html】
-功能位置：后台车型新增/编辑页面 admin‑car.html
-业务描述：管理员选定当前车型，读取车型品牌、价格、配置信息，点击【AI生成车型口碑评价】按钮；后端将车型参数组装prompt提交云端文本大模型API；大模型输出该车型的用户口碑，包含优点、缺点、适合购买人群；生成内容回填表单ai_comment文本域，管理员可以二次修改，保存入库lisi_car表ai_comment字段；前台车型详情页car‑detail.html展示这份AI生成口碑评价。
-权限：接口/api/admin/car/aiGenComment必须携带管理员token鉴权，仅登录管理员可调用。
-安全处理：两项LLM功能的API密钥全部存放在后端.env环境变量，前端抓包无法拿到密钥；完全依赖云端API，项目本地不需要任何模型文件。
-
-十、自研业务算法模块（1套加权相似度推荐算法，原生JS手写实现，不调用第三方大模型接口）
+十、自研业务算法模块（1套加权相似度推荐算法，不调用大模型充当推荐逻辑）
 算法名称：车型加权相似度推荐算法
-功能位置：车型详情页car‑detail.html页面底部【算法为你推荐相似车型】板块
-业务描述：访问车型详情时，携带车型id请求后端接口/api/car/recommend，后端执行自研算法计算库中其他车型与当前车型的相似度，输出排序后的相似车型列表给前端渲染。
-
-算法计算规则：
-输入：当前车型id，读取当前车型的 价格、车型类别(car_type)、排量(displacement)
-1、遍历数据库全部车型数据，排除当前打开车型；
-2、三维度加权打分：
-   - 价格相似度（权重0.5）：价格差值越小得分越高
-   - 车型类别相似度（权重0.3）：同为SUV/轿车/MPV获得高分
-   - 排量相似度（权重0.2）：排量数值越接近得分越高
-3、加权求和得到每条车型总相似度score；
-4、按score降序排序，取前4条作为相似推荐结果返回前端。
+功能位置：车型详情页 car-detail.html 底部「算法为你推荐相似车型」板块；实现位置 supabase/functions/hou-car-recommend
+业务描述：访问车型详情时携带车型 id 请求 /functions/v1/hou-car-recommend，服务端执行算法输出排序结果。
+计算规则：
+1. 读取当前车型的价格、车型类别、排量，遍历除自身外的全部车型；
+2. 三维度加权打分：
+   - 价格相似度（权重 0.5）：1 - |价差| / 当前车价，结果限制在 0~1
+   - 车型类别（权重 0.3）：同为 SUV / 轿车 / MPV 得 1 分
+   - 排量相似度（权重 0.2）：1 - |排量差| / 当前排量，纯电同为 0 视为完全一致
+3. score = 0.5×价格分 + 0.3×类别分 + 0.2×排量分；
+4. 按 score 降序取前 4 条返回。
 
 十一、项目目录说明
-project-carhome/
-├── *.html                 所有html页面
-├── agents.md              项目命名、目录、代码风格约定
-├── README.md              项目简介、运行步骤
-├── css/                   全局样式文件（以本人拼音命名.css）
-├── js/                    前端脚本，common.js封装fetch、token拦截
-├── images/                图片素材全部本地
-├── fonts/                 iconfont字体文件本地
-└── backend/               Node.js后端代码、sql建表文件
+24001010428-侯雅月/
+├── frontend/                所有前端文件（全部页面与资源集中于此）
+│   ├── *.html               13 个页面：9 个前台页 + 4 个后台页
+│   ├── css/                 houyayue.css 全站公共样式 + 各页面样式 + Swiper / animate.css 本地文件
+│   ├── js/                  supabase.js、hou_common.js、页面脚本、ECharts / Swiper / Three.js 本地文件
+│   ├── images/              本地图片素材（车型、资讯、轮播、头像全部本地）
+│   └── fonts/               iconfont 字体文件本地
+├── supabase/functions/      Edge Functions 源码（hou-ai-chat、hou-ai-voice-ask、hou-ai-car-comment、hou-car-recommend）
+├── .trae/specs/             规划与自查文档（spec / tasks / checklist）
+├── AGENTS.md                项目命名、目录、代码风格约定（即评分标准中的 agents.md）
+├── README.md                项目简介、目录结构、运行步骤
+├── hou_database.md          数据库建表、策略、函数与测试数据 SQL 记录（追加式）
+├── houyayue_prompt.md       AI 提示词记录（追加式，40+ 条）
+├── houyayue_interface.md    接口文档（12 节，含请求路径、参数表、响应示例）
+├── 开发信息.txt              仓库地址、管理端地址、管理员账号
+├── 项目说明.txt              本文件
+├── 高级网页设计I 三级项目实验指导书.docx
+└── 高级网页设计I 三级项目报告2026.doc
 
 十二、运行说明
-1. 导入backend/sql下的sql数据库脚本到MySQL（包含lisi_car新增字段：car_type、displacement、ai_comment）
-2. 进入backend目录执行npm install安装依赖
-3. 修改.env配置数据库账号密码、云端ASR语音识别API密钥、文本大模型API密钥
-4. node app.js 启动后端服务
-5. 使用VSCode的Live Server打开前端index.html访问网站；首页语音功能需要浏览器麦克风权限，需要localhost环境。
-6. 本项目两项LLM全部调用云端API，需要网络访问云端服务；算法模块无需额外第三方服务，导入数据库字段即可直接运行。
+1. 本项目无需安装后端依赖，数据库与接口已在 Supabase 云端部署完成。
+2. 在前端目录启动静态服务器（不能直接双击 file:// 打开，语音功能需要 localhost）：
+   cd frontend
+   python -m http.server 8000
+3. 浏览器访问 http://localhost:8000/index.html
+4. 后台入口：个人中心页「后台管理」或直接访问 http://localhost:8000/admin-index.html
+5. Supabase 项目 URL 与 anon key 已写入 frontend/js/hou_common.js，无需额外配置即可读取数据。
+6. 语音提问需要浏览器麦克风权限；LLM 功能需要网络访问云端模型服务。
 
 十三、提交物清单
-1. 源码压缩包：学号-姓名.zip，排除node_modules、.env
-2. agents.md、README.md
-3. 学号-姓名-prompt.md   AI提示词记录，不少于10条（包含ASR之后购车咨询prompt、生成车型口碑评价prompt，以及调试修改记录）
-4. 学号-姓名-interface.md 接口文档（新增2个LLM接口、1个算法接口补充请求与响应示例）
-5. 学号-姓名-database.md 数据库文档（记录lisi_car新增字段 car_type、displacement、ai_comment）
-6. 数据库导出sql文件
-7. 演示视频：学号-姓名.mp4（时长1‑3分钟 MP4；演示：项目介绍、前台、后台、LLM1语音提问识别输出购车建议、LLM2后台AI生成车型口碑评价并在前台详情页展示、自研算法推荐效果）
-8. 项目报告docx+pdf
+1. 源码压缩包：学号-姓名.zip，排除 node_modules、.env
+2. agents.md（本项目为 AGENTS.md）、README.md
+3. 学号-姓名-prompt.md   AI 提示词记录，不少于10条
+4. 学号-姓名-interface.md 接口文档（含 3 个 LLM 接口、1 个算法接口与数据查询接口的请求与响应示例）
+5. 学号-姓名-database.md 数据库文档（5 张表建表 SQL、RLS 策略、统计函数、每表 20 条测试数据）
+6. 数据库导出 sql 文件（24001010428-侯雅月.sql）
+7. 演示视频：学号-姓名.mp4（1-3分钟，演示前台、后台、LLM 三项、算法推荐、3D 展车台）
+8. 项目报告 docx + pdf
 
 十四、自查重点（避免扣分）
-1. 所有资源本地，禁止CDN链接
-2. 详情页通过URLSearchParams解析id获取数据，禁止写死
-3. 仪表盘图表数据来自统计接口，禁止写死静态数据
-4. 清除token测试后台访问，确认鉴权拦截生效
-5. 文件目录全部英文，不使用中文文件名
-6. 密码加密存储，实现登录注册高阶功能
-7. LLM具备实际业务功能，不是单纯静态界面
-8. 根目录存在agents.md，不为空文件
-9. 两项云端LLM功能，密钥存后端.env，前端绝不泄露密钥；一个语音识别，一个文本生成。
-10. 车型推荐为后端手写加权相似度算法，不可直接调用大模型充当推荐逻辑
-11. /api/car/recommend接口由后端执行算法运算，返回计算完成后的推荐数据
-12. 首页语音录音功能依赖浏览器MediaRecorder麦克风权限。
+1. 所有资源本地，禁止 CDN 链接
+2. 详情页通过 URLSearchParams 解析 id 获取数据，禁止写死
+3. 仪表盘图表数据来自 hou_stat_overview() 统计接口，禁止写死静态数据
+4. 清除登录态测试后台访问，确认鉴权拦截生效
+5. 目录与文件以英文命名（课程原始资料为中文名，属指导书/模板本身）
+6. 密码由 Supabase Auth 加密存储，实现登录注册高阶功能
+7. LLM 具备实际业务功能（聊天、语音提问、AI 口碑），不是静态界面
+8. 根目录存在项目规范文件 AGENTS.md（对应评分标准的 agents.md），非空文件
+9. 三项云端 LLM 功能，密钥只存 Supabase Edge Function Secrets，前端绝不泄露
+10. 车型推荐为服务端手写加权相似度算法，不调用大模型充当推荐逻辑
+11. 推荐接口由 Edge Function 执行算法运算后返回排序结果
+12. 首页语音录音功能依赖浏览器 MediaRecorder 麦克风权限与 localhost 环境
+13. 全站公共样式统一为 css/houyayue.css（本人姓名全拼），所有页面引用同一文件
+14. 模型与库跨域：所有 Edge Function 已开启 CORS，前端可直接调用

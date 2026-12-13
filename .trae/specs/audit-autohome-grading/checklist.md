@@ -54,3 +54,26 @@
 * [x] `houyayue_prompt.md`、`hou_database.md` 为追加写入，未覆盖历史内容
 * [x] 新增页面均在 `frontend/index.html` 保留超链接入口（`car-3d.html` 已加 3 处入口）
 * [ ] 全站统一样式文件命名为 `houyayue.css` 且所有页面引用一致（Task 2）
+
+## 四、2026-12-13 第二次复查（针对上一轮整改后的现状）
+
+已实测通过：
+
+- [x] 后台用户管理代码层已具备新增 / 编辑 / 删除（admin-user.html + hou_admin_user.js，node --check 通过）
+- [x] 全站公共样式已统一为 css/houyayue.css，13 个页面引用一致，旧 hou_common.css 已删除
+- [x] 接口文档扩展到 12 节，含列表 / 搜索 / 详情 / 资讯 / 后台 CRUD 的请求路径、参数表与响应示例
+- [x] frontend/node_modules（96MB）与 frontend/build 已清理，frontend 体积 14.7MB
+- [x] LLM 实测可用：hou-ai-chat 返回 code:0 与真实模型回复
+- [x] Git 已有 13 次提交并推送到公开仓库（远端与本地一致）
+- [x] 每张业务表 20 条模拟数据、仪表盘走 hou_stat_overview 真实统计
+
+仍未通过（按扣分影响排序）：
+
+- [ ] A. hou_profiles 管理员新增策略未执行：实测 POST /rest/v1/hou_profiles 返回 403，后台「新增用户」暂不可用（评分项 12，约 0.5 分）
+- [ ] B. docs 中的「项目说明.txt」仍写 Node.js Express + MySQL + lisi_ 前缀表 + 8 个页面，与 Supabase + hou_ 前缀 + 9 个页面不符（评分项 15，每处 1 分）
+- [ ] C. 缺数据库导出 SQL（附录 B 第 6 项）
+- [ ] D. 缺 学号-姓名-prompt.md / -interface.md / -database.md 三份提交物（附录 B 第 3–5 项）
+- [ ] E. 缺演示视频 MP4 与项目报告 PDF/DOCX（评分项 16，10 分）
+- [ ] F. 缺原站参考截图与页面运行截图，.screenshots 为空（评分项 4）
+- [ ] G. 根目录保留中文文件名（用户明确要求放回），存在评分项 2 的 1 分风险
+- [ ] H. 根目录为 AGENTS.md（大写），评分标准写的是 agents.md，建议 README 注明以避免被判缺失

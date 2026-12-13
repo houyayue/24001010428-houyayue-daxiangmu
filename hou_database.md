@@ -429,3 +429,23 @@ UPDATE hou_article SET hou_cover = CASE hou_id
   WHEN 20 THEN 'hou_car_18.jpg' -- 五菱
 END;
 ```
+
+-- ============================================================
+-- 2026-12-13 后台用户管理补齐「新增 / 编辑 / 删除」所需策略
+-- 说明：原策略只允许用户读写自己的资料，管理员无法新增或改动他人资料，
+--      因此补充管理员策略；新增时主键由数据库默认生成 uuid。
+-- 执行位置：Supabase 控制台 → SQL Editor → 粘贴执行
+-- ============================================================
+alter table public.hou_profiles alter column hou_id set default gen_random_uuid();
+
+drop policy if exists hou_profiles_admin_insert on public.hou_profiles;
+create policy hou_profiles_admin_insert on public.hou_profiles
+  for insert with check (public.hou_is_admin());
+
+drop policy if exists hou_profiles_admin_update on public.hou_profiles;
+create policy hou_profiles_admin_update on public.hou_profiles
+  for update using (public.hou_is_admin()) with check (public.hou_is_admin());
+
+drop policy if exists hou_profiles_admin_delete on public.hou_profiles;
+create policy hou_profiles_admin_delete on public.hou_profiles
+  for delete using (public.hou_is_admin());

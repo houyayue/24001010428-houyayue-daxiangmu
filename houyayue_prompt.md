@@ -126,3 +126,5 @@ hou_database.md：每次建表、改表或插入数据后，
 
 
 2026-12-13 00:41:54 | 创建技能skill：提交到github，commit和push整个项目到https://github.com/houyayue/24001010428-houyayue-daxiangmu.git。公钥已设置。 | DeepSeek-V4.1-Flash
+
+2026-12-13 13:09:04 | 后台用户实体缺新增/编辑/删除；无关文件（frontend/node_modules、frontend/build、根目录中文命名 txt/docx/doc）；接口文档缺列表/详情/搜索的请求路径与响应示例；全站统一 CSS 未按本人姓名全拼命名（hou_common.css）。以上四项请修改 | DeepSeek-V4.1-Flash

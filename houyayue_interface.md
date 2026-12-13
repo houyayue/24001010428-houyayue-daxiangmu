@@ -211,17 +211,284 @@ Content-Type: application/json
 
 ---
 
-## 6. 其他数据表访问（Supabase PostgREST）
+## 6. 车型列表（分页）
 
-| 场景 | 调用 |
-| --- | --- |
-| 车型列表 / 搜索 / 分页 | `hou_car` + `select('*', {count:'exact'})` + `ilike` / `eq` / `range` |
-| 车型详情 | `hou_car` + `eq('hou_id', id)` + `single()` |
-| 车型阅读量 +1 | `rpc('hou_car_view', { p_id: id })` |
-| 资讯列表 / 详情 | `hou_article`，详情阅读量 `rpc('hou_article_view', { p_id: id })` |
-| 登录 / 注册 / 退出 | `supabase.auth.signInWithPassword` / `signUp` / `signOut` |
-| 个人资料 | `hou_profiles` + `eq('hou_id', auth.uid())` |
-| 后台车型 / 资讯 CRUD | `insert` / `update` / `delete`（RLS 要求管理员） |
-| 后台用户启用 / 禁用 | `hou_profiles.update({ hou_status })`（RLS 要求管理员） |
+* 地址：`GET /rest/v1/hou_car`
+* 权限：公开只读（匿名 anon key 即可）
+* 说明：车型列表页按创建时间倒序分页，每页 12 条；总数通过 `Prefer: count=exact` 取响应头 `Content-Range`。
+
+完整请求：
+
+```
+GET /rest/v1/hou_car?select=*&order=hou_create_time.desc&offset=0&limit=12
+apikey: <SUPABASE_ANON_KEY>
+Authorization: Bearer <SUPABASE_ANON_KEY>
+Prefer: count=exact
+```
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| select | query | string | 是 | 返回字段，`*` 表示全部 |
+| order | query | string | 否 | 排序，如 `hou_create_time.desc` |
+| offset | query | number | 否 | 偏移量，`(页码-1) × 每页条数` |
+| limit | query | number | 否 | 每页条数，默认 12 |
+| hou_car_type | query | string | 否 | 类别过滤，如 `eq.SUV` |
+
+响应示例（HTTP 200，节选一条）：
+
+```json
+[
+  {
+    "hou_id": 1,
+    "hou_brand": "比亚迪",
+    "hou_series": "汉EV",
+    "hou_price": 21.98,
+    "hou_cover": "hou_car_01.jpg",
+    "hou_config": { "hou_seats": 5, "hou_fuel": "纯电", "hou_range": "715km" },
+    "hou_is_hot": true,
+    "hou_car_type": "轿车",
+    "hou_displacement": 0,
+    "hou_ai_comment": "优点：刀片电池安全性高……",
+    "hou_view_count": 15680,
+    "hou_create_time": "2026-11-07T08:13:52.077195+00:00"
+  }
+]
+```
+
+响应头 `Content-Range: 0-11/20`（20 为总条数，前端据此渲染分页）。
+
+---
+
+## 7. 车型搜索（关键词）
+
+* 地址：`GET /rest/v1/hou_car`
+* 权限：公开只读
+* 说明：按品牌或车系模糊匹配，可与类别条件叠加；关键词在 `frontend/js/hou_car_list.js` 中先过滤掉 `( ) , " \ %` 等会破坏 PostgREST 语法的字符。
+
+完整请求：
+
+```
+GET /rest/v1/hou_car?select=hou_id,hou_brand,hou_series,hou_price,hou_car_type,hou_cover&or=(hou_brand.ilike.*比亚迪*,hou_series.ilike.*比亚迪*)&hou_car_type=eq.SUV&offset=0&limit=12
+apikey: <SUPABASE_ANON_KEY>
+Authorization: Bearer <SUPABASE_ANON_KEY>
+```
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| or | string | 否 | 多字段模糊匹配，`(字段.ilike.*关键词*,字段2.ilike.*关键词*)` |
+| hou_car_type | string | 否 | 类别过滤，`eq.SUV` / `eq.轿车` / `eq.MPV` |
+| order | string | 否 | 排序字段 |
+
+响应示例（HTTP 200）：
+
+```json
+[
+  { "hou_id": 8, "hou_brand": "比亚迪", "hou_series": "宋PLUS DM-i", "hou_price": 15.98, "hou_car_type": "SUV", "hou_cover": "hou_car_08.jpg" }
+]
+```
+
+无匹配时返回空数组 `[]`，前端显示「暂无符合条件的车型」。
+
+---
+
+## 8. 车型详情
+
+* 地址：`GET /rest/v1/hou_car?hou_id=eq.{id}`
+* 权限：公开只读
+* 说明：详情页从 URL 的 `?id=` 取主键，查询单条记录，再并发请求相似车型推荐与阅读量自增。
+
+完整请求：
+
+```
+GET /rest/v1/hou_car?select=*&hou_id=eq.1
+apikey: <SUPABASE_ANON_KEY>
+Authorization: Bearer <SUPABASE_ANON_KEY>
+```
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| select | string | 是 | 固定 `*` |
+| hou_id | string | 是 | 主键过滤，`eq.主键值` |
+
+响应示例（HTTP 200，取数组第 0 条）：
+
+```json
+[
+  {
+    "hou_id": 1,
+    "hou_brand": "比亚迪",
+    "hou_series": "汉EV",
+    "hou_price": 21.98,
+    "hou_cover": "hou_car_01.jpg",
+    "hou_config": { "hou_seats": 5, "hou_fuel": "纯电", "hou_power": "180kW", "hou_range": "715km", "hou_gearbox": "单速", "hou_highlight": "刀片电池" },
+    "hou_is_hot": true,
+    "hou_car_type": "轿车",
+    "hou_displacement": 0,
+    "hou_ai_comment": "优点：刀片电池安全性高……",
+    "hou_view_count": 15681,
+    "hou_create_time": "2026-11-07T08:13:52.077195+00:00"
+  }
+]
+```
+
+阅读量自增（RPC）：
+
+```
+POST /rest/v1/rpc/hou_car_view
+Content-Type: application/json
+
+{ "p_id": 1 }
+```
+
+响应：HTTP 200，返回自增后的阅读量整数，如 `15681`。主键不存在时返回 `[]`，前端提示「车型不存在」并给出返回列表入口。
+
+---
+
+## 9. 资讯列表与资讯详情
+
+列表请求：
+
+```
+GET /rest/v1/hou_article?select=hou_id,hou_title,hou_cover,hou_category,hou_view_count,hou_create_time&order=hou_create_time.desc&offset=0&limit=12
+apikey: <SUPABASE_ANON_KEY>
+Authorization: Bearer <SUPABASE_ANON_KEY>
+Prefer: count=exact
+```
+
+详情请求：
+
+```
+GET /rest/v1/hou_article?select=*&hou_id=eq.5
+apikey: <SUPABASE_ANON_KEY>
+Authorization: Bearer <SUPABASE_ANON_KEY>
+```
+
+阅读量自增：`POST /rest/v1/rpc/hou_article_view`，body `{ "p_id": 5 }`。
+
+列表响应示例：
+
+```json
+[
+  {
+    "hou_id": 5,
+    "hou_title": "20 万级新能源轿车怎么选？",
+    "hou_cover": "hou_article_05.jpg",
+    "hou_category": "导购",
+    "hou_view_count": 8420,
+    "hou_create_time": "2026-11-09T10:22:13.441+00:00"
+  }
+]
+```
+
+详情响应示例（节选）：
+
+```json
+[
+  {
+    "hou_id": 5,
+    "hou_title": "20 万级新能源轿车怎么选？",
+    "hou_cover": "hou_article_05.jpg",
+    "hou_content": "随着电池成本下降……（正文）",
+    "hou_category": "导购",
+    "hou_view_count": 8421,
+    "hou_create_time": "2026-11-09T10:22:13.441+00:00"
+  }
+]
+```
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| select | string | 是 | 字段列表或 `*` |
+| hou_id | string | 条件 | 详情必传，`eq.主键值` |
+| order | string | 否 | 列表排序 |
+| offset / limit | number | 否 | 列表分页 |
+
+---
+
+## 10. 后台用户管理（管理员）
+
+* 权限：`Authorization: Bearer <管理员 access_token>`，RLS 要求 `hou_is_admin()` 为真
+* 说明：后台用户管理页的增、改、删，分别对应 PostgREST 的 insert / update / delete。
+
+新增：
+
+```
+POST /rest/v1/hou_profiles
+Content-Type: application/json
+Prefer: return=representation
+
+{ "hou_id": "5f1c1e7a-3f0e-4b3b-9b6c-6a2d1f0c9a11", "hou_nickname": "车主小王", "hou_phone": "13800000002", "hou_role": "user", "hou_status": "active" }
+```
+
+编辑：
+
+```
+PATCH /rest/v1/hou_profiles?hou_id=eq.5f1c1e7a-3f0e-4b3b-9b6c-6a2d1f0c9a11
+Content-Type: application/json
+
+{ "hou_nickname": "车主小王", "hou_phone": "13800000002", "hou_role": "user", "hou_status": "disabled" }
+```
+
+删除：
+
+```
+DELETE /rest/v1/hou_profiles?hou_id=eq.5f1c1e7a-3f0e-4b3b-9b6c-6a2d1f0c9a11
+```
+
+响应示例（新增 HTTP 201 / 编辑 HTTP 200）：
+
+```json
+[
+  {
+    "hou_id": "5f1c1e7a-3f0e-4b3b-9b6c-6a2d1f0c9a11",
+    "hou_nickname": "车主小王",
+    "hou_phone": "13800000002",
+    "hou_role": "user",
+    "hou_status": "active",
+    "hou_created_at": "2026-12-13T05:20:11.312+00:00"
+  }
+]
+```
+
+无权限响应（HTTP 403，RLS 拒绝）：
+
+```json
+{ "code": "42501", "message": "new row violates row-level security policy for table \"hou_profiles\"", "details": null, "hint": null }
+```
+
+后台车型、资讯的增删改与之同构，仅把表名换成 `hou_car` / `hou_article`，主键换成 `hou_id=eq.数字主键`。
+
+---
+
+## 11. 响应结构与前端统一封装
+
+PostgREST 原生返回数组/对象，用 HTTP 状态码表示结果；前端在 `frontend/js/hou_common.js` 的 `hou_select` / `hou_write` 中统一转换成 `{ code, message, data }`，页面只处理这一种结构：
+
+| 原生响应 | 判定条件 | 前端统一结构 |
+| --- | --- | --- |
+| HTTP 200/201 + JSON | `error` 为空 | `{ "code": 0, "message": "ok", "data": <原生数据> }` |
+| HTTP 4xx/5xx + JSON | `error` 存在 | `{ "code": <HTTP 状态码>, "message": <error.message>, "data": null }` |
+| RLS 拒绝 | `error.code = 42501` | `{ "code": 403, "message": "无权限：需要管理员账号", "data": null }` |
+| 未登录或 token 失效 | `error.code = PGRST301` | `{ "code": 401, "message": "登录已过期，请重新登录", "data": null }` |
+
+所有响应与错误同时通过 `console.log` / `console.error` 输出到浏览器控制台。
+
+---
+
+## 12. 接口清单汇总
+
+| 序号 | 接口 | 方法 | 路径 | 权限 | 对应评分项 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | AI 聊天 | POST | `/functions/v1/hou-ai-chat` | 公开 | LLM 调用 |
+| 2 | 语音提问 | POST | `/functions/v1/hou-ai-voice-ask` | 公开 | LLM 调用 |
+| 3 | AI 生成口碑 | POST | `/functions/v1/hou-ai-car-comment` | 管理员 | LLM 调用 |
+| 4 | 相似车型推荐 | GET / POST | `/functions/v1/hou-car-recommend` | 公开 | 数据接口 |
+| 5 | 仪表盘统计 | POST | `/rest/v1/rpc/hou_stat_overview` | 公开 | 数据接口 |
+| 6 | 车型列表 | GET | `/rest/v1/hou_car` | 公开 | 列表 |
+| 7 | 车型搜索 | GET | `/rest/v1/hou_car?or=...` | 公开 | 搜索 |
+| 8 | 车型详情 | GET | `/rest/v1/hou_car?hou_id=eq.{id}` | 公开 | 详情 |
+| 9 | 资讯列表 | GET | `/rest/v1/hou_article` | 公开 | 列表 |
+| 10 | 资讯详情 | GET | `/rest/v1/hou_article?hou_id=eq.{id}` | 公开 | 详情 |
+| 11 | 用户管理（增/改/删） | POST / PATCH / DELETE | `/rest/v1/hou_profiles` | 管理员 | 后台 CRUD |
 
 > 密钥安全：`SILICONFLOW_API_KEY` 只存放在 Supabase Edge Function Secrets，前端代码与浏览器网络请求中不出现大模型密钥。

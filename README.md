@@ -37,9 +37,10 @@
 │   ├── admin-index.html         后台仪表盘（ECharts + 真实统计 RPC）
 │   ├── admin-car.html           车型管理（CRUD + AI 生成口碑）
 │   ├── admin-article.html       资讯管理（CRUD）
-│   ├── admin-user.html          用户管理（搜索、分页、禁用/启用）
-│   ├── css/                     公共与页面样式、Swiper / animate.css 本地文件
-│   ├── js/                      supabase.js、hou_common.js、页面脚本、ECharts / Swiper 本地文件
+│   ├── admin-user.html          用户管理（CRUD、搜索、分页、禁用/启用）
+│   ├── car-3d.html              3D 展车台（Three.js 参数化建模）
+│   ├── css/                     houyayue.css 全站公共样式、页面样式、Swiper / animate.css 本地文件
+│   ├── js/                      supabase.js、hou_common.js、页面脚本、ECharts / Swiper / Three.js 本地文件
 │   ├── images/                  本地 SVG 图片素材（车型、资讯、轮播、头像）
 │   └── fonts/                   本地 iconfont 字体
 ├── supabase/functions/          Edge Functions 源码
@@ -47,13 +48,17 @@
 │   ├── hou-ai-voice-ask/        语音识别 + 购车建议
 │   ├── hou-ai-car-comment/      管理员生成车型口碑
 │   └── hou-car-recommend/       自研加权相似度推荐
+├── docs/                        课程资料（英文命名，避免中文文件名）
+│   ├── course_guide.docx        实验指导书
+│   ├── report_template.doc      项目报告模板
+│   ├── project_brief.txt        项目说明
+│   └── dev_info.txt             仓库地址、管理端地址、账号信息
 ├── .trae/specs/                 规划文档（spec / tasks / checklist）
 ├── AGENTS.md                    项目规范
 ├── README.md                    项目说明
 ├── hou_database.md              数据库 SQL 执行记录（追加式）
 ├── houyayue_prompt.md           AI 提示词记录（追加式）
-├── houyayue_interface.md        接口文档
-└── 开发信息.txt                 仓库地址、管理端地址、账号信息
+└── houyayue_interface.md        接口文档
 ```
 
 ## 运行步骤

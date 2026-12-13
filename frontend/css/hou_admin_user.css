@@ -22,5 +22,29 @@
 
 .hou_admin_user_table th:nth-child(6),
 .hou_admin_user_table td:nth-child(6) {
-  width: 110px;
+  width: 220px;
 }
+
+.hou_admin_toolbar_add {
+  margin-left: auto;
+}
+
+.hou_admin_modal_wide {
+  width: 620px;
+  max-width: calc(100% - 40px);
+}
+
+.hou_admin_form_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 18px;
+}
+
+.hou_admin_form_grid .hou_form_item {
+  margin-bottom: 14px;
+}
+
+.hou_admin_form_full {
+  grid-column: 1 / -1;
+}
+

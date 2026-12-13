@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="汽车之家 PC 端模仿 · 管理后台用户管理">
   <title>用户管理 · 汽车之家管理后台</title>
-  <link rel="stylesheet" href="css/hou_common.css?v=20261210">
+  <link rel="stylesheet" href="css/houyayue.css?v=20261210">
   <link rel="stylesheet" href="css/hou_admin.css">
   <link rel="stylesheet" href="fonts/download/font_5247138_vjeiggmyqu/iconfont.css">
   <link rel="stylesheet" href="css/hou_admin_user.css">
@@ -45,6 +45,7 @@
             <option value="disabled">已禁用</option>
           </select>
           <button class="hou_btn hou_btn_ghost" type="button" id="hou_user_search">查询</button>
+          <button class="hou_btn hou_admin_toolbar_add" type="button" id="hou_user_add">+ 新增用户</button>
         </div>
 
         <div class="hou_admin_error hou_hidden" id="hou_user_error"></div>
@@ -70,6 +71,46 @@
       </section>
     </div>
   </main>
+
+  <div class="hou_modal_mask hou_hidden" id="hou_user_modal_mask">
+    <div class="hou_modal hou_admin_modal_wide">
+      <div class="hou_modal_head">
+        <h3 id="hou_user_modal_title">新增用户</h3>
+        <button class="hou_modal_close" type="button" id="hou_user_modal_close" aria-label="关闭">×</button>
+      </div>
+      <div class="hou_modal_body">
+        <div class="hou_admin_form_grid">
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_user_form_nickname"><em>*</em>昵称</label>
+            <input class="hou_input" type="text" id="hou_user_form_nickname" placeholder="如：车主小王" maxlength="20">
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_user_form_phone">手机号</label>
+            <input class="hou_input" type="text" id="hou_user_form_phone" placeholder="11 位手机号，可留空" maxlength="11">
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_user_form_role">角色</label>
+            <select class="hou_select" id="hou_user_form_role">
+              <option value="user">普通用户</option>
+              <option value="admin">管理员</option>
+            </select>
+          </div>
+          <div class="hou_form_item">
+            <label class="hou_form_label" for="hou_user_form_status">状态</label>
+            <select class="hou_select" id="hou_user_form_status">
+              <option value="active">正常</option>
+              <option value="disabled">已禁用</option>
+            </select>
+          </div>
+        </div>
+        <div class="hou_form_error" id="hou_user_form_error"></div>
+      </div>
+      <div class="hou_modal_foot">
+        <button class="hou_btn hou_btn_ghost" type="button" id="hou_user_cancel">取消</button>
+        <button class="hou_btn" type="button" id="hou_user_save">保存</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="hou_footer">
     <div class="hou_footer_inner">

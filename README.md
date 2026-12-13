@@ -48,17 +48,16 @@
 │   ├── hou-ai-voice-ask/        语音识别 + 购车建议
 │   ├── hou-ai-car-comment/      管理员生成车型口碑
 │   └── hou-car-recommend/       自研加权相似度推荐
-├── docs/                        课程资料（英文命名，避免中文文件名）
-│   ├── course_guide.docx        实验指导书
-│   ├── report_template.doc      项目报告模板
-│   ├── project_brief.txt        项目说明
-│   └── dev_info.txt             仓库地址、管理端地址、账号信息
 ├── .trae/specs/                 规划文档（spec / tasks / checklist）
 ├── AGENTS.md                    项目规范
 ├── README.md                    项目说明
 ├── hou_database.md              数据库 SQL 执行记录（追加式）
 ├── houyayue_prompt.md           AI 提示词记录（追加式）
-└── houyayue_interface.md        接口文档
+├── houyayue_interface.md        接口文档
+├── 开发信息.txt                 仓库地址、管理端地址、账号信息
+├── 项目说明.txt                 项目定位与功能清单
+├── 高级网页设计I 三级项目实验指导书.docx   课程实验指导书
+└── 高级网页设计I 三级项目报告2026.doc      课程报告模板
 ```
 
 ## 运行步骤
